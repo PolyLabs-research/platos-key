@@ -1,0 +1,10 @@
+[project]
+name = "platos-key"
+version = "0.0.1"
+description = "Moving hidden states between small language models with a rotation"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

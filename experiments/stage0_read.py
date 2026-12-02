@@ -1,0 +1,213 @@
+"""Stage 0's reading of the test facts, made once.
+
+Every number here is at the layers validation chose (``stage0 scan``); the test
+facts choose nothing. The outcome goes to docs/data/stage0/NAME/result.json and
+is committed as it came out before anyone reads it; ``judge`` then sets it
+against the predictions.
+"""
+from __future__ import annotations
+
+import itertools
+import json
+import subprocess
+import sys
+import time
+
+import numpy as np
+import torch
+
+from experiments import stage0 as s0
+from platos_key import experiment as ex
+from platos_key import facts as facts_mod
+from platos_key import maps
+from platos_key.models import Lm
+
+PREDICTIONS = ex.ROOT / "docs" / "predictions" / "stage0.md"
+BARS = ex.ROOT / "docs" / "predictions" / "stage0.json"
+CONTROL_SEED = 2026
+
+
+def guard(name: str):
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ex.ROOT, capture_output=True, text=True)
+
+    for path in (PREDICTIONS, BARS):
+        if git("ls-files", "--error-unmatch", str(path.relative_to(ex.ROOT))).returncode != 0:
+            sys.exit(f"refusing: {path.name} is not committed")
+    if git("status", "--porcelain").stdout.strip():
+        sys.exit("refusing: the tree has uncommitted changes")
+    if (s0.OUT / name).exists():
+        sys.exit(f"refusing: {name} has been read already")
+
+
+def hits(lm, ids, mask, cols, layer, vectors, want) -> np.ndarray:
+    return lm.swapped(ids, mask, cols, layer, vectors.to(torch.float32))[:, 0] == want
+
+
+def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: dict) -> dict:
+    la, lb = layers
+    usable = s0.usable_for([a, b])
+    train = s0.rows_of(fact_list, usable, "train")
+    donors, hosts = ex.draw_pairs(fact_list, usable, b.answer_tok, "test", ex.seed_for(a.name, b.name, "test"))
+    ids, mask, cols = ex.host_tensors(lm, enc, hosts)
+    want = b.answer_tok[donors]
+    answers = [fact_list[s].answer for s in donors]
+    za, zb = a.take(train, la), b.take(train, lb)
+    donor_keys = a.take(donors, la)
+
+    fit = maps.fit_rotation(za, zb)
+    said = lm.swapped(ids, mask, cols, lb, fit(donor_keys).to(torch.float32), new_tokens=s0.NEW_TOKENS)
+    rot_first = said[:, 0] == want
+    rot_strict = ex.starts_with_answer(lm.text(said), answers)
+
+    said = lm.swapped(ids, mask, cols, lb, b.take(donors, lb), new_tokens=s0.NEW_TOKENS)
+    self_first = said[:, 0] == want
+    self_strict = ex.starts_with_answer(lm.text(said), answers)
+
+    seed = CONTROL_SEED
+    shuffled = hits(lm, ids, mask, cols, lb, maps.fit_shuffled(za, zb, seed)(donor_keys), want)
+    random = hits(lm, ids, mask, cols, lb, maps.fit_random(za, zb, seed)(donor_keys), want)
+    mean = hits(lm, ids, mask, cols, lb, fit.mu_b.repeat(len(donors), 1), want)
+
+    plain = lm.plain(ids, mask)[:, 0]
+    own_ids, own_mask, _ = ex.host_tensors(lm, enc, donors)
+    own_strict = ex.starts_with_answer(lm.text(lm.plain(own_ids, own_mask, new_tokens=s0.NEW_TOKENS)), answers)
+
+    compressed = {str(k): float(np.mean(hits(lm, ids, mask, cols, lb, maps.fit_compressed(za, zb, k)(donor_keys), want)))
+                  for k in s0.COMPONENTS if k < min(a.width, b.width)}
+
+    by_relation: dict[str, list[int]] = {}
+    for s, h, hs in zip(donors, rot_first, self_first):
+        row = by_relation.setdefault(fact_list[s].relation, [0, 0, 0])
+        row[0] += int(h)
+        row[1] += int(hs)
+        row[2] += 1
+    key = f"{ex.SHORT[a.name]}__{ex.SHORT[b.name]}"
+    arrays[key + "__donors"], arrays[key + "__hosts"] = donors, hosts
+    arrays[key + "__rotation"], arrays[key + "__self"] = rot_first, self_first
+    ex.cool()
+    return {
+        "donor": a.name, "recipient": b.name, "layers": [int(la), int(lb)],
+        "depth": [la / a.n_layers, lb / b.n_layers],
+        "train_facts": int(len(train)), "swaps": int(len(donors)),
+        "rotation": float(rot_first.mean()), "self_swap": float(self_first.mean()),
+        "rotation_strict": float(rot_strict.mean()), "self_swap_strict": float(self_strict.mean()),
+        "own_prompt_strict": float(own_strict.mean()),
+        "shuffled": float(shuffled.mean()), "random": float(random.mean()), "mean_only": float(mean.mean()),
+        "no_swap_says_donor": float(np.mean(plain == want)),
+        "no_swap_says_own": float(np.mean(plain == b.answer_tok[hosts])),
+        "compressed": compressed, "by_relation": by_relation,
+        "map_rank": int(min(len(train) - 1, a.width, b.width)),
+    }
+
+
+def read_chain(lm: Lm, enc, a: ex.Store, b: ex.Store, c: ex.Store, found, fact_list) -> dict:
+    la, lc = found[(a.name, c.name)]["best"]
+    lb = found[(a.name, b.name)]["best"][1]
+    train_ac = s0.rows_of(fact_list, s0.usable_for([a, c]), "train")
+    train_ab = s0.rows_of(fact_list, s0.usable_for([a, b]), "train")
+    train_bc = s0.rows_of(fact_list, s0.usable_for([b, c]), "train")
+    usable = s0.usable_for([a, b, c])
+    donors, hosts = ex.draw_pairs(fact_list, usable, c.answer_tok, "test",
+                                  ex.seed_for(a.name, b.name, c.name, "test"))
+    ids, mask, cols = ex.host_tensors(lm, enc, hosts)
+    want = c.answer_tok[donors]
+    donor_keys = a.take(donors, la)
+    direct = maps.fit_rotation(a.take(train_ac, la), c.take(train_ac, lc))
+    chain = maps.compose(maps.fit_rotation(a.take(train_ab, la), b.take(train_ab, lb)),
+                         maps.fit_rotation(b.take(train_bc, lb), c.take(train_bc, lc)))
+    d = hits(lm, ids, mask, cols, lc, direct(donor_keys), want)
+    ch = hits(lm, ids, mask, cols, lc, chain(donor_keys), want)
+    ex.cool()
+    return {"donor": a.name, "via": b.name, "recipient": c.name, "layers": [int(la), int(lb), int(lc)],
+            "swaps": int(len(donors)), "direct": float(d.mean()), "chain": float(ch.mean()),
+            "both": float((d & ch).mean())}
+
+
+def main(name: str):
+    guard(name)
+    fact_list = facts_mod.all_facts()
+    template_of = ex.chosen_templates()
+    stores = {m: ex.Store(m) for m in ex.MODELS}
+    found = s0.scans()
+    pairs, chains, arrays = [], [], {}
+    for recipient in ex.MODELS:
+        lm = Lm(recipient)
+        enc = ex.encode_all(lm, fact_list, template_of)
+        others = [m for m in ex.MODELS if m != recipient]
+        for donor in others:
+            pairs.append(read_pair(lm, enc, stores[donor], stores[recipient],
+                                   found[(donor, recipient)]["best"], fact_list, arrays))
+        for donor, via in itertools.permutations(others, 2):
+            chains.append(read_chain(lm, enc, stores[donor], stores[via], stores[recipient], found, fact_list))
+        lm.close()
+        s0.log("read with", ex.SHORT[recipient], "as recipient: done")
+    out = s0.OUT / name
+    out.mkdir(parents=True)
+    (out / "result.json").write_text(json.dumps(
+        {"what": "stage 0, the test facts, read once at the layers validation chose",
+         "registered": True, "pairs": pairs, "chains": chains, "manifest": ex.manifest(),
+         "snapshots": {m: ex.snapshot(m) for m in ex.MODELS}}, indent=1) + "\n")
+    (ex.DATA / "read").mkdir(exist_ok=True)
+    np.savez(ex.DATA / "read" / f"stage0-{name}.npz", **arrays)
+    s0.log("written:", out / "result.json", "- commit it before reading it")
+
+
+def median(xs):
+    return float(np.median(xs))
+
+
+def judge(name: str):
+    res = json.loads((s0.OUT / name / "result.json").read_text())
+    bars = json.loads(BARS.read_text())
+    pairs, chains = res["pairs"], res["chains"]
+    print(f"{'donor':>9s}    {'recipient':9s} layers   n   rotation  self  ratio | strict rot/self | shuf  rand  mean | k16   k64   k256  k512")
+    for p in pairs:
+        c = p["compressed"]
+        print(f"{ex.SHORT[p['donor']]:>9s} -> {ex.SHORT[p['recipient']]:9s} {p['layers'][0]:2d}>{p['layers'][1]:2d} {p['swaps']:4d}"
+              f"   {p['rotation']:.3f}  {p['self_swap']:.3f}  {p['rotation'] / max(p['self_swap'], 1e-9):.2f} |"
+              f"   {p['rotation_strict']:.3f} {p['self_swap_strict']:.3f}  |"
+              f" {p['shuffled']:.3f} {p['random']:.3f} {p['mean_only']:.3f} | "
+              + " ".join(f"{c.get(str(k), float('nan')):.3f}" for k in s0.COMPONENTS))
+    rot = [p["rotation"] for p in pairs]
+    ratio = [p["rotation"] / p["self_swap"] for p in pairs]
+    worst_control = [max(p["shuffled"], p["random"], p["mean_only"]) for p in pairs]
+    margin = [p["rotation"] - w for p, w in zip(pairs, worst_control)]
+    chain_ratio = [c["chain"] / c["direct"] for c in chains if c["direct"] > 0]
+    kept = {str(k): [p["compressed"][str(k)] / p["rotation"] for p in pairs if str(k) in p["compressed"] and p["rotation"] > 0]
+            for k in s0.COMPONENTS}
+    depth = [p["depth"][1] for p in pairs]
+    measured = {
+        "P1_min_margin_over_controls": min(margin),
+        "P1_max_control": max(worst_control),
+        "P2_median_rotation": median(rot),
+        "P2_median_ratio_to_self_swap": median(ratio),
+        "P3_median_chain_over_direct": median(chain_ratio),
+        "P3_min_chain_over_direct": min(chain_ratio),
+        "P4_median_kept_256": median(kept["256"]),
+        "P4_median_kept_16": median(kept["16"]),
+        "P5_median_recipient_depth": median(depth),
+    }
+    print()
+    print(f"rotation: median {median(rot):.3f} (range {min(rot):.3f}-{max(rot):.3f});"
+          f" self-swap median {median([p['self_swap'] for p in pairs]):.3f};"
+          f" ratio median {median(ratio):.3f} (range {min(ratio):.3f}-{max(ratio):.3f})")
+    print(f"chains: {len(chain_ratio)}, chain/direct median {median(chain_ratio):.3f}, min {min(chain_ratio):.3f},"
+          f" at or above 0.95: {sum(r >= 0.95 for r in chain_ratio)}")
+    print("kept by components: " + ", ".join(f"{k}: {median(v):.3f}" for k, v in kept.items()))
+    print()
+    verdicts = {}
+    for key, (lo, hi) in bars.items():
+        v = measured[key]
+        ok = (lo is None or v >= lo) and (hi is None or v <= hi)
+        verdicts[key] = {"measured": v, "bar": [lo, hi], "holds": bool(ok)}
+        print(f"{key:36s} {v:7.3f}   bar [{lo}, {hi}]   {'HOLDS' if ok else 'FAILS'}")
+    (s0.OUT / name / "judged.json").write_text(json.dumps(verdicts, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    torch.set_num_threads(1)
+    if sys.argv[1] == "judge":
+        judge(sys.argv[2])
+    else:
+        main(sys.argv[1])
