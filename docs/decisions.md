@@ -27,3 +27,42 @@ Choices that are mine, his to overrule:
 - **Precision.** Models run in bfloat16 (their released precision); fits in float64.
 - **Light version of the microwave-background rules**: no seeds ledger and no pods; the
   split, predictions before the test reading, and results committed as they come out are kept.
+
+## D2. The first scan crashed; the scan was made cheaper and restartable (2026-12-02)
+
+The first validation scan fitted the post's full rotation at every cell of the grid of layers
+(every second layer of each model). It took about eight minutes a pair and after five of the
+twenty ordered pairs the process died: a segmentation fault inside the C library's memory
+allocator (kernel log, 13:16:52 UTC), which means some compiled code had overwritten memory
+earlier. Nothing in the kernel log points at the GPU driver. My guess is the GPU maths
+library's eigendecomposition, which is called a few hundred times a pair and runs partly on
+the processor; it is a guess.
+
+What the five finished pairs showed (validation facts, kept in `data/scan-full` and copied to
+`docs/data/stage0/scan-full.json`):
+
+| donor -> recipient | best layers | transfer | self-swap there |
+|---|---|---|---|
+| Llama-3.2-3B -> Qwen2.5-1.5B | 8 -> 7 | 0.490 | 0.484 |
+| Granite-3.1-2B -> Qwen2.5-1.5B | 30 -> 8 | 0.488 | 0.565 |
+| SmolLM2-1.7B -> Qwen2.5-1.5B | 23 -> 7 | 0.446 | 0.569 |
+| Falcon3-3B -> Qwen2.5-1.5B | 6 -> 6 | 0.439 | 0.565 |
+| Qwen2.5-1.5B -> Llama-3.2-3B | 10 -> 8 | 0.513 | 0.565 |
+
+Transfer depends on the recipient's layer (it works from about layer 4 to layer 20 of 28 and
+is gone by layer 24) and hardly on the donor's layer once that is past the first quarter.
+
+Changes, made before any further number was computed:
+
+- **The scan is two steps.** Over the grid the rotation is fitted on the top 512 principal
+  components of each model (a tenth of the cost; the post reports 512 components keep 87% of
+  the full rotation's accuracy). Then the full rotation is fitted at the best grid cell and
+  its eight neighbours, and the best of those nine is where the pair is read. All twenty
+  pairs are scanned this way, the five above included, so that one rule chose every pair's
+  layers; the five full maps are a check on the cheaper grid.
+- **Runs restart.** The scan already skips pairs it has finished; it now runs in a loop that
+  starts it again after a crash. The reading saves each recipient's part unread and a restart
+  picks up only parts made at the same commit.
+- **Heat.** The GPU alone takes the chip to 98-99 C in seconds, which paused another
+  session's job. Work is paced to hold 88 C (`experiment.Pacer`), about 40% of the time resting.
+- **Precision.** Models run in bfloat16; float32 is ten times slower on this GPU.

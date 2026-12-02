@@ -3,6 +3,8 @@
     python -m experiments.stage0 templates   pick one prompt per relation (training facts only)
     python -m experiments.stage0 extract     save every model's keys and answers for every fact
     python -m experiments.stage0 scan        validation: transfer at each pair of layers
+    python -m experiments.stage0 scan-report copy what the scan found into docs/data/stage0
+    python -m experiments.stage0 pilot       the reading's code on the validation facts
     python -m experiments.stage0 read NAME   the test facts, once, at the layers validation chose
 
 Building uses the training and validation facts. ``read`` refuses to run unless
@@ -27,6 +29,7 @@ from platos_key.models import Lm
 OUT = ex.ROOT / "docs" / "data" / "stage0"
 SCAN = ex.DATA / "scan"
 STRIDE = 2            # the validation grid takes every second layer, then looks closer
+COARSE = 512          # components of the rotation used over the grid (the full one is used close up)
 COMPONENTS = (16, 64, 256, 512)
 NEW_TOKENS = 8        # for the stricter rule: the words generated must begin with the answer
 
@@ -139,44 +142,56 @@ def bases(store: ex.Store, rows: np.ndarray, layers) -> dict[int, maps.Basis]:
 
 
 def scan_one(lm_b: Lm, enc_b, a: ex.Store, b: ex.Store, fact_list) -> dict:
-    """Donor a into recipient b, on validation facts, over the grid of layers."""
+    """Donor a into recipient b, on validation facts.
+
+    Two steps. Over the grid of layers (every second layer of each model) the
+    rotation is fitted on the top ``COARSE`` principal components, which costs a
+    tenth of the full fit. Then the post's full rotation is fitted at the best
+    grid cell and its eight neighbours, and the best of those nine is the pair
+    of layers this pair of models is read at.
+    """
     usable = usable_for([a, b])
     train = rows_of(fact_list, usable, "train")
     donors, hosts = ex.draw_pairs(fact_list, usable, b.answer_tok, "val", ex.seed_for(a.name, b.name, "val"))
     ids, mask, cols = ex.host_tensors(lm_b, enc_b, hosts)
     want = b.answer_tok[donors]
-    acc: dict[tuple[int, int], float] = {}
     base_a: dict[int, maps.Basis] = {}
     base_b: dict[int, maps.Basis] = {}
 
-    def cells(layers_a, layers_b):
+    def cells(layers_a, layers_b, k) -> dict[tuple[int, int], float]:
         base_a.update(bases(a, train, [l for l in layers_a if l not in base_a]))
         base_b.update(bases(b, train, [l for l in layers_b if l not in base_b]))
+        acc = {}
         for lb in layers_b:
-            todo = [la for la in layers_a if (la, lb) not in acc]
-            if not todo:
-                continue
             vecs = []
-            for la in todo:
-                vecs.append(maps.fit_bases(base_a[la], base_b[lb])(a.take(donors, la)).to(torch.float32))
+            for la in layers_a:
+                vecs.append(maps.fit_bases(base_a[la], base_b[lb], k)(a.take(donors, la)).to(torch.float32))
                 ex.pace()
-            said = lm_b.swapped(ids.repeat(len(todo), 1), mask.repeat(len(todo), 1), cols.repeat(len(todo)),
-                                lb, torch.cat(vecs))[:, 0].reshape(len(todo), -1)
-            for la, row in zip(todo, said):
+            n = len(layers_a)
+            said = lm_b.swapped(ids.repeat(n, 1), mask.repeat(n, 1), cols.repeat(n), lb,
+                                torch.cat(vecs))[:, 0].reshape(n, -1)
+            for la, row in zip(layers_a, said):
                 acc[(la, lb)] = float(np.mean(row == want))
+        return acc
 
-    cells(grid(a.n_layers), grid(b.n_layers))
-    (la0, lb0) = max(acc, key=lambda k: (acc[k], -k[0], -k[1]))
+    def top(acc):
+        return max(acc, key=lambda key: (acc[key], -key[0], -key[1]))
+
+    coarse = cells(grid(a.n_layers), grid(b.n_layers), COARSE)
+    la0, lb0 = top(coarse)
     near_a = [l for l in (la0 - 1, la0, la0 + 1) if 0 <= l < a.n_layers]
     near_b = [l for l in (lb0 - 1, lb0, lb0 + 1) if 0 <= l < b.n_layers]
-    cells(near_a, near_b)
-    best = max(acc, key=lambda k: (acc[k], -k[0], -k[1]))
+    full = cells(near_a, near_b, None)
+    best = top(full)
     self_swap = {lb: accuracy(lm_b, ids, mask, cols, lb, b.take(donors, lb), want) for lb in range(b.n_layers)}
     plain = lm_b.plain(ids, mask)[:, 0]
     return {
         "donor": a.name, "recipient": b.name, "train_facts": int(len(train)), "val_swaps": int(len(donors)),
-        "cells": [[la, lb, v] for (la, lb), v in sorted(acc.items())],
-        "best": [int(best[0]), int(best[1])], "best_accuracy": acc[best],
+        "coarse_components": COARSE,
+        "cells": [[la, lb, v] for (la, lb), v in sorted(coarse.items())],
+        "cells_full": [[la, lb, v] for (la, lb), v in sorted(full.items())],
+        "coarse_best": [int(la0), int(lb0)], "coarse_best_accuracy": coarse[(la0, lb0)],
+        "best": [int(best[0]), int(best[1])], "best_accuracy": full[best],
         "self_swap": [self_swap[l] for l in range(b.n_layers)],
         "no_swap_says_donor": float(np.mean(plain == want)),
         "no_swap_says_own": float(np.mean(plain == b.answer_tok[hosts])),
@@ -222,8 +237,16 @@ def cmd_scan_report():
     found = scans()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "scan.json").write_text(json.dumps(
-        {"what": "validation transfer accuracy by donor layer and recipient layer, every ordered pair",
+        {"what": "validation transfer accuracy by donor layer and recipient layer, every ordered pair:"
+                 " 'cells' with the rotation on the top components over the grid, 'cells_full' with the"
+                 " full rotation around the best grid cell",
          "pairs": [found[k] for k in sorted(found)]}) + "\n")
+    full_dir = ex.DATA / "scan-full"
+    if full_dir.exists():
+        (OUT / "scan-full.json").write_text(json.dumps(
+            {"what": "the first scan, which fitted the full rotation over the whole grid; it crashed after"
+                     " five pairs (D2) and is kept as a check on the cheaper grid",
+             "pairs": [json.loads(p.read_text()) for p in sorted(full_dir.glob("*.json"))]}) + "\n")
     for (d, r), res in sorted(found.items()):
         b = res["best"]
         print(f"{ex.SHORT[d]:>9s} -> {ex.SHORT[r]:9s} {b[0]:2d} -> {b[1]:2d}  {res['best_accuracy']:.3f}  "
@@ -241,6 +264,9 @@ if __name__ == "__main__":
         cmd_scan()
     elif cmd == "scan-report":
         cmd_scan_report()
+    elif cmd == "pilot":
+        from experiments import stage0_read
+        stage0_read.main("pilot", split="val")
     elif cmd == "read":
         from experiments import stage0_read
         stage0_read.main(sys.argv[2])

@@ -1,9 +1,13 @@
-"""Stage 0's reading of the test facts, made once.
+"""Stage 0's reading of the test facts, made once; and its pilot.
 
 Every number here is at the layers validation chose (``stage0 scan``); the test
 facts choose nothing. The outcome goes to docs/data/stage0/NAME/result.json and
 is committed as it came out before anyone reads it; ``judge`` then sets it
 against the predictions.
+
+The pilot (``stage0 pilot``) is the same code on the VALIDATION facts. It is
+what the predictions' bars are set from; its numbers at the chosen layers are a
+little flattering, since those facts chose the layers.
 """
 from __future__ import annotations
 
@@ -44,11 +48,11 @@ def hits(lm, ids, mask, cols, layer, vectors, want) -> np.ndarray:
     return lm.swapped(ids, mask, cols, layer, vectors.to(torch.float32))[:, 0] == want
 
 
-def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: dict) -> dict:
+def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: dict, split: str) -> dict:
     la, lb = layers
     usable = s0.usable_for([a, b])
     train = s0.rows_of(fact_list, usable, "train")
-    donors, hosts = ex.draw_pairs(fact_list, usable, b.answer_tok, "test", ex.seed_for(a.name, b.name, "test"))
+    donors, hosts = ex.draw_pairs(fact_list, usable, b.answer_tok, split, ex.seed_for(a.name, b.name, split))
     ids, mask, cols = ex.host_tensors(lm, enc, hosts)
     want = b.answer_tok[donors]
     answers = [fact_list[s].answer for s in donors]
@@ -101,15 +105,15 @@ def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: 
     }
 
 
-def read_chain(lm: Lm, enc, a: ex.Store, b: ex.Store, c: ex.Store, found, fact_list) -> dict:
+def read_chain(lm: Lm, enc, a: ex.Store, b: ex.Store, c: ex.Store, found, fact_list, split: str) -> dict:
     la, lc = found[(a.name, c.name)]["best"]
     lb = found[(a.name, b.name)]["best"][1]
     train_ac = s0.rows_of(fact_list, s0.usable_for([a, c]), "train")
     train_ab = s0.rows_of(fact_list, s0.usable_for([a, b]), "train")
     train_bc = s0.rows_of(fact_list, s0.usable_for([b, c]), "train")
     usable = s0.usable_for([a, b, c])
-    donors, hosts = ex.draw_pairs(fact_list, usable, c.answer_tok, "test",
-                                  ex.seed_for(a.name, b.name, c.name, "test"))
+    donors, hosts = ex.draw_pairs(fact_list, usable, c.answer_tok, split,
+                                  ex.seed_for(a.name, b.name, c.name, split))
     ids, mask, cols = ex.host_tensors(lm, enc, hosts)
     want = c.answer_tok[donors]
     donor_keys = a.take(donors, la)
@@ -125,33 +129,54 @@ def read_chain(lm: Lm, enc, a: ex.Store, b: ex.Store, c: ex.Store, found, fact_l
             "both": float((d & ch).mean())}
 
 
-def main(name: str):
-    guard(name)
+def main(name: str, split: str = "test"):
+    commit = ex.manifest()
+    if commit["dirty"]:
+        sys.exit("refusing: commit first (a result carries the commit it ran at, and a restart after a crash"
+                 " may only pick up parts made by the same code)")
+    if split == "test":
+        guard(name)
     fact_list = facts_mod.all_facts()
     template_of = ex.chosen_templates()
     stores = {m: ex.Store(m) for m in ex.MODELS}
     found = s0.scans()
     pairs, chains, arrays = [], [], {}
+    part_dir = ex.DATA / "read" / f"stage0-{name}-{commit['commit'][:10]}-parts"
+    part_dir.mkdir(parents=True, exist_ok=True)
     for recipient in ex.MODELS:
-        lm = s0.load(recipient)
-        enc = ex.encode_all(lm, fact_list, template_of)
-        others = [m for m in ex.MODELS if m != recipient]
-        for donor in others:
-            pairs.append(read_pair(lm, enc, stores[donor], stores[recipient],
-                                   found[(donor, recipient)]["best"], fact_list, arrays))
-        for donor, via in itertools.permutations(others, 2):
-            chains.append(read_chain(lm, enc, stores[donor], stores[via], stores[recipient], found, fact_list))
-        lm.close()
-        s0.log("read with", ex.SHORT[recipient], "as recipient: done")
+        # One recipient at a time, saved unread: the GPU library has crashed a
+        # long run before (D2), and the reading is the same whenever it is made.
+        part = part_dir / f"{ex.SHORT[recipient]}.json"
+        part_arrays = part_dir / f"{ex.SHORT[recipient]}.npz"
+        if not part.exists():
+            lm = s0.load(recipient)
+            enc = ex.encode_all(lm, fact_list, template_of)
+            others = [m for m in ex.MODELS if m != recipient]
+            got_pairs, got_chains, got_arrays = [], [], {}
+            for donor in others:
+                got_pairs.append(read_pair(lm, enc, stores[donor], stores[recipient],
+                                           found[(donor, recipient)]["best"], fact_list, got_arrays, split))
+            for donor, via in itertools.permutations(others, 2):
+                got_chains.append(read_chain(lm, enc, stores[donor], stores[via], stores[recipient],
+                                             found, fact_list, split))
+            lm.close()
+            np.savez(part_arrays, **got_arrays)
+            part.write_text(json.dumps({"pairs": got_pairs, "chains": got_chains}) + "\n")
+        got = json.loads(part.read_text())
+        pairs += got["pairs"]
+        chains += got["chains"]
+        arrays.update(dict(np.load(part_arrays)))
+        s0.log(split, "facts with", ex.SHORT[recipient], "as recipient: done")
     out = s0.OUT / name
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
+    what = ("stage 0, the test facts, read once at the layers validation chose" if split == "test" else
+            "stage 0's pilot: the reading's code on the validation facts (which also chose the layers)")
     (out / "result.json").write_text(json.dumps(
-        {"what": "stage 0, the test facts, read once at the layers validation chose",
-         "registered": True, "pairs": pairs, "chains": chains, "manifest": ex.manifest(),
-         "snapshots": {m: ex.snapshot(m) for m in ex.MODELS}}, indent=1) + "\n")
+        {"what": what, "registered": split == "test", "split": split, "pairs": pairs, "chains": chains,
+         "manifest": ex.manifest(), "snapshots": {m: ex.snapshot(m) for m in ex.MODELS}}, indent=1) + "\n")
     (ex.DATA / "read").mkdir(exist_ok=True)
     np.savez(ex.DATA / "read" / f"stage0-{name}.npz", **arrays)
-    s0.log("written:", out / "result.json", "- commit it before reading it")
+    s0.log("written:", out / "result.json", "- commit it before reading it" if split == "test" else "")
 
 
 def median(xs):
@@ -160,7 +185,6 @@ def median(xs):
 
 def judge(name: str):
     res = json.loads((s0.OUT / name / "result.json").read_text())
-    bars = json.loads(BARS.read_text())
     pairs, chains = res["pairs"], res["chains"]
     print(f"{'donor':>9s}    {'recipient':9s} layers   n   rotation  self  ratio | strict rot/self | shuf  rand  mean | k16   k64   k256  k512")
     for p in pairs:
@@ -197,6 +221,12 @@ def judge(name: str):
           f" at or above 0.95: {sum(r >= 0.95 for r in chain_ratio)}")
     print("kept by components: " + ", ".join(f"{k}: {median(v):.3f}" for k, v in kept.items()))
     print()
+    for key, value in measured.items():
+        print(f"{key:36s} {value:7.3f}")
+    if res.get("split", "test") != "test":
+        return
+    print()
+    bars = json.loads(BARS.read_text())
     verdicts = {}
     for key, (lo, hi) in bars.items():
         v = measured[key]
@@ -210,5 +240,7 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     if sys.argv[1] == "judge":
         judge(sys.argv[2])
+    elif sys.argv[1] == "pilot":
+        main("pilot", split="val")
     else:
         main(sys.argv[1])
