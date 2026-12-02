@@ -134,3 +134,76 @@ The validation scan only chose layers; the reading is made with the fixed code.
 
 The runner's log lines "died with 0" in `pilot.log` are a fault in the runner (it printed the
 wrong variable); the deaths were real. Mended.
+
+## D5. Stage 0: the test facts, read once. All five predictions hold (2026-12-02)
+
+Predictions and bars committed at e006fa2 (19:19:51 UTC); the reading started at 19:19:58 at
+that commit, ran once without a crash, and was written at 20:21:51; committed unread
+(9ed6663), then judged (923fe1f). One slip: `docs/data` was being ignored by git (a careless
+ignore rule), so the scan's record, which holds the layers chosen, was committed with the
+reading and not before it. The reading takes its layers from `data/scan/*.json`, written
+between 15:07 and 18:14, and the record's own file time is 18:14.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 rotation beats its largest control, every pair, by | 0.252 at least | 0.15 or more | holds |
+| P1 largest control of any pair | 0.083 | 0.15 or less | holds |
+| P2 transfer, median of 20 pairs | 0.448 | 0.36 to 0.47 | holds |
+| P2 transfer over self-swap, median | 0.929 | 0.78 to 0.98 | holds |
+| P3 chain over direct, median of 60 | 0.956 | 0.90 or more | holds |
+| P3 chain over direct, lowest | 0.825 | 0.70 or more | holds |
+| P4 kept by 512 components | 0.983 | 0.88 to 1.03 | holds |
+| P4 kept by 256 components | 0.932 | 0.80 to 0.97 | holds |
+| P4 kept by 16 components | 0.377 | 0.28 to 0.52 | holds |
+| P5 stricter rule, transfer over self-swap | 0.938 | 0.80 to 1.00 | holds |
+
+So, on five small models from five families, 472 to 689 swaps a pair:
+
+- **The post's main result reproduces.** A rotation and one scale move a key from one model
+  into another and the recipient gives the donor fact's answer in 29% to 52% of swaps (median
+  45%; the post: 34% to 46%, median 41%). The controls give 3% (median), 8% at most.
+- **Chains work**, a little less cleanly than in the post: median 96% of the direct rotation
+  (the post: 99%), four of sixty below 90%, lowest 83% (the post: none below 92%).
+- **Fewer dimensions are needed here than in the post.** 16 components keep 38% (the post:
+  4%), 64 keep 64%, 256 keep 93% (74%), 512 keep 98% (87%).
+- **The rule for "said the answer" does not matter**: by the stricter rule the figures are
+  43% and 43%.
+
+### What the headline hides (seen in this reading, not predicted)
+
+These are observations from the one reading. None was predicted, so none is a claim yet.
+
+1. **The kind of fact decides how much transfers.** Pooled over the twenty pairs:
+
+   | relation | swaps | rotation | self-swap |
+   |---|---|---|---|
+   | person: native language | 2,584 | 0.50 | 0.48 |
+   | landmark: continent | 1,412 | 0.54 | 0.51 |
+   | landmark: country | 1,410 | 0.40 | 0.40 |
+   | product: company | 1,114 | 0.39 | 0.42 |
+   | company: headquarters city | 850 | 0.21 | 0.31 |
+   | person: father | 546 | 0.13 | 0.26 |
+   | person: sport | 508 | 0.77 | 0.87 |
+   | person: mother | 360 | 0.19 | 0.34 |
+   | country: capital | 144 | 0.74 | 0.92 |
+   | company: chief executive | 126 | 0.29 | 0.65 |
+   | superhero: secret identity | 70 | 0.23 | 0.76 |
+   | band's lead singer: band | 38 | 0.13 | 0.92 |
+
+   Where the answer is one of a few (a language, a continent, a sport) the rotated key does
+   as well as the recipient's own. Where the answer names one thing among many (a person, a
+   city, a band) it does half as well or worse. The median of 93% is mostly the first kind,
+   because these facts are mostly the first kind: three relations supply 45% of all swaps.
+   The post's 73% may be a different mix of facts and not a different result. Stage 1
+   looks at this with more swaps.
+2. **Which model is the donor matters more than which is the recipient.** Median transfer as
+   donor: Qwen 0.49, Llama 0.47, Granite 0.44, Falcon 0.40, SmolLM2 0.33. As recipient the
+   five are within 0.41 to 0.48.
+3. **For two recipients the donor's key does better than the recipient's own.** Into
+   SmolLM2, the rotated key beats the self-swap at the same layer from three of four donors
+   (by 0.045 to 0.071, 2.3 to 3.6 standard errors each), and into Falcon from Llama (0.058,
+   2.9). Into Qwen and Llama it is clearly worse (0.04 to 0.15 lower). The self-swap here is
+   read at the layer chosen for the rotation, which need not be the self-swap's best layer,
+   so this is a lead for stage 3 and no more.
+
+The post's dark-memory result (facts a model holds but does not recall) was not attempted.
