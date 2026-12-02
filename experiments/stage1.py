@@ -333,15 +333,23 @@ def hit_rates(rank: torch.Tensor) -> tuple[float, float]:
     return float((rank == 0).double().mean()), float((rank < 10).double().mean())
 
 
+def subject_labels(fact_list, facts: np.ndarray, device: str = "cuda") -> torch.Tensor:
+    """A number for each fact's subject. A lookup is right when its first hit
+    is about the query's SUBJECT; see ``likeness.rank_of_same``."""
+    number: dict[str, int] = {}
+    return torch.tensor([number.setdefault(fact_list[i].subject, len(number)) for i in facts], device=device)
+
+
 def lookup_pair(a: ex.Store, b: ex.Store, found, fact_list) -> dict[str, np.ndarray]:
     """For a pair of models, both directions, every cell of stage 0's grid: of
     the 980 validation facts (whether or not the models recall them), the share
-    whose mapped key has its own counterpart as the nearest, and among the ten
-    nearest. The grid's rotation (top ``s0.COARSE`` components), fitted on the
-    training facts both recall, as in stage 0."""
+    whose mapped key has a key of its own subject as the nearest, and among the
+    ten nearest. The grid's rotation (top ``s0.COARSE`` components), fitted on
+    the training facts both recall, as in stage 0."""
     usable = s0.usable_for([a, b])
     train = s0.rows_of(fact_list, usable, "train")
     val = np.array([f.index for f in fact_list if f.split == "val"])
+    labels = subject_labels(fact_list, val)
     ga, gb = s0.grid(a.n_layers), s0.grid(b.n_layers)
     base_a, base_b = s0.bases(a, train, ga), s0.bases(b, train, gb)
     val_a = {l: a.take(val, l).to(torch.float64) for l in ga}
@@ -352,10 +360,10 @@ def lookup_pair(a: ex.Store, b: ex.Store, found, fact_list) -> dict[str, np.ndar
         for lb in gb:
             fit = maps.fit_bases(base_a[la], base_b[lb], s0.COARSE)
             out["top1_ab"][la, lb], out["top10_ab"][la, lb] = hit_rates(
-                likeness.rank_of_own(fit(val_a[la]) - fit.mu_b, val_b[lb] - fit.mu_b))
+                likeness.rank_of_same(fit(val_a[la]) - fit.mu_b, val_b[lb] - fit.mu_b, labels))
             back = maps.fit_bases(base_b[lb], base_a[la], s0.COARSE)
             out["top1_ba"][la, lb], out["top10_ba"][la, lb] = hit_rates(
-                likeness.rank_of_own(back(val_b[lb]) - back.mu_b, val_a[la] - back.mu_b))
+                likeness.rank_of_same(back(val_b[lb]) - back.mu_b, val_a[la] - back.mu_b, labels))
         ex.pace()
     # at the layers stage 0 read each direction at, with the full rotation and its scrambled control
     for key, (x, y) in (("ab", (a, b)), ("ba", (b, a))):
@@ -363,7 +371,8 @@ def lookup_pair(a: ex.Store, b: ex.Store, found, fact_list) -> dict[str, np.ndar
         bx, by = maps.basis(x.take(train, lx)), maps.basis(y.take(train, ly))
         qx, cy = x.take(val, lx).to(torch.float64), y.take(val, ly).to(torch.float64)
         for name, fit in (("full", maps.fit_bases(bx, by)), ("shuffled", maps.fit_bases(maps.shuffled(bx, 7), by))):
-            out[f"{name}_{key}"] = np.array(hit_rates(likeness.rank_of_own(fit(qx) - fit.mu_b, cy - fit.mu_b)))
+            out[f"{name}_{key}"] = np.array(hit_rates(likeness.rank_of_same(fit(qx) - fit.mu_b, cy - fit.mu_b, labels)))
+            out[f"{name}_exact_{key}"] = np.array(hit_rates(likeness.rank_of_own(fit(qx) - fit.mu_b, cy - fit.mu_b)))
     out["candidates"] = np.array(len(val))
     return out
 
@@ -392,14 +401,17 @@ def cmd_lookup():
         rows.append({"donor": donor, "recipient": recipient, "candidates": int(z["candidates"]),
                      "stage0_layers": [int(la), int(lb)],
                      "first_hit_right": float(z["full_" + key][0]), "right_in_ten": float(z["full_" + key][1]),
+                     "first_hit_the_very_fact": float(z["full_exact_" + key][0]),
                      "shuffled_first_hit_right": float(z["shuffled_" + key][0]),
                      "grid_best_layers": [int(best[0]), int(best[1])],
                      "grid_best_depth": [best[0] / top1.shape[0], best[1] / top1.shape[1]],
                      "grid_best_first_hit_right": float(top1[best])})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "lookup.json").write_text(json.dumps(
-        {"what": "the rotation as a search among the validation facts: is a mapped key's nearest neighbour its"
-                 " own counterpart? At the layers stage 0 read at (full rotation) and the best cell of the grid",
+        {"what": "the rotation as a search among the validation facts: is a mapped key's nearest neighbour a key"
+                 " of the same subject? At the layers stage 0 read at (full rotation) and the best cell of the"
+                 " grid. 'the very fact' asks for the same subject AND relation, which two facts with one key"
+                 " cannot both meet",
          "pairs": rows, "manifest": ex.manifest()}, indent=1) + "\n")
     med = lambda k: float(np.median([r[k] for r in rows]))
     print(f"first hit right, median of 20: {med('first_hit_right'):.3f}; in the first ten {med('right_in_ten'):.3f};"
@@ -437,7 +449,7 @@ def cmd_lookup_relations():
             inside = np.flatnonzero(fold_all == k)
             q = fit(a.take(build_all[inside], la)) - fit.mu_b
             c = b.take(build_all[inside], lb).to(torch.float64) - fit.mu_b
-            rank[inside] = likeness.rank_of_own(q, c).cpu().numpy()
+            rank[inside] = likeness.rank_of_same(q, c, subject_labels(fact_list, build_all[inside])).cpu().numpy()
             sim = torch.nn.functional.normalize(q, dim=1) @ torch.nn.functional.normalize(c, dim=1).T
             same_rel[inside] = rel_all[inside][sim.argmax(1).cpu().numpy()] == rel_all[inside]
             ex.pace()
@@ -464,7 +476,8 @@ def cmd_lookup_relations():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "lookup_relations.json").write_text(json.dumps(
         {"what": "lookup by relation: every training and validation fact looked up once among the facts of its fold"
-                 " (about 1,550), with a rotation fitted without that fold",
+                 " (about 1,550), with a rotation fitted without that fold; right = the first hit is about the"
+                 " query's subject",
          "distinct_answers": {r: len(v) for r, v in sorted(answers.items())}, "pairs": rows,
          "manifest": ex.manifest()}, indent=1) + "\n")
 
@@ -546,6 +559,11 @@ def cmd_lookup_prompts():
     found = s0.scans()
     val = np.array([f.index for f in fact_list if f.split == "val" and f.relation in alt])
     rel = np.array([fact_list[i].relation for i in val])
+    labels = subject_labels(fact_list, val)
+
+    def rank(q, c):
+        return likeness.rank_of_same(q, c, labels)
+
     rows = []
     for donor, recipient in sorted(itertools.permutations(ex.MODELS, 2)):
         a, b = stores[donor], stores[recipient]
@@ -555,11 +573,11 @@ def cmd_lookup_prompts():
         a1, a2 = a.take(val, la).to(torch.float64), alts[donor].take(val, la).to(torch.float64)
         b1, b2 = b.take(val, lb).to(torch.float64), alts[recipient].take(val, lb).to(torch.float64)
         ranks = {
-            "same_words": likeness.rank_of_own(fit(a1) - fit.mu_b, b1 - fit.mu_b),
-            "asked_in_other_words": likeness.rank_of_own(fit(a2) - fit.mu_b, b1 - fit.mu_b),
-            "both_in_other_words": likeness.rank_of_own(fit(a2) - fit.mu_b, b2 - fit.mu_b),
-            "recipient_alone_other_words": likeness.rank_of_own(b2 - fit.mu_b, b1 - fit.mu_b),
-            "donor_alone_other_words": likeness.rank_of_own(a2 - fit.mu_a, a1 - fit.mu_a),
+            "same_words": rank(fit(a1) - fit.mu_b, b1 - fit.mu_b),
+            "asked_in_other_words": rank(fit(a2) - fit.mu_b, b1 - fit.mu_b),
+            "both_in_other_words": rank(fit(a2) - fit.mu_b, b2 - fit.mu_b),
+            "recipient_alone_other_words": rank(b2 - fit.mu_b, b1 - fit.mu_b),
+            "donor_alone_other_words": rank(a2 - fit.mu_a, a1 - fit.mu_a),
         }
         row = {"donor": donor, "recipient": recipient, "layers": [int(la), int(lb)], "candidates": int(len(val))}
         for name, r in ranks.items():
@@ -576,7 +594,8 @@ def cmd_lookup_prompts():
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "lookup_prompts.json").write_text(json.dumps(
-        {"what": "lookup when the query is the same fact under a second prompt; validation facts; first hit right",
+        {"what": "lookup when the query is the same fact under a second prompt; validation facts; right = the"
+                 " first hit is about the query's subject",
          "prompts": {r: {"first": first[r], "second": alt[r], "subject_in_first": place(first[r]),
                          "subject_in_second": place(alt[r]), "facts": int((rel == r).sum())} for r in sorted(alt)},
          "pairs": rows, "manifest": ex.manifest()}, indent=1) + "\n")

@@ -1,0 +1,434 @@
+{
+ "what": "the rotation as a search among the validation facts: is a mapped key's nearest neighbour its own counterpart? At the layers stage 0 read at (full rotation) and the best cell of the grid",
+ "pairs": [
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "candidates": 980,
+   "stage0_layers": [
+    22,
+    5
+   ],
+   "first_hit_right": 0.36530612244897964,
+   "right_in_ten": 0.7132653061224491,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    12,
+    14
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.5
+   ],
+   "grid_best_first_hit_right": 0.7775510204081634
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "candidates": 980,
+   "stage0_layers": [
+    23,
+    6
+   ],
+   "first_hit_right": 0.27142857142857146,
+   "right_in_ten": 0.6581632653061225,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    10,
+    12
+   ],
+   "grid_best_depth": [
+    0.4166666666666667,
+    0.3
+   ],
+   "grid_best_first_hit_right": 0.7479591836734695
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "candidates": 980,
+   "stage0_layers": [
+    23,
+    10
+   ],
+   "first_hit_right": 0.45510204081632655,
+   "right_in_ten": 0.8336734693877552,
+   "shuffled_first_hit_right": 0.0020408163265306124,
+   "grid_best_layers": [
+    18,
+    16
+   ],
+   "grid_best_depth": [
+    0.75,
+    0.5714285714285714
+   ],
+   "grid_best_first_hit_right": 0.763265306122449
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "candidates": 980,
+   "stage0_layers": [
+    4,
+    3
+   ],
+   "first_hit_right": 0.7275510204081633,
+   "right_in_ten": 0.9775510204081633,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    6,
+    16
+   ],
+   "grid_best_depth": [
+    0.25,
+    0.7272727272727273
+   ],
+   "grid_best_first_hit_right": 0.7602040816326532
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "candidates": 980,
+   "stage0_layers": [
+    9,
+    7
+   ],
+   "first_hit_right": 0.7020408163265307,
+   "right_in_ten": 0.9622448979591838,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    14,
+    18
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.75
+   ],
+   "grid_best_first_hit_right": 0.8040816326530613
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "candidates": 980,
+   "stage0_layers": [
+    12,
+    14
+   ],
+   "first_hit_right": 0.7959183673469389,
+   "right_in_ten": 0.9785714285714286,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    14,
+    12
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.3
+   ],
+   "grid_best_first_hit_right": 0.803061224489796
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "candidates": 980,
+   "stage0_layers": [
+    12,
+    8
+   ],
+   "first_hit_right": 0.7714285714285715,
+   "right_in_ten": 0.9683673469387756,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    16,
+    16
+   ],
+   "grid_best_depth": [
+    0.5714285714285714,
+    0.5714285714285714
+   ],
+   "grid_best_first_hit_right": 0.8295918367346939
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "candidates": 980,
+   "stage0_layers": [
+    12,
+    4
+   ],
+   "first_hit_right": 0.676530612244898,
+   "right_in_ten": 0.9551020408163267,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    14,
+    16
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.7272727272727273
+   ],
+   "grid_best_first_hit_right": 0.8357142857142857
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "candidates": 980,
+   "stage0_layers": [
+    33,
+    7
+   ],
+   "first_hit_right": 0.4285714285714286,
+   "right_in_ten": 0.7571428571428572,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    14,
+    12
+   ],
+   "grid_best_depth": [
+    0.35,
+    0.5
+   ],
+   "grid_best_first_hit_right": 0.7755102040816327
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "candidates": 980,
+   "stage0_layers": [
+    10,
+    7
+   ],
+   "first_hit_right": 0.7418367346938776,
+   "right_in_ten": 0.9591836734693878,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    12,
+    14
+   ],
+   "grid_best_depth": [
+    0.3,
+    0.5
+   ],
+   "grid_best_first_hit_right": 0.8234693877551021
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "candidates": 980,
+   "stage0_layers": [
+    23,
+    7
+   ],
+   "first_hit_right": 0.7214285714285715,
+   "right_in_ten": 0.9581632653061225,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    14,
+    14
+   ],
+   "grid_best_depth": [
+    0.35,
+    0.5
+   ],
+   "grid_best_first_hit_right": 0.8418367346938777
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "candidates": 980,
+   "stage0_layers": [
+    11,
+    5
+   ],
+   "first_hit_right": 0.65,
+   "right_in_ten": 0.9418367346938776,
+   "shuffled_first_hit_right": 0.0020408163265306124,
+   "grid_best_layers": [
+    14,
+    16
+   ],
+   "grid_best_depth": [
+    0.35,
+    0.7272727272727273
+   ],
+   "grid_best_first_hit_right": 0.7989795918367347
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "candidates": 980,
+   "stage0_layers": [
+    20,
+    7
+   ],
+   "first_hit_right": 0.476530612244898,
+   "right_in_ten": 0.7959183673469389,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    14,
+    18
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.75
+   ],
+   "grid_best_first_hit_right": 0.7622448979591837
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "candidates": 980,
+   "stage0_layers": [
+    8,
+    10
+   ],
+   "first_hit_right": 0.7510204081632654,
+   "right_in_ten": 0.9612244897959185,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    2,
+    2
+   ],
+   "grid_best_depth": [
+    0.07142857142857142,
+    0.07142857142857142
+   ],
+   "grid_best_first_hit_right": 0.8255102040816328
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "candidates": 980,
+   "stage0_layers": [
+    22,
+    13
+   ],
+   "first_hit_right": 0.6816326530612246,
+   "right_in_ten": 0.9173469387755103,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    14,
+    12
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.3
+   ],
+   "grid_best_first_hit_right": 0.826530612244898
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "candidates": 980,
+   "stage0_layers": [
+    8,
+    4
+   ],
+   "first_hit_right": 0.5316326530612245,
+   "right_in_ten": 0.8836734693877552,
+   "shuffled_first_hit_right": 0.004081632653061225,
+   "grid_best_layers": [
+    14,
+    16
+   ],
+   "grid_best_depth": [
+    0.5,
+    0.7272727272727273
+   ],
+   "grid_best_first_hit_right": 0.7959183673469389
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "candidates": 980,
+   "stage0_layers": [
+    20,
+    6
+   ],
+   "first_hit_right": 0.5020408163265306,
+   "right_in_ten": 0.839795918367347,
+   "shuffled_first_hit_right": 0.0010204081632653062,
+   "grid_best_layers": [
+    16,
+    18
+   ],
+   "grid_best_depth": [
+    0.7272727272727273,
+    0.75
+   ],
+   "grid_best_first_hit_right": 0.7683673469387756
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "candidates": 980,
+   "stage0_layers": [
+    10,
+    7
+   ],
+   "first_hit_right": 0.7000000000000001,
+   "right_in_ten": 0.9704081632653062,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    16,
+    14
+   ],
+   "grid_best_depth": [
+    0.7272727272727273,
+    0.5
+   ],
+   "grid_best_first_hit_right": 0.8214285714285715
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "candidates": 980,
+   "stage0_layers": [
+    18,
+    15
+   ],
+   "first_hit_right": 0.6989795918367347,
+   "right_in_ten": 0.9418367346938776,
+   "shuffled_first_hit_right": 0.0,
+   "grid_best_layers": [
+    16,
+    12
+   ],
+   "grid_best_depth": [
+    0.7272727272727273,
+    0.3
+   ],
+   "grid_best_first_hit_right": 0.7571428571428572
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "candidates": 980,
+   "stage0_layers": [
+    15,
+    7
+   ],
+   "first_hit_right": 0.6510204081632653,
+   "right_in_ten": 0.9479591836734694,
+   "shuffled_first_hit_right": 0.005102040816326531,
+   "grid_best_layers": [
+    16,
+    16
+   ],
+   "grid_best_depth": [
+    0.7272727272727273,
+    0.5714285714285714
+   ],
+   "grid_best_first_hit_right": 0.8132653061224491
+  }
+ ],
+ "manifest": {
+  "commit": "f0cfd2cf7f7d1e740cb8fee66e4107d0d234f95d",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T22:18:27Z"
+ }
+}

@@ -79,3 +79,19 @@ def rank_of_own(query: torch.Tensor, index: torch.Tensor) -> torch.Tensor:
     c = torch.nn.functional.normalize(index.to(torch.float64), dim=1)
     sim = q @ c.T
     return (sim > sim.diagonal()[:, None]).sum(1)
+
+
+def rank_of_same(query: torch.Tensor, index: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
+    """As ``rank_of_own``, but any row of the index with the query's LABEL is a
+    right answer: the number of rows nearer than the nearest right one.
+
+    Used with the fact's subject as the label. Two facts about one subject
+    whose prompts begin alike ("Who is X's father", "Who is X's mother") have
+    the same key at X: the model has not yet read which was asked. A search
+    cannot tell them apart and should not be marked down for it."""
+    q = torch.nn.functional.normalize(query.to(torch.float64), dim=1)
+    c = torch.nn.functional.normalize(index.to(torch.float64), dim=1)
+    sim = q @ c.T
+    same = labels[:, None] == labels[None, :]
+    best = sim.masked_fill(~same, -float("inf")).max(1).values
+    return (sim > best[:, None]).sum(1)

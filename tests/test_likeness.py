@@ -56,3 +56,12 @@ def test_rank_of_own():
     assert (unrelated == 0).double().mean() < 0.2
     q = torch.tensor([[1.0, 0.0], [0.0, 1.0]]); idx = torch.tensor([[0.0, 2.0], [0.0, 3.0]])
     assert likeness.rank_of_own(q, idx).tolist() == [0, 0]      # ties are not counted as nearer
+
+
+def test_rank_of_same_counts_any_row_with_the_label():
+    q = torch.tensor([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]])
+    idx = torch.tensor([[1.0, 0.1], [1.0, 0.0], [0.0, 1.0]])
+    # rows 0 and 1 are one subject: row 1 of the index is nearest to query 0, and that is right
+    assert likeness.rank_of_own(q, idx).tolist() == [1, 0, 0]
+    assert likeness.rank_of_same(q, idx, torch.tensor([7, 7, 9])).tolist() == [0, 0, 0]
+    assert likeness.rank_of_same(q, idx, torch.tensor([1, 2, 3])).tolist() == [1, 0, 0]
