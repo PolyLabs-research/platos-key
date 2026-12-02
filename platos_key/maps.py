@@ -27,6 +27,19 @@ import torch
 
 RANK_TOL = 1e-6
 
+# Above this size an eigendecomposition is made on the CPU. On this machine the
+# GPU library's routine overwrites the process's memory at size 2,473 (it still
+# returns the right answer, and the process dies later, somewhere else); sizes
+# up to 2,300 ran clean in the same test. See docs/decisions.md, D4.
+GPU_EIGH_LIMIT = 2048
+
+
+def eigh(m: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    if m.is_cuda and m.shape[-1] > GPU_EIGH_LIMIT:
+        lam, v = torch.linalg.eigh(m.cpu())
+        return lam.to(m.device), v.to(m.device)
+    return torch.linalg.eigh(m)
+
 
 @dataclass
 class Map:
@@ -49,11 +62,11 @@ def polar(m: torch.Tensor) -> torch.Tensor:
     m = m.to(torch.float64)
     d_b, d_a = m.shape
     if d_a <= d_b:
-        lam, v = torch.linalg.eigh(m.T @ m)
+        lam, v = eigh(m.T @ m)
         keep = lam > (RANK_TOL ** 2) * lam.max()
         v, lam = v[:, keep], lam[keep]
         return (m @ v) * lam.rsqrt() @ v.T
-    lam, u = torch.linalg.eigh(m @ m.T)
+    lam, u = eigh(m @ m.T)
     keep = lam > (RANK_TOL ** 2) * lam.max()
     u, lam = u[:, keep], lam[keep]
     return u * lam.rsqrt() @ (u.T @ m)
@@ -96,7 +109,7 @@ def fit_random(z_a: torch.Tensor, z_b: torch.Tensor, seed: int) -> Map:
 
 def principal_axes(centred: torch.Tensor, k: int) -> torch.Tensor:
     """The top k principal directions of centred keys, as columns (d, k)."""
-    lam, v = torch.linalg.eigh(centred.T @ centred)
+    lam, v = eigh(centred.T @ centred)
     return v[:, torch.argsort(lam, descending=True)[:k]]
 
 
@@ -148,13 +161,13 @@ def basis(z: torch.Tensor) -> Basis:
     mu, c = centre(z)
     n, d = c.shape
     if n <= d:
-        lam, u = torch.linalg.eigh(c @ c.T)
+        lam, u = eigh(c @ c.T)
         order = torch.argsort(lam, descending=True)
         lam, u = lam[order], u[:, order]
         keep = lam > (RANK_TOL ** 2) * lam[0]
         s, u = lam[keep].sqrt(), u[:, keep]
         return Basis(mu, u, s, (c.T @ u) / s)
-    lam, v = torch.linalg.eigh(c.T @ c)
+    lam, v = eigh(c.T @ c)
     order = torch.argsort(lam, descending=True)
     lam, v = lam[order], v[:, order]
     keep = lam > (RANK_TOL ** 2) * lam[0]

@@ -53,10 +53,7 @@ def procrustes(a: maps.Basis, b: maps.Basis, k: int | None = None) -> float:
     a = maps.Basis(a.mu, a.u[:, :k], a.s[:k], a.v[:, :k])
     b = maps.Basis(b.mu, b.u[:, :k], b.s[:k], b.v[:, :k])
     inner = (b.u * b.s).T @ (a.u * a.s)
-    if inner.shape[0] <= inner.shape[1]:
-        lam = torch.linalg.eigvalsh(inner @ inner.T)
-    else:
-        lam = torch.linalg.eigvalsh(inner.T @ inner)
+    lam, _ = maps.eigh(inner @ inner.T if inner.shape[0] <= inner.shape[1] else inner.T @ inner)
     return (lam.clamp_min(0).sqrt().sum() / (torch.linalg.norm(a.s) * torch.linalg.norm(b.s))).item()
 
 

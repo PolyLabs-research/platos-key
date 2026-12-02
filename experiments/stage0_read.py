@@ -201,7 +201,7 @@ def judge(name: str):
     chain_ratio = [c["chain"] / c["direct"] for c in chains if c["direct"] > 0]
     kept = {str(k): [p["compressed"][str(k)] / p["rotation"] for p in pairs if str(k) in p["compressed"] and p["rotation"] > 0]
             for k in s0.COMPONENTS}
-    depth = [p["depth"][1] for p in pairs]
+    strict_ratio = [p["rotation_strict"] / p["self_swap_strict"] for p in pairs if p["self_swap_strict"] > 0]
     measured = {
         "P1_min_margin_over_controls": min(margin),
         "P1_max_control": max(worst_control),
@@ -209,9 +209,10 @@ def judge(name: str):
         "P2_median_ratio_to_self_swap": median(ratio),
         "P3_median_chain_over_direct": median(chain_ratio),
         "P3_min_chain_over_direct": min(chain_ratio),
+        "P4_median_kept_512": median(kept["512"]),
         "P4_median_kept_256": median(kept["256"]),
         "P4_median_kept_16": median(kept["16"]),
-        "P5_median_recipient_depth": median(depth),
+        "P5_median_strict_ratio_to_self_swap": median(strict_ratio),
     }
     print()
     print(f"rotation: median {median(rot):.3f} (range {min(rot):.3f}-{max(rot):.3f});"
@@ -220,6 +221,11 @@ def judge(name: str):
     print(f"chains: {len(chain_ratio)}, chain/direct median {median(chain_ratio):.3f}, min {min(chain_ratio):.3f},"
           f" at or above 0.95: {sum(r >= 0.95 for r in chain_ratio)}")
     print("kept by components: " + ", ".join(f"{k}: {median(v):.3f}" for k, v in kept.items()))
+    print(f"stricter rule: rotation median {median([p['rotation_strict'] for p in pairs]):.3f},"
+          f" self-swap median {median([p['self_swap_strict'] for p in pairs]):.3f},"
+          f" the recipient on the donor fact's own prompt {median([p['own_prompt_strict'] for p in pairs]):.3f}")
+    print(f"controls, median: shuffled {median([p['shuffled'] for p in pairs]):.3f}, random {median([p['random'] for p in pairs]):.3f},"
+          f" mean only {median([p['mean_only'] for p in pairs]):.3f}; no swap says the donor's answer: {max(p['no_swap_says_donor'] for p in pairs):.3f} at most")
     print()
     for key, value in measured.items():
         print(f"{key:36s} {value:7.3f}")

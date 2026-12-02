@@ -90,3 +90,47 @@ The numbers a pair produces do not depend on this change.
 A crash loses work but should not change a result. Memory being overwritten could in
 principle also change a number without a crash, so before stage 0's reading is trusted the
 scan of two pairs is repeated and compared cell for cell.
+
+## D4. The cause of the crashes, found; D3's guess was wrong (2026-12-02)
+
+The pilot died twice more (once with glibc's "corrupted double-linked list", once at exit).
+Going through all ten deaths again, the thing they share is not large copies (D3's guess) but
+one pair of models: Llama-3.2-3B with Granite-3.1-2B. That pair shares 2,473 training facts,
+more than any other, and decomposing a layer's keys for it means an eigendecomposition of
+size 2,473. Every run that died had made one, or was making one.
+
+Tested directly (`/tmp` scripts, 2026-12-02 about 19:20 UTC), on random matrices, with the
+process's memory churned after each call so that damage is met quickly:
+
+| size | repeats | outcome |
+|---|---|---|
+| 2,000 | 25 | clean |
+| 2,181 | 40 | clean |
+| 2,300 | 40 | clean |
+| 2,473 | 25 asked | segmentation fault after 11 |
+
+At 2,473 the routine still returns the right answer (residual 1e-15); it overwrites memory
+that is not its own, and the process dies later, somewhere else. The library is the GPU
+eigendecomposition inside the borrowed PyTorch build (ROCm 7.2).
+
+**Done:** eigendecompositions larger than 2,048 are made on the CPU (`maps.eigh`), which takes
+1.6 s at size 2,473 on one core. Thirty decompositions of a 2,473-fact layer then ran clean
+under the same churn. The megabyte-at-a-time copies of D3 are harmless and stay.
+
+**What this means for numbers already made.** The scan and the pilot made such
+decompositions on the GPU. They returned right answers, and a damaged process dies rather
+than carries on in every case seen, but damage that changes a number without a death cannot
+be ruled out from that alone. What speaks against it:
+
+- two pairs scanned twice, in separate processes, agree in all 337 cells and every self-swap
+  layer, to the swap (`docs/data/stage0/recheck.json`); neither is the Llama-Granite pair;
+- three cells fitted with the full rotation in both the first scan and the second agree
+  exactly;
+- the pilot recomputes every pair's transfer and self-swap at its chosen layers, the
+  Llama-Granite pairs included, in a process separate from the scan's: all 20 pairs agree
+  exactly.
+
+The validation scan only chose layers; the reading is made with the fixed code.
+
+The runner's log lines "died with 0" in `pilot.log` are a fault in the runner (it printed the
+wrong variable); the deaths were real. Mended.

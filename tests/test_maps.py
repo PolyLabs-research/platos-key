@@ -160,3 +160,12 @@ def test_to_device_copies_in_pieces_without_change():
     for shape in ((700, 3072), (3, 5), (0, 4)):
         arr = rng.standard_normal(shape).astype(np.float32)
         assert np.array_equal(ex.to_device(arr, "cpu").numpy(), arr)
+
+
+def test_large_eigh_goes_to_the_cpu_and_agrees():
+    g = torch.Generator().manual_seed(31)
+    c = torch.randn(60, 80, generator=g, dtype=torch.float64)
+    m = c @ c.T
+    lam, v = maps.eigh(m)
+    assert torch.allclose((v * lam) @ v.T, m, atol=1e-9)
+    assert maps.GPU_EIGH_LIMIT <= 2300      # sizes above 2,300 are not known to be safe on the GPU
