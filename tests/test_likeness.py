@@ -36,3 +36,11 @@ def test_neighbours_exclude_self():
     near = likeness.neighbours(z, 5)
     assert near.shape == (50, 5)
     assert not (near == torch.arange(50)[:, None]).any()
+
+
+def test_procrustes_on_top_components():
+    z_a, z_b, _ = planted(300, 30, 48, seed=24, noise=0.5)
+    a, b = maps.basis(z_a), maps.basis(z_b)
+    full, top = likeness.procrustes(a, b), likeness.procrustes(a, b, 8)
+    assert 0 < full <= 1 and 0 < top <= 1
+    assert abs(likeness.procrustes(a, b, 10_000) - full) < 1e-12

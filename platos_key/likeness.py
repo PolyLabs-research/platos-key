@@ -47,8 +47,11 @@ def mutual_knn(near_a: torch.Tensor, near_b: torch.Tensor) -> float:
     return shared.double().mean().item()
 
 
-def procrustes(a: maps.Basis, b: maps.Basis) -> float:
-    """Sum of the singular values of Z_B^T Z_A over |Z_A| |Z_B|."""
+def procrustes(a: maps.Basis, b: maps.Basis, k: int | None = None) -> float:
+    """Sum of the singular values of Z_B^T Z_A over |Z_A| |Z_B|; with ``k``,
+    of the keys' top k principal components only."""
+    a = maps.Basis(a.mu, a.u[:, :k], a.s[:k], a.v[:, :k])
+    b = maps.Basis(b.mu, b.u[:, :k], b.s[:k], b.v[:, :k])
     inner = (b.u * b.s).T @ (a.u * a.s)
     if inner.shape[0] <= inner.shape[1]:
         lam = torch.linalg.eigvalsh(inner @ inner.T)

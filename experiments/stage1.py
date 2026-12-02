@@ -33,9 +33,10 @@ MEASURES = ("cka", "mknn", "mknn_centred", "procrustes", "explained", "cosine")
 # ---- likeness ----------------------------------------------------------------
 
 def likeness_pair(a: ex.Store, b: ex.Store, fact_list) -> dict[str, np.ndarray]:
-    """Every measure for every pair of layers. Arrays are (layers of a, layers of b);
-    the two that need a fit are filled on stage 0's grid only (NaN elsewhere) and
-    are given for both directions."""
+    """Every measure for every pair of layers. Arrays are (layers of a, layers of b).
+    The measures that need a fit are filled on stage 0's grid only (NaN elsewhere),
+    with the same rotation stage 0's grid used (the top ``s0.COARSE`` components),
+    and the two scored on held-out facts are given for both directions."""
     usable = s0.usable_for([a, b])
     train = s0.rows_of(fact_list, usable, "train")
     val = s0.rows_of(fact_list, usable, "val")
@@ -63,9 +64,9 @@ def likeness_pair(a: ex.Store, b: ex.Store, fact_list) -> dict[str, np.ndarray]:
     val_b = {l: b.take(val, l) for l in gb}
     for la in ga:
         for lb in gb:
-            fit = maps.fit_bases(base_a[la], base_b[lb])
-            back = maps.FactoredMap(fit.mu_b, fit.mu_a, 1 / fit.scale, fit.vb, fit.p.T, fit.va)
-            out["procrustes"][la, lb] = likeness.procrustes(base_a[la], base_b[lb])
+            fit = maps.fit_bases(base_a[la], base_b[lb], s0.COARSE)
+            back = maps.fit_bases(base_b[lb], base_a[la], s0.COARSE)
+            out["procrustes"][la, lb] = likeness.procrustes(base_a[la], base_b[lb], s0.COARSE)
             out["explained_ab"][la, lb] = likeness.explained(fit, val_a[la], val_b[lb])
             out["cosine_ab"][la, lb] = likeness.cosine(fit, val_a[la], val_b[lb])
             out["explained_ba"][la, lb] = likeness.explained(back, val_b[lb], val_a[la])
