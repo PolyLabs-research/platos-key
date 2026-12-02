@@ -124,3 +124,82 @@ def compose(first: Map, second: Map) -> Map:
     rot = second.rot @ first.rot
     mu_c = second.mu_b + second.scale * (first.mu_b - second.mu_a) @ second.rot.T
     return Map(first.mu_a, mu_c, first.scale * second.scale, rot)
+
+
+# ---- the same fit, factored ---------------------------------------------------
+#
+# A scan fits a rotation for every pair of layers. Done as above that is one
+# large eigendecomposition for each pair. Instead, decompose each layer's
+# centred keys once (Z = U S V^T, facts by directions); then for a pair of
+# layers M = Z_B^T Z_A = V_B (S_B U_B^T U_A S_A) V_A^T, and the rotation is
+# V_B polar(S_B U_B^T U_A S_A) V_A^T: a small problem per pair, the same answer.
+# Keeping only the first k columns is the post's fit on the top k principal
+# components.
+
+@dataclass
+class Basis:
+    mu: torch.Tensor   # (d,)
+    u: torch.Tensor    # (facts, r)  one row per fact, in the order given
+    s: torch.Tensor    # (r,)        descending
+    v: torch.Tensor    # (d, r)
+
+
+def basis(z: torch.Tensor) -> Basis:
+    mu, c = centre(z)
+    n, d = c.shape
+    if n <= d:
+        lam, u = torch.linalg.eigh(c @ c.T)
+        order = torch.argsort(lam, descending=True)
+        lam, u = lam[order], u[:, order]
+        keep = lam > (RANK_TOL ** 2) * lam[0]
+        s, u = lam[keep].sqrt(), u[:, keep]
+        return Basis(mu, u, s, (c.T @ u) / s)
+    lam, v = torch.linalg.eigh(c.T @ c)
+    order = torch.argsort(lam, descending=True)
+    lam, v = lam[order], v[:, order]
+    keep = lam > (RANK_TOL ** 2) * lam[0]
+    s, v = lam[keep].sqrt(), v[:, keep]
+    return Basis(mu, (c @ v) / s, s, v)
+
+
+def shuffled(a: Basis, seed: int) -> Basis:
+    """Control: the donor's facts paired to the wrong facts."""
+    g = torch.Generator().manual_seed(seed)
+    perm = torch.randperm(a.u.shape[0], generator=g).to(a.u.device)
+    return Basis(a.mu, a.u[perm], a.s, a.v)
+
+
+@dataclass
+class FactoredMap:
+    mu_a: torch.Tensor
+    mu_b: torch.Tensor
+    scale: float
+    va: torch.Tensor   # (d_A, r_A)
+    p: torch.Tensor    # (r_B, r_A)
+    vb: torch.Tensor   # (d_B, r_B)
+
+    def __call__(self, z_a: torch.Tensor) -> torch.Tensor:
+        z = z_a.to(self.p.dtype)
+        return self.mu_b + self.scale * (((z - self.mu_a) @ self.va) @ self.p.T) @ self.vb.T
+
+    @property
+    def rot(self) -> torch.Tensor:
+        return self.vb @ self.p @ self.va.T
+
+
+def fit_bases(a: Basis, b: Basis, k: int | None = None) -> FactoredMap:
+    """The post's map from two bases over the same facts; with ``k``, between
+    the top k principal components of each (the rest of the recipient's key is
+    left at its training mean)."""
+    ua, sa, va = a.u[:, :k], a.s[:k], a.v[:, :k]
+    ub, sb, vb = b.u[:, :k], b.s[:k], b.v[:, :k]
+    p = polar((ub * sb).T @ (ua * sa))
+    scale = (torch.linalg.norm(sb) / torch.linalg.norm(sa)).item()
+    return FactoredMap(a.mu, b.mu, scale, va, p, vb)
+
+
+def compose_factored(first: FactoredMap, second: FactoredMap) -> FactoredMap:
+    """A -> B then B -> C as one map; see ``compose``."""
+    p = second.p @ (second.va.T @ first.vb) @ first.p
+    mu_c = second.mu_b + second.scale * (((first.mu_b - second.mu_a) @ second.va) @ second.p.T) @ second.vb.T
+    return FactoredMap(first.mu_a, mu_c, first.scale * second.scale, first.va, p, second.vb)

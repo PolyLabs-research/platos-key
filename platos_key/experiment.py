@@ -74,14 +74,35 @@ def temperature() -> float:
     return max(vals) if vals else 0.0
 
 
-def cool(limit: float = 96.0, resume: float = 85.0) -> float:
-    """Wait while the chip is at ``limit`` or above; returns seconds waited."""
-    if temperature() < limit:
-        return 0.0
-    t0 = time.time()
-    while temperature() > resume:
-        time.sleep(2)
-    return time.time() - t0
+class Pacer:
+    """Holds the chip near a target temperature by resting between pieces of work.
+
+    GPU work alone takes this machine to 98-99 C within seconds, and other
+    sessions' jobs are paused by their own governors at 95 C. Called after each
+    piece of work, this rests for a share of the time the piece took; the share
+    grows while the chip is above the target and shrinks while it is below.
+    """
+
+    def __init__(self, target: float | None = None, hard: float = 95.0):
+        self.target = float(os.environ.get("PK_TARGET_C", 88.0)) if target is None else target
+        self.hard, self.rest, self.last, self.rested = hard, 0.0, time.time(), 0.0
+
+    def __call__(self) -> None:
+        now = time.time()
+        work, temp = now - self.last, temperature()
+        if temp >= self.target:
+            self.rest = min(self.rest + 0.15 + 0.05 * (temp - self.target), 8.0)
+        else:
+            self.rest = max(self.rest - 0.1, 0.0)
+        if self.rest > 0:
+            time.sleep(min(work * self.rest, 20.0))
+        while temperature() >= self.hard:
+            time.sleep(1.0)
+        self.last = time.time()
+        self.rested += self.last - now
+
+
+pace = Pacer()
 
 
 # ---- provenance --------------------------------------------------------------
@@ -105,8 +126,8 @@ def manifest() -> dict:
 
 def snapshot(name: str) -> str:
     """The revision of a model's files in the local cache."""
-    from huggingface_hub import snapshot_download
-    return Path(snapshot_download(name, local_files_only=True)).name
+    ref = Path(os.environ["HF_HUB_CACHE"]) / ("models--" + name.replace("/", "--")) / "refs" / "main"
+    return ref.read_text().strip()
 
 
 # ---- prompts and keys --------------------------------------------------------

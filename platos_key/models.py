@@ -46,6 +46,11 @@ class Lm:
         if self.lead is None:
             raise ValueError(f"{name}: no start or end token to lead a prompt with")
         self.pad = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.lead
+        self.after_batch = None      # called after every batch run on the GPU (pacing)
+
+    def _done(self) -> None:
+        if self.after_batch is not None:
+            self.after_batch()
 
     def close(self) -> None:
         del self.model
@@ -109,6 +114,7 @@ class Lm:
                 cols = torch.tensor(shift + [encoded[i].key_pos for i in idx], device=self.device)
                 stack = torch.stack([h[rows, cols] for h in res.hidden_states], dim=1)
                 out_keys[idx] = stack.float().cpu().numpy()
+            self._done()
         return out_keys, top1, rank
 
     # ---- the swap -----------------------------------------------------------
@@ -148,6 +154,7 @@ class Lm:
                         b_mask = torch.cat([b_mask, torch.ones_like(nxt[:, None])], dim=1)
             finally:
                 handle.remove()
+            self._done()
         return out
 
     @torch.no_grad()
@@ -163,6 +170,7 @@ class Lm:
                 if step + 1 < new_tokens:
                     b_ids = torch.cat([b_ids, nxt[:, None]], dim=1)
                     b_mask = torch.cat([b_mask, torch.ones_like(nxt[:, None])], dim=1)
+            self._done()
         return out
 
     def text(self, token_rows: np.ndarray) -> list[str]:

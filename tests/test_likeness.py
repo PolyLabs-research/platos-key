@@ -1,0 +1,38 @@
+"""The likeness measures against cases whose answer is known."""
+import torch
+
+from platos_key import likeness, maps
+from tests.test_maps import planted
+
+
+def test_rotated_copy_is_fully_alike():
+    z_a, z_b, _ = planted(300, 30, 48, seed=21)
+    assert abs(likeness.cka(likeness.gram(z_a), likeness.gram(z_b)) - 1) < 1e-9
+    a, b = maps.basis(z_a), maps.basis(z_b)
+    assert abs(likeness.procrustes(a, b) - 1) < 1e-9
+    for centred in (False, True):
+        na, nb = likeness.neighbours(z_a - z_a.mean(0), 10, centred), likeness.neighbours(z_b - z_b.mean(0), 10, centred)
+        assert likeness.mutual_knn(na, nb) > 0.999
+    fit = maps.fit_bases(maps.basis(z_a[:200]), maps.basis(z_b[:200]))
+    assert likeness.explained(fit, z_a[200:], z_b[200:]) > 0.999
+    assert likeness.cosine(fit, z_a[200:], z_b[200:]) > 0.999
+
+
+def test_unrelated_keys_are_not_alike():
+    g = torch.Generator().manual_seed(22)
+    z_a = torch.randn(400, 30, generator=g, dtype=torch.float64)
+    z_b = torch.randn(400, 48, generator=g, dtype=torch.float64)
+    assert likeness.cka(likeness.gram(z_a), likeness.gram(z_b)) < 0.25
+    near = likeness.mutual_knn(likeness.neighbours(z_a), likeness.neighbours(z_b))
+    assert near < 0.08                      # chance is k / (n - 1) = 0.025
+    fit = maps.fit_bases(maps.basis(z_a[:300]), maps.basis(z_b[:300]))
+    assert likeness.explained(fit, z_a[300:], z_b[300:]) < 0.05
+    assert abs(likeness.cosine(fit, z_a[300:], z_b[300:])) < 0.1
+
+
+def test_neighbours_exclude_self():
+    g = torch.Generator().manual_seed(23)
+    z = torch.randn(50, 8, generator=g, dtype=torch.float64)
+    near = likeness.neighbours(z, 5)
+    assert near.shape == (50, 5)
+    assert not (near == torch.arange(50)[:, None]).any()

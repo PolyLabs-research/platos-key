@@ -52,10 +52,10 @@ def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: 
     ids, mask, cols = ex.host_tensors(lm, enc, hosts)
     want = b.answer_tok[donors]
     answers = [fact_list[s].answer for s in donors]
-    za, zb = a.take(train, la), b.take(train, lb)
+    base_a, base_b = maps.basis(a.take(train, la)), maps.basis(b.take(train, lb))
     donor_keys = a.take(donors, la)
 
-    fit = maps.fit_rotation(za, zb)
+    fit = maps.fit_bases(base_a, base_b)
     said = lm.swapped(ids, mask, cols, lb, fit(donor_keys).to(torch.float32), new_tokens=s0.NEW_TOKENS)
     rot_first = said[:, 0] == want
     rot_strict = ex.starts_with_answer(lm.text(said), answers)
@@ -64,17 +64,18 @@ def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: 
     self_first = said[:, 0] == want
     self_strict = ex.starts_with_answer(lm.text(said), answers)
 
-    seed = CONTROL_SEED
-    shuffled = hits(lm, ids, mask, cols, lb, maps.fit_shuffled(za, zb, seed)(donor_keys), want)
-    random = hits(lm, ids, mask, cols, lb, maps.fit_random(za, zb, seed)(donor_keys), want)
+    wrong = maps.fit_bases(maps.shuffled(base_a, CONTROL_SEED), base_b)
+    shuffled = hits(lm, ids, mask, cols, lb, wrong(donor_keys), want)
+    rand = maps.fit_random(a.take(train, la), b.take(train, lb), CONTROL_SEED)
+    random = hits(lm, ids, mask, cols, lb, rand(donor_keys), want)
     mean = hits(lm, ids, mask, cols, lb, fit.mu_b.repeat(len(donors), 1), want)
 
     plain = lm.plain(ids, mask)[:, 0]
     own_ids, own_mask, _ = ex.host_tensors(lm, enc, donors)
     own_strict = ex.starts_with_answer(lm.text(lm.plain(own_ids, own_mask, new_tokens=s0.NEW_TOKENS)), answers)
 
-    compressed = {str(k): float(np.mean(hits(lm, ids, mask, cols, lb, maps.fit_compressed(za, zb, k)(donor_keys), want)))
-                  for k in s0.COMPONENTS if k < min(a.width, b.width)}
+    compressed = {str(k): float(np.mean(hits(lm, ids, mask, cols, lb, maps.fit_bases(base_a, base_b, k)(donor_keys), want)))
+                  for k in s0.COMPONENTS if k < min(len(base_a.s), len(base_b.s))}
 
     by_relation: dict[str, list[int]] = {}
     for s, h, hs in zip(donors, rot_first, self_first):
@@ -85,7 +86,6 @@ def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: 
     key = f"{ex.SHORT[a.name]}__{ex.SHORT[b.name]}"
     arrays[key + "__donors"], arrays[key + "__hosts"] = donors, hosts
     arrays[key + "__rotation"], arrays[key + "__self"] = rot_first, self_first
-    ex.cool()
     return {
         "donor": a.name, "recipient": b.name, "layers": [int(la), int(lb)],
         "depth": [la / a.n_layers, lb / b.n_layers],
@@ -97,7 +97,7 @@ def read_pair(lm: Lm, enc, a: ex.Store, b: ex.Store, layers, fact_list, arrays: 
         "no_swap_says_donor": float(np.mean(plain == want)),
         "no_swap_says_own": float(np.mean(plain == b.answer_tok[hosts])),
         "compressed": compressed, "by_relation": by_relation,
-        "map_rank": int(min(len(train) - 1, a.width, b.width)),
+        "map_rank": int(min(len(base_a.s), len(base_b.s))),
     }
 
 
@@ -113,12 +113,13 @@ def read_chain(lm: Lm, enc, a: ex.Store, b: ex.Store, c: ex.Store, found, fact_l
     ids, mask, cols = ex.host_tensors(lm, enc, hosts)
     want = c.answer_tok[donors]
     donor_keys = a.take(donors, la)
-    direct = maps.fit_rotation(a.take(train_ac, la), c.take(train_ac, lc))
-    chain = maps.compose(maps.fit_rotation(a.take(train_ab, la), b.take(train_ab, lb)),
-                         maps.fit_rotation(b.take(train_bc, lb), c.take(train_bc, lc)))
+    direct = maps.fit_bases(maps.basis(a.take(train_ac, la)), maps.basis(c.take(train_ac, lc)))
+    chain = maps.compose_factored(
+        maps.fit_bases(maps.basis(a.take(train_ab, la)), maps.basis(b.take(train_ab, lb))),
+        maps.fit_bases(maps.basis(b.take(train_bc, lb)), maps.basis(c.take(train_bc, lc))))
     d = hits(lm, ids, mask, cols, lc, direct(donor_keys), want)
     ch = hits(lm, ids, mask, cols, lc, chain(donor_keys), want)
-    ex.cool()
+    ex.pace()
     return {"donor": a.name, "via": b.name, "recipient": c.name, "layers": [int(la), int(lb), int(lc)],
             "swaps": int(len(donors)), "direct": float(d.mean()), "chain": float(ch.mean()),
             "both": float((d & ch).mean())}
@@ -132,7 +133,7 @@ def main(name: str):
     found = s0.scans()
     pairs, chains, arrays = [], [], {}
     for recipient in ex.MODELS:
-        lm = Lm(recipient)
+        lm = s0.load(recipient)
         enc = ex.encode_all(lm, fact_list, template_of)
         others = [m for m in ex.MODELS if m != recipient]
         for donor in others:

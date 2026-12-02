@@ -35,6 +35,12 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
+def load(name: str) -> Lm:
+    lm = Lm(name)
+    lm.after_batch = ex.pace
+    return lm
+
+
 # ---- templates ---------------------------------------------------------------
 
 def cmd_templates():
@@ -45,7 +51,7 @@ def cmd_templates():
     train = [f for f in fact_list if f.split == "train"]
     table: dict[str, dict[str, dict[str, float]]] = {r: {} for r in rels}
     for name in ex.MODELS + ex.WEAK:
-        lm = Lm(name)
+        lm = load(name)
         for r, rel in rels.items():
             members = [f for f in train if f.relation == r]
             for template in facts_mod.templates(rel):
@@ -53,7 +59,6 @@ def cmd_templates():
                 _, top1, _ = lm.keys_and_answers(enc, keys=False, batch_size=256)
                 ans = np.array([e.answer_tok for e in enc])
                 table[r].setdefault(template, {})[name] = float(np.mean((ans >= 0) & (top1 == ans)))
-            ex.cool()
         log(name, "done")
         lm.close()
     chosen = {}
@@ -76,7 +81,7 @@ def cmd_extract():
     template_of = ex.chosen_templates()
     summary = {}
     for name in ex.MODELS + ex.WEAK:
-        lm = Lm(name)
+        lm = load(name)
         enc = ex.encode_all(lm, fact_list, template_of)
         keys, top1, rank = lm.keys_and_answers(enc, batch_size=128)
         d = ex.keys_dir(name)
@@ -98,7 +103,6 @@ def cmd_extract():
         log(name, "layers", lm.n_layers, "width", lm.width, "recalled", summary[name]["recalled"],
             "unusable", summary[name]["unusable"], f"{ex.temperature():.0f} C")
         lm.close()
-        ex.cool()
     (OUT / "extract.json").write_text(json.dumps({"models": summary, "manifest": ex.manifest()}, indent=1) + "\n")
 
 
@@ -126,6 +130,14 @@ def grid(n_layers: int) -> list[int]:
 
 # ---- scan --------------------------------------------------------------------
 
+def bases(store: ex.Store, rows: np.ndarray, layers) -> dict[int, maps.Basis]:
+    out = {}
+    for layer in layers:
+        out[layer] = maps.basis(store.take(rows, layer))
+        ex.pace()
+    return out
+
+
 def scan_one(lm_b: Lm, enc_b, a: ex.Store, b: ex.Store, fact_list) -> dict:
     """Donor a into recipient b, on validation facts, over the grid of layers."""
     usable = usable_for([a, b])
@@ -134,22 +146,24 @@ def scan_one(lm_b: Lm, enc_b, a: ex.Store, b: ex.Store, fact_list) -> dict:
     ids, mask, cols = ex.host_tensors(lm_b, enc_b, hosts)
     want = b.answer_tok[donors]
     acc: dict[tuple[int, int], float] = {}
+    base_a: dict[int, maps.Basis] = {}
+    base_b: dict[int, maps.Basis] = {}
 
     def cells(layers_a, layers_b):
+        base_a.update(bases(a, train, [l for l in layers_a if l not in base_a]))
+        base_b.update(bases(b, train, [l for l in layers_b if l not in base_b]))
         for lb in layers_b:
-            zb = b.take(train, lb)
             todo = [la for la in layers_a if (la, lb) not in acc]
             if not todo:
                 continue
             vecs = []
             for la in todo:
-                fit = maps.fit_rotation(a.take(train, la), zb)
-                vecs.append(fit(a.take(donors, la)).to(torch.float32))
+                vecs.append(maps.fit_bases(base_a[la], base_b[lb])(a.take(donors, la)).to(torch.float32))
+                ex.pace()
             said = lm_b.swapped(ids.repeat(len(todo), 1), mask.repeat(len(todo), 1), cols.repeat(len(todo)),
                                 lb, torch.cat(vecs))[:, 0].reshape(len(todo), -1)
             for la, row in zip(todo, said):
                 acc[(la, lb)] = float(np.mean(row == want))
-            ex.cool()
 
     cells(grid(a.n_layers), grid(b.n_layers))
     (la0, lb0) = max(acc, key=lambda k: (acc[k], -k[0], -k[1]))
@@ -166,6 +180,7 @@ def scan_one(lm_b: Lm, enc_b, a: ex.Store, b: ex.Store, fact_list) -> dict:
         "self_swap": [self_swap[l] for l in range(b.n_layers)],
         "no_swap_says_donor": float(np.mean(plain == want)),
         "no_swap_says_own": float(np.mean(plain == b.answer_tok[hosts])),
+        "rested_s": round(ex.pace.rested),
     }
 
 
@@ -179,7 +194,7 @@ def cmd_scan():
                    and not (SCAN / f"{ex.SHORT[d]}__{ex.SHORT[recipient]}.json").exists()]
         if not pending:
             continue
-        lm = Lm(recipient)
+        lm = load(recipient)
         enc = ex.encode_all(lm, fact_list, template_of)
         for donor in pending:
             t0 = time.time()

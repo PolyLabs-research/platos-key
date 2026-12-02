@@ -114,3 +114,40 @@ def test_prompt_span():
     from platos_key import facts
     prompt, a, b = facts.prompt_and_span("The capital of {} is", "New Zealand")
     assert prompt == "The capital of New Zealand is" and prompt[a:b] == "New Zealand"
+
+
+def test_factored_fit_equals_direct_fit():
+    for n, d_a, d_b, seed in ((400, 30, 48, 11), (400, 48, 30, 12), (25, 30, 48, 13), (25, 48, 30, 14)):
+        z_a, z_b, _ = planted(n + 50, d_a, d_b, seed=seed, noise=0.3)
+        direct = maps.fit_rotation(z_a[:n], z_b[:n])
+        fact = maps.fit_bases(maps.basis(z_a[:n]), maps.basis(z_b[:n]))
+        assert abs(direct.scale - fact.scale) < 1e-9
+        assert torch.allclose(direct.rot, fact.rot, atol=1e-7)
+        assert torch.allclose(direct(z_a[n:]), fact(z_a[n:]), atol=1e-6)
+
+
+def test_factored_compressed_equals_direct_compressed():
+    z_a, z_b, _ = planted(400, 30, 48, seed=15, noise=0.3)
+    for k in (5, 12, 30):
+        direct = maps.fit_compressed(z_a, z_b, k)
+        fact = maps.fit_bases(maps.basis(z_a), maps.basis(z_b), k)
+        assert abs(direct.scale - fact.scale) < 1e-9
+        assert torch.allclose(direct(z_a), fact(z_a), atol=1e-6)
+
+
+def test_factored_shuffle_equals_direct_shuffle():
+    z_a, z_b, _ = planted(300, 30, 48, seed=16, noise=0.3)
+    direct = maps.fit_shuffled(z_a, z_b, seed=9)
+    fact = maps.fit_bases(maps.shuffled(maps.basis(z_a), seed=9), maps.basis(z_b))
+    assert torch.allclose(direct(z_a), fact(z_a), atol=1e-6)
+
+
+def test_factored_chain_equals_dense_chain():
+    g = torch.Generator().manual_seed(17)
+    z_a = torch.randn(500, 24, generator=g, dtype=torch.float64)
+    z_b = torch.randn(500, 32, generator=g, dtype=torch.float64) + z_a @ torch.randn(24, 32, generator=g, dtype=torch.float64)
+    z_c = torch.randn(500, 40, generator=g, dtype=torch.float64) + z_b @ torch.randn(32, 40, generator=g, dtype=torch.float64)
+    dense = maps.compose(maps.fit_rotation(z_a[:300], z_b[:300]), maps.fit_rotation(z_b[200:], z_c[200:]))
+    fact = maps.compose_factored(maps.fit_bases(maps.basis(z_a[:300]), maps.basis(z_b[:300])),
+                                 maps.fit_bases(maps.basis(z_b[200:]), maps.basis(z_c[200:])))
+    assert torch.allclose(dense(z_a), fact(z_a), atol=1e-6)
