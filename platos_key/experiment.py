@@ -167,16 +167,34 @@ class Store:
         first token of the answer."""
         return (self.answer_tok >= 0) & (self.top1 == self.answer_tok)
 
-    def layer(self, rows: np.ndarray, layer: int, device: str = "cuda") -> torch.Tensor:
-        return torch.from_numpy(np.ascontiguousarray(self.keys[np.sort(rows), layer])).to(device)
-
     def take(self, rows: np.ndarray, layer: int, device: str = "cuda") -> torch.Tensor:
         """Keys of ``rows`` (in the order given) at one layer."""
         order = np.argsort(rows, kind="stable")
         got = np.ascontiguousarray(self.keys[rows[order], layer])
         out = np.empty_like(got)
         out[order] = got
-        return torch.from_numpy(out).to(device)
+        return to_device(out, device)
+
+
+COPY_BYTES = 1 << 20
+
+
+def to_device(array: np.ndarray, device: str = "cuda") -> torch.Tensor:
+    """Copy an array to the GPU about a megabyte at a time.
+
+    Long runs here have died of memory faults in different libraries, always
+    in a phase that makes large host-to-GPU copies (a model being loaded, the
+    training keys of a layer) and never in the phase that makes thousands of
+    small ones (D3). Small pieces cost nothing, so every copy is made of them.
+    """
+    host = torch.from_numpy(array)
+    if device == "cpu" or host.shape[0] == 0:
+        return host.to(device)
+    out = torch.empty(host.shape, dtype=host.dtype, device=device)
+    step = max(1, COPY_BYTES // max(1, host[0].numel() * host.element_size()))
+    for lo in range(0, host.shape[0], step):
+        out[lo: lo + step] = host[lo: lo + step].to(device)
+    return out
 
 
 # ---- which swaps -------------------------------------------------------------

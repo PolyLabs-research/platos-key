@@ -151,3 +151,12 @@ def test_factored_chain_equals_dense_chain():
     fact = maps.compose_factored(maps.fit_bases(maps.basis(z_a[:300]), maps.basis(z_b[:300])),
                                  maps.fit_bases(maps.basis(z_b[200:]), maps.basis(z_c[200:])))
     assert torch.allclose(dense(z_a), fact(z_a), atol=1e-6)
+
+
+def test_to_device_copies_in_pieces_without_change():
+    import numpy as np
+    from platos_key import experiment as ex
+    rng = np.random.default_rng(0)
+    for shape in ((700, 3072), (3, 5), (0, 4)):
+        arr = rng.standard_normal(shape).astype(np.float32)
+        assert np.array_equal(ex.to_device(arr, "cpu").numpy(), arr)

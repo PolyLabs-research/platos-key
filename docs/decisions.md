@@ -66,3 +66,27 @@ Changes, made before any further number was computed:
 - **Heat.** The GPU alone takes the chip to 98-99 C in seconds, which paused another
   session's job. Work is paced to hold 88 C (`experiment.Pacer`), about 40% of the time resting.
 - **Precision.** Models run in bfloat16; float32 is ten times slower on this GPU.
+
+## D3. The crashes go on; what they look like, and what was done (2026-12-02)
+
+The two-step scan died six more times in its first two hours (15:31, 16:02, 16:19, 16:20
+three times) and restarted itself each time; eleven of twenty pairs were done by 17:00 UTC.
+The kernel log puts the faults in different places each time: the GPU's linear-algebra
+library (librocblas), the GPU runtime (libamdhip64), the Python interpreter itself (twice at
+the same address), the C library's allocator, and once a jump to a nonsense address. That is
+what memory being overwritten looks like: the fault shows where the damage was met, not
+where it was done.
+
+What the eight deaths have in common is WHEN. Every one came either while a model was being
+loaded or within seconds of a pair of models starting, which is when each layer's training
+keys (about 30 MB a layer) are copied to the GPU. None came during the cells of a scan, where
+thousands of small copies (under 4 MB) are made. Three deaths in a row at 16:20 came within
+a minute of the one before, which suggests a restart straight after a crash is itself at risk.
+
+So, as a guess that costs nothing to act on: every copy to the GPU is now made about a
+megabyte at a time (`experiment.to_device`). Loading a model cannot be split up this way.
+The numbers a pair produces do not depend on this change.
+
+A crash loses work but should not change a result. Memory being overwritten could in
+principle also change a number without a crash, so before stage 0's reading is trusted the
+scan of two pairs is repeated and compared cell for cell.
