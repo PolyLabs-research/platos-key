@@ -1,0 +1,82 @@
+{
+ "P1_min_margin_over_controls": {
+  "measured": 0.2521186440677966,
+  "bar": [
+   0.15,
+   null
+  ],
+  "holds": true
+ },
+ "P1_max_control": {
+  "measured": 0.08299595141700405,
+  "bar": [
+   null,
+   0.15
+  ],
+  "holds": true
+ },
+ "P2_median_rotation": {
+  "measured": 0.44772467472417377,
+  "bar": [
+   0.36,
+   0.47
+  ],
+  "holds": true
+ },
+ "P2_median_ratio_to_self_swap": {
+  "measured": 0.9288478145343431,
+  "bar": [
+   0.78,
+   0.98
+  ],
+  "holds": true
+ },
+ "P3_median_chain_over_direct": {
+  "measured": 0.9564851797351273,
+  "bar": [
+   0.9,
+   null
+  ],
+  "holds": true
+ },
+ "P3_min_chain_over_direct": {
+  "measured": 0.8253012048192772,
+  "bar": [
+   0.7,
+   null
+  ],
+  "holds": true
+ },
+ "P4_median_kept_512": {
+  "measured": 0.982872750172078,
+  "bar": [
+   0.88,
+   1.03
+  ],
+  "holds": true
+ },
+ "P4_median_kept_256": {
+  "measured": 0.9318528221005,
+  "bar": [
+   0.8,
+   0.97
+  ],
+  "holds": true
+ },
+ "P4_median_kept_16": {
+  "measured": 0.3773073469252004,
+  "bar": [
+   0.28,
+   0.52
+  ],
+  "holds": true
+ },
+ "P5_median_strict_ratio_to_self_swap": {
+  "measured": 0.9378141040545132,
+  "bar": [
+   0.8,
+   1.0
+  ],
+  "holds": true
+ }
+}
