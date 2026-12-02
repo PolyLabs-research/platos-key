@@ -4,6 +4,7 @@
     python -m experiments.stage0 extract     save every model's keys and answers for every fact
     python -m experiments.stage0 scan        validation: transfer at each pair of layers
     python -m experiments.stage0 scan-report copy what the scan found into docs/data/stage0
+    python -m experiments.stage0 recheck     scan two pairs again and compare number for number
     python -m experiments.stage0 pilot       the reading's code on the validation facts
     python -m experiments.stage0 read NAME   the test facts, once, at the layers validation chose
 
@@ -253,6 +254,56 @@ def cmd_scan_report():
               f"self {res['self_swap'][b[1]]:.3f}  n {res['val_swaps']}")
 
 
+RECHECK = (("meta-llama/Llama-3.2-3B", "Qwen/Qwen2.5-1.5B"), ("HuggingFaceTB/SmolLM2-1.7B", "tiiuae/Falcon3-3B-Base"))
+
+
+def cmd_recheck():
+    """Scan two pairs a second time and compare every number with the first.
+
+    The runs here have died of memory faults (D3). A fault that stops a run
+    costs time; memory overwritten WITHOUT a fault could change a number. The
+    same code on the same facts must give the same numbers, so any difference
+    beyond the last digits of a near-tie is a warning."""
+    fact_list = facts_mod.all_facts()
+    template_of = ex.chosen_templates()
+    stores = {m: ex.Store(m) for m in ex.MODELS}
+    again = ex.DATA / "scan-repeat"
+    again.mkdir(parents=True, exist_ok=True)
+    report = []
+    for donor, recipient in RECHECK:
+        path = again / f"{ex.SHORT[donor]}__{ex.SHORT[recipient]}.json"
+        if not path.exists():
+            lm = load(recipient)
+            enc = ex.encode_all(lm, fact_list, template_of)
+            res = scan_one(lm, enc, stores[donor], stores[recipient], fact_list)
+            res["manifest"] = ex.manifest()
+            path.write_text(json.dumps(res) + "\n")
+            lm.close()
+        first = json.loads((SCAN / path.name).read_text())
+        second = json.loads(path.read_text())
+        n = first["val_swaps"]
+        diffs = {}
+        for key in ("cells", "cells_full"):
+            a = {(la, lb): v for la, lb, v in first[key]}
+            b = {(la, lb): v for la, lb, v in second[key]}
+            assert a.keys() == b.keys(), "the two scans visited different cells"
+            swaps = [abs(a[c] - b[c]) * n for c in a]
+            diffs[key] = {"cells": len(a), "cells_differing": int(sum(d > 1e-9 for d in swaps)),
+                          "largest_difference_in_swaps": float(max(swaps))}
+        self_diff = [abs(x - y) * n for x, y in zip(first["self_swap"], second["self_swap"])]
+        report.append({"donor": donor, "recipient": recipient, "val_swaps": n,
+                       "same_layers_chosen": first["best"] == second["best"],
+                       "first_best": first["best"], "second_best": second["best"],
+                       "grid": diffs["cells"], "close_up": diffs["cells_full"],
+                       "self_swap_layers_differing": int(sum(d > 1e-9 for d in self_diff)),
+                       "self_swap_largest_difference_in_swaps": float(max(self_diff)),
+                       "commits": [first["manifest"]["commit"][:7], second["manifest"]["commit"][:7]]})
+        log(ex.SHORT[donor], "->", ex.SHORT[recipient], report[-1])
+    (OUT / "recheck.json").write_text(json.dumps(
+        {"what": "two pairs scanned a second time and compared with the first, number for number",
+         "pairs": report, "manifest": ex.manifest()}, indent=1) + "\n")
+
+
 if __name__ == "__main__":
     torch.set_num_threads(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -264,6 +315,8 @@ if __name__ == "__main__":
         cmd_scan()
     elif cmd == "scan-report":
         cmd_scan_report()
+    elif cmd == "recheck":
+        cmd_recheck()
     elif cmd == "pilot":
         from experiments import stage0_read
         stage0_read.main("pilot", split="val")
