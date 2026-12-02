@@ -1,5 +1,5 @@
 {
- "what": "lookup by relation: every training and validation fact looked up once among the facts of its fold (about 1,550), with a rotation fitted without that fold",
+ "what": "lookup by relation: every training and validation fact looked up once among the facts of its fold (about 1,550), with a rotation fitted without that fold; right = the first hit is about the query's subject",
  "distinct_answers": {
   "city_in_country": 21,
   "company_ceo": 287,
@@ -38,23 +38,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.32341526520051744,
-   "right_in_ten": 0.652522639068564,
-   "first_hit_right_recalled": 0.37031963470319634,
-   "first_hit_right_not_recalled": 0.3048736462093863,
+   "first_hit_right": 0.3504527813712807,
+   "right_in_ten": 0.6544631306597671,
+   "first_hit_right_recalled": 0.38949771689497714,
+   "first_hit_right_not_recalled": 0.33501805054151623,
    "first_hit_same_relation": 0.7369987063389392,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.7727272727272727,
+     "first_hit_right": 0.8636363636363636,
      "right_in_ten": 0.9090909090909091,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 0.8,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.5176470588235295,
+     "first_hit_right": 0.5215686274509804,
      "right_in_ten": 0.8588235294117647,
      "first_hit_same_relation": 0.8274509803921568,
      "first_hit_right_recalled": 0.625,
@@ -62,23 +62,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.4101633393829401,
-     "right_in_ten": 0.7441016333938294,
+     "first_hit_right": 0.41379310344827586,
+     "right_in_ten": 0.7477313974591652,
      "first_hit_same_relation": 0.8892921960072595,
-     "first_hit_right_recalled": 0.378698224852071,
+     "first_hit_right_recalled": 0.3905325443786982,
      "recalled_by_both": 169
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.9375,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9375,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.8695652173913043,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8695652173913043,
      "first_hit_right_recalled": null,
@@ -110,7 +110,7 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.46307692307692305,
+     "first_hit_right": 0.4646153846153846,
      "right_in_ten": 0.7646153846153846,
      "first_hit_same_relation": 0.6861538461538461,
      "first_hit_right_recalled": 0.49746192893401014,
@@ -118,10 +118,10 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.30196078431372547,
-     "right_in_ten": 0.7320261437908496,
+     "first_hit_right": 0.3058823529411765,
+     "right_in_ten": 0.7333333333333333,
      "first_hit_same_relation": 0.934640522875817,
-     "first_hit_right_recalled": 0.30659025787965616,
+     "first_hit_right_recalled": 0.30945558739255014,
      "recalled_by_both": 349
     },
     "person_band_lead_singer": {
@@ -134,26 +134,26 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.15994962216624686,
-     "right_in_ten": 0.47732997481108314,
+     "first_hit_right": 0.2695214105793451,
+     "right_in_ten": 0.4836272040302267,
      "first_hit_same_relation": 0.5503778337531486,
-     "first_hit_right_recalled": 0.2597402597402597,
+     "first_hit_right_recalled": 0.45454545454545453,
      "recalled_by_both": 77
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.16878172588832488,
-     "right_in_ten": 0.48350253807106597,
+     "first_hit_right": 0.2779187817258883,
+     "right_in_ten": 0.4885786802030457,
      "first_hit_same_relation": 0.4796954314720812,
-     "first_hit_right_recalled": 0.32558139534883723,
+     "first_hit_right_recalled": 0.5232558139534884,
      "recalled_by_both": 86
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.21964529331514324,
-     "right_in_ten": 0.5416098226466576,
+     "first_hit_right": 0.22100954979536153,
+     "right_in_ten": 0.5429740791268759,
      "first_hit_same_relation": 0.8908594815825375,
-     "first_hit_right_recalled": 0.2049808429118774,
+     "first_hit_right_recalled": 0.20689655172413793,
      "recalled_by_both": 522
     },
     "person_occupation": {
@@ -166,7 +166,7 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.2962085308056872,
+     "first_hit_right": 0.2985781990521327,
      "right_in_ten": 0.6066350710900474,
      "first_hit_same_relation": 0.46445497630331756,
      "first_hit_right_recalled": 0.25663716814159293,
@@ -190,10 +190,10 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.5194805194805194,
+     "first_hit_right": 0.6623376623376623,
      "right_in_ten": 0.8571428571428571,
      "first_hit_same_relation": 0.5974025974025974,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "pokemon_evolutions": {
@@ -206,7 +206,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7058823529411765,
+     "first_hit_right": 0.8235294117647058,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8235294117647058,
      "first_hit_right_recalled": 0.6666666666666666,
@@ -214,10 +214,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.7222222222222222,
+     "first_hit_right": 0.8333333333333334,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.7222222222222222,
+     "first_hit_right_recalled": 0.8333333333333334,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -246,8 +246,8 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.4305555555555556,
-     "right_in_ten": 0.7638888888888888,
+     "first_hit_right": 0.5138888888888888,
+     "right_in_ten": 0.7916666666666666,
      "first_hit_same_relation": 0.4583333333333333,
      "first_hit_right_recalled": 0.0,
      "recalled_by_both": 1
@@ -263,18 +263,18 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.2388098318240621,
-   "right_in_ten": 0.5882276843467011,
-   "first_hit_right_recalled": 0.3025210084033613,
-   "first_hit_right_not_recalled": 0.21247028707259097,
+   "first_hit_right": 0.25950840879689524,
+   "right_in_ten": 0.5891332470892626,
+   "first_hit_right_recalled": 0.32551968155683325,
+   "first_hit_right_not_recalled": 0.23221795575059426,
    "first_hit_same_relation": 0.7296248382923674,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.6818181818181818,
+     "first_hit_right": 0.7727272727272727,
      "right_in_ten": 0.9545454545454546,
      "first_hit_same_relation": 0.8181818181818182,
-     "first_hit_right_recalled": 0.6,
+     "first_hit_right_recalled": 0.7333333333333333,
      "recalled_by_both": 15
     },
     "company_ceo": {
@@ -295,10 +295,10 @@
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.6875,
+     "first_hit_right": 0.8125,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.875,
-     "first_hit_right_recalled": 0.6875,
+     "first_hit_right_recalled": 0.8125,
      "recalled_by_both": 16
     },
     "country_currency": {
@@ -359,18 +359,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.09193954659949623,
-     "right_in_ten": 0.37279596977329976,
+     "first_hit_right": 0.1889168765743073,
+     "right_in_ten": 0.37405541561712846,
      "first_hit_same_relation": 0.4899244332493703,
-     "first_hit_right_recalled": 0.112,
+     "first_hit_right_recalled": 0.32,
      "recalled_by_both": 125
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.13705583756345177,
-     "right_in_ten": 0.3895939086294416,
+     "first_hit_right": 0.21446700507614214,
+     "right_in_ten": 0.39593908629441626,
      "first_hit_same_relation": 0.44923857868020306,
-     "first_hit_right_recalled": 0.2894736842105263,
+     "first_hit_right_recalled": 0.4473684210526316,
      "recalled_by_both": 114
     },
     "person_native_language": {
@@ -383,7 +383,7 @@
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.2534775888717156,
+     "first_hit_right": 0.2550231839258114,
      "right_in_ten": 0.6120556414219475,
      "first_hit_same_relation": 0.6275115919629057,
      "first_hit_right_recalled": 0.2894736842105263,
@@ -415,7 +415,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.6363636363636364,
+     "first_hit_right": 0.6623376623376623,
      "right_in_ten": 0.9090909090909091,
      "first_hit_same_relation": 0.6753246753246753,
      "first_hit_right_recalled": 1.0,
@@ -431,18 +431,18 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.47058823529411764,
+     "first_hit_right": 0.7647058823529411,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.5882352941176471,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.6111111111111112,
+     "first_hit_right": 0.7777777777777778,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.2777777777777778,
-     "first_hit_right_recalled": 0.6111111111111112,
+     "first_hit_right_recalled": 0.7777777777777778,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -471,8 +471,8 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.25,
-     "right_in_ten": 0.5555555555555556,
+     "first_hit_right": 0.3472222222222222,
+     "right_in_ten": 0.5694444444444444,
      "first_hit_same_relation": 0.375,
      "first_hit_right_recalled": 0.0,
      "recalled_by_both": 1
@@ -488,10 +488,10 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.42276843467011643,
-   "right_in_ten": 0.7639068564036222,
-   "first_hit_right_recalled": 0.5154975530179445,
-   "first_hit_right_not_recalled": 0.3796892762410004,
+   "first_hit_right": 0.4720569210866753,
+   "right_in_ten": 0.7645536869340233,
+   "first_hit_right_recalled": 0.5566884176182708,
+   "first_hit_right_not_recalled": 0.43273967411898445,
    "first_hit_same_relation": 0.8697283311772316,
    "by_relation": {
     "city_in_country": {
@@ -512,10 +512,10 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.6134301270417423,
+     "first_hit_right": 0.617059891107078,
      "right_in_ten": 0.896551724137931,
      "first_hit_same_relation": 0.9637023593466425,
-     "first_hit_right_recalled": 0.7487684729064039,
+     "first_hit_right_recalled": 0.7536945812807881,
      "recalled_by_both": 203
     },
     "country_capital_city": {
@@ -560,18 +560,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.6569230769230769,
+     "first_hit_right": 0.6584615384615384,
      "right_in_ten": 0.9153846153846154,
      "first_hit_same_relation": 0.8923076923076924,
-     "first_hit_right_recalled": 0.7677725118483413,
+     "first_hit_right_recalled": 0.7725118483412322,
      "recalled_by_both": 211
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.4562091503267974,
+     "first_hit_right": 0.46013071895424834,
      "right_in_ten": 0.8470588235294118,
      "first_hit_same_relation": 0.9686274509803922,
-     "first_hit_right_recalled": 0.5472779369627507,
+     "first_hit_right_recalled": 0.5530085959885387,
      "recalled_by_both": 349
     },
     "person_band_lead_singer": {
@@ -584,18 +584,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.3614609571788413,
-     "right_in_ten": 0.8438287153652393,
+     "first_hit_right": 0.6020151133501259,
+     "right_in_ten": 0.8488664987405542,
      "first_hit_same_relation": 0.5894206549118388,
-     "first_hit_right_recalled": 0.3972602739726027,
+     "first_hit_right_recalled": 0.7465753424657534,
      "recalled_by_both": 146
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.38071065989847713,
-     "right_in_ten": 0.8527918781725888,
+     "first_hit_right": 0.6040609137055838,
+     "right_in_ten": 0.8540609137055838,
      "first_hit_same_relation": 0.5215736040609137,
-     "first_hit_right_recalled": 0.4233576642335766,
+     "first_hit_right_recalled": 0.7445255474452555,
      "recalled_by_both": 137
     },
     "person_native_language": {
@@ -640,7 +640,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.8701298701298701,
+     "first_hit_right": 0.8831168831168831,
      "right_in_ten": 0.987012987012987,
      "first_hit_same_relation": 0.8961038961038961,
      "first_hit_right_recalled": 1.0,
@@ -656,7 +656,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.8235294117647058,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8823529411764706,
      "first_hit_right_recalled": 1.0,
@@ -664,10 +664,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8333333333333334,
+     "first_hit_right": 0.9444444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.8333333333333334,
+     "first_hit_right_recalled": 0.9444444444444444,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -696,7 +696,7 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5138888888888888,
+     "first_hit_right": 0.5555555555555556,
      "right_in_ten": 0.9305555555555556,
      "first_hit_same_relation": 0.7638888888888888,
      "first_hit_right_recalled": 0.0,
@@ -713,23 +713,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7078913324708926,
-   "right_in_ten": 0.9727037516170763,
-   "first_hit_right_recalled": 0.7355110642781876,
-   "first_hit_right_not_recalled": 0.6989026063100137,
+   "first_hit_right": 0.7900388098318241,
+   "right_in_ten": 0.9729624838292368,
+   "first_hit_right_recalled": 0.7829293993677555,
+   "first_hit_right_not_recalled": 0.7923525377229081,
    "first_hit_same_relation": 0.810608020698577,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.8636363636363636,
+     "first_hit_right": 0.9545454545454546,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8636363636363636,
-     "first_hit_right_recalled": 0.8666666666666667,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.7647058823529411,
+     "first_hit_right": 0.7686274509803922,
      "right_in_ten": 0.9921568627450981,
      "first_hit_same_relation": 0.8862745098039215,
      "first_hit_right_recalled": 0.7647058823529411,
@@ -737,10 +737,10 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.7803992740471869,
+     "first_hit_right": 0.79491833030853,
      "right_in_ten": 0.9981851179673321,
      "first_hit_same_relation": 0.9128856624319419,
-     "first_hit_right_recalled": 0.8347107438016529,
+     "first_hit_right_recalled": 0.859504132231405,
      "recalled_by_both": 121
     },
     "country_capital_city": {
@@ -753,7 +753,7 @@
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.6086956521739131,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6086956521739131,
      "first_hit_right_recalled": null,
@@ -785,7 +785,7 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.803076923076923,
+     "first_hit_right": 0.8046153846153846,
      "right_in_ten": 0.9938461538461538,
      "first_hit_same_relation": 0.8907692307692308,
      "first_hit_right_recalled": 0.7910447761194029,
@@ -793,47 +793,47 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5450980392156862,
+     "first_hit_right": 0.5464052287581699,
      "right_in_ten": 0.9372549019607843,
      "first_hit_same_relation": 0.9516339869281045,
-     "first_hit_right_recalled": 0.5501618122977346,
+     "first_hit_right_recalled": 0.5533980582524272,
      "recalled_by_both": 309
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 0.7647058823529411,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6470588235294118,
-     "first_hit_right_recalled": 0.25,
+     "first_hit_right_recalled": 0.75,
      "recalled_by_both": 4
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.491183879093199,
+     "first_hit_right": 0.8375314861460957,
      "right_in_ten": 0.9697732997481109,
      "first_hit_same_relation": 0.5579345088161209,
-     "first_hit_right_recalled": 0.4838709677419355,
+     "first_hit_right_recalled": 0.9032258064516129,
      "recalled_by_both": 93
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.550761421319797,
-     "right_in_ten": 0.9682741116751269,
+     "first_hit_right": 0.8362944162436549,
+     "right_in_ten": 0.9695431472081218,
      "first_hit_same_relation": 0.5545685279187818,
-     "first_hit_right_recalled": 0.532258064516129,
+     "first_hit_right_recalled": 0.8709677419354839,
      "recalled_by_both": 62
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.8281036834924966,
+     "first_hit_right": 0.8431105047748977,
      "right_in_ten": 0.984993178717599,
      "first_hit_same_relation": 0.888130968622101,
-     "first_hit_right_recalled": 0.8109640831758034,
+     "first_hit_right_recalled": 0.8298676748582231,
      "recalled_by_both": 529
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.80370942812983,
+     "first_hit_right": 0.8129829984544049,
      "right_in_ten": 0.955177743431221,
      "first_hit_same_relation": 0.8330757341576507,
      "first_hit_right_recalled": 0.85,
@@ -841,34 +841,34 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.7819905213270142,
+     "first_hit_right": 0.7938388625592417,
      "right_in_ten": 0.966824644549763,
      "first_hit_same_relation": 0.8033175355450237,
-     "first_hit_right_recalled": 0.75,
+     "first_hit_right_recalled": 0.7844827586206896,
      "recalled_by_both": 116
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.8219895287958116,
+     "first_hit_right": 0.8350785340314136,
      "right_in_ten": 0.981675392670157,
      "first_hit_same_relation": 0.8599476439790575,
-     "first_hit_right_recalled": 0.6363636363636364,
+     "first_hit_right_recalled": 0.7272727272727273,
      "recalled_by_both": 11
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.803921568627451,
+     "first_hit_right": 0.8156862745098039,
      "right_in_ten": 0.9607843137254902,
      "first_hit_same_relation": 0.8431372549019608,
-     "first_hit_right_recalled": 0.7833333333333333,
+     "first_hit_right_recalled": 0.8,
      "recalled_by_both": 60
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.4025974025974026,
-     "right_in_ten": 0.948051948051948,
+     "first_hit_right": 0.9090909090909091,
+     "right_in_ten": 0.961038961038961,
      "first_hit_same_relation": 0.42857142857142855,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 1
     },
     "pokemon_evolutions": {
@@ -881,7 +881,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6470588235294118,
      "first_hit_right_recalled": 0.75,
@@ -889,10 +889,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.6666666666666666,
+     "first_hit_right": 0.9444444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.1111111111111111,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 0.9444444444444444,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -921,7 +921,7 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5138888888888888,
+     "first_hit_right": 0.8888888888888888,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.5277777777777778,
      "first_hit_right_recalled": null,
@@ -938,10 +938,10 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6783958602846054,
-   "right_in_ten": 0.9545924967658473,
-   "first_hit_right_recalled": 0.7255707762557078,
-   "first_hit_right_not_recalled": 0.6597472924187726,
+   "first_hit_right": 0.7681759379042691,
+   "right_in_ten": 0.9553686934023286,
+   "first_hit_right_recalled": 0.7771689497716895,
+   "first_hit_right_not_recalled": 0.7646209386281588,
    "first_hit_same_relation": 0.8116429495472186,
    "by_relation": {
     "city_in_country": {
@@ -954,7 +954,7 @@
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.8,
+     "first_hit_right": 0.807843137254902,
      "right_in_ten": 0.996078431372549,
      "first_hit_same_relation": 0.9137254901960784,
      "first_hit_right_recalled": 0.75,
@@ -962,23 +962,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.809437386569873,
+     "first_hit_right": 0.8130671506352087,
      "right_in_ten": 0.9909255898366606,
      "first_hit_same_relation": 0.956442831215971,
-     "first_hit_right_recalled": 0.8106508875739645,
+     "first_hit_right_recalled": 0.8224852071005917,
      "recalled_by_both": 169
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.8125,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8125,
-     "first_hit_right_recalled": 0.8,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.43478260869565216,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.43478260869565216,
      "first_hit_right_recalled": null,
@@ -1010,7 +1010,7 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.796923076923077,
+     "first_hit_right": 0.7984615384615384,
      "right_in_ten": 0.98,
      "first_hit_same_relation": 0.9076923076923077,
      "first_hit_right_recalled": 0.8477157360406091,
@@ -1018,82 +1018,82 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5411764705882353,
+     "first_hit_right": 0.550326797385621,
      "right_in_ten": 0.918954248366013,
      "first_hit_same_relation": 0.9594771241830066,
-     "first_hit_right_recalled": 0.6160458452722063,
+     "first_hit_right_recalled": 0.6332378223495702,
      "recalled_by_both": 349
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 0.7058823529411765,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.7647058823529411,
-     "first_hit_right_recalled": 0.6923076923076923,
+     "first_hit_right_recalled": 0.7692307692307693,
      "recalled_by_both": 13
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5226700251889169,
-     "right_in_ten": 0.982367758186398,
+     "first_hit_right": 0.8841309823677582,
+     "right_in_ten": 0.9836272040302267,
      "first_hit_same_relation": 0.5717884130982368,
-     "first_hit_right_recalled": 0.44155844155844154,
+     "first_hit_right_recalled": 0.922077922077922,
      "recalled_by_both": 77
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5456852791878173,
+     "first_hit_right": 0.8870558375634517,
      "right_in_ten": 0.9885786802030457,
      "first_hit_same_relation": 0.5380710659898477,
-     "first_hit_right_recalled": 0.5232558139534884,
+     "first_hit_right_recalled": 0.9186046511627907,
      "recalled_by_both": 86
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.7503410641200545,
-     "right_in_ten": 0.9454297407912687,
+     "first_hit_right": 0.7708049113233287,
+     "right_in_ten": 0.946793997271487,
      "first_hit_same_relation": 0.9017735334242838,
-     "first_hit_right_recalled": 0.7337164750957854,
+     "first_hit_right_recalled": 0.7586206896551724,
      "recalled_by_both": 522
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8083462132921174,
-     "right_in_ten": 0.9768160741885626,
+     "first_hit_right": 0.8222565687789799,
+     "right_in_ten": 0.9783616692426584,
      "first_hit_same_relation": 0.8299845440494591,
      "first_hit_right_recalled": 0.7307692307692307,
      "recalled_by_both": 26
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.7796208530805687,
+     "first_hit_right": 0.7938388625592417,
      "right_in_ten": 0.957345971563981,
      "first_hit_same_relation": 0.8436018957345972,
-     "first_hit_right_recalled": 0.8141592920353983,
+     "first_hit_right_recalled": 0.8407079646017699,
      "recalled_by_both": 113
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.6243455497382199,
-     "right_in_ten": 0.8704188481675392,
+     "first_hit_right": 0.6400523560209425,
+     "right_in_ten": 0.8730366492146597,
      "first_hit_same_relation": 0.7303664921465969,
-     "first_hit_right_recalled": 0.7567567567567568,
+     "first_hit_right_recalled": 0.7972972972972973,
      "recalled_by_both": 74
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.7098039215686275,
+     "first_hit_right": 0.7333333333333333,
      "right_in_ten": 0.9490196078431372,
      "first_hit_same_relation": 0.8352941176470589,
-     "first_hit_right_recalled": 0.7628865979381443,
+     "first_hit_right_recalled": 0.8041237113402062,
      "recalled_by_both": 97
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.44155844155844154,
-     "right_in_ten": 0.987012987012987,
+     "first_hit_right": 0.948051948051948,
+     "right_in_ten": 1.0,
      "first_hit_same_relation": 0.45454545454545453,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "pokemon_evolutions": {
@@ -1106,7 +1106,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7058823529411765,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.7058823529411765,
      "first_hit_right_recalled": 1.0,
@@ -1114,10 +1114,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.7222222222222222,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.7222222222222222,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -1138,7 +1138,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.7222222222222222,
+     "first_hit_right": 0.7777777777777778,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9166666666666666,
      "first_hit_right_recalled": 1.0,
@@ -1146,10 +1146,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.6388888888888888,
+     "first_hit_right": 0.75,
      "right_in_ten": 0.9861111111111112,
      "first_hit_same_relation": 0.7638888888888888,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 1
     }
    }
@@ -1163,26 +1163,26 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7918499353169469,
-   "right_in_ten": 0.974385510996119,
-   "first_hit_right_recalled": 0.8480626904658249,
-   "first_hit_right_not_recalled": 0.7680839315295417,
+   "first_hit_right": 0.8680465717981889,
+   "right_in_ten": 0.9745148771021992,
+   "first_hit_right_recalled": 0.8781018720069657,
+   "first_hit_right_not_recalled": 0.8637953248665562,
    "first_hit_same_relation": 0.8896507115135834,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9529411764705882,
+     "first_hit_right": 0.9607843137254902,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9764705882352941,
-     "first_hit_right_recalled": 0.8918918918918919,
+     "first_hit_right_recalled": 0.918918918918919,
      "recalled_by_both": 37
     },
     "company_hq": {
@@ -1235,18 +1235,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.9,
+     "first_hit_right": 0.9015384615384615,
      "right_in_ten": 0.9969230769230769,
      "first_hit_same_relation": 0.9646153846153847,
-     "first_hit_right_recalled": 0.9132075471698113,
+     "first_hit_right_recalled": 0.9169811320754717,
      "recalled_by_both": 265
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.6562091503267974,
+     "first_hit_right": 0.657516339869281,
      "right_in_ten": 0.9607843137254902,
      "first_hit_same_relation": 0.9790849673202614,
-     "first_hit_right_recalled": 0.7015873015873015,
+     "first_hit_right_recalled": 0.7047619047619048,
      "recalled_by_both": 315
     },
     "person_band_lead_singer": {
@@ -1259,39 +1259,39 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5730478589420654,
+     "first_hit_right": 0.9609571788413098,
      "right_in_ten": 0.9987405541561712,
      "first_hit_same_relation": 0.593198992443325,
-     "first_hit_right_recalled": 0.5394736842105263,
+     "first_hit_right_recalled": 0.9605263157894737,
      "recalled_by_both": 76
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.6573604060913706,
-     "right_in_ten": 0.9974619289340102,
+     "first_hit_right": 0.9682741116751269,
+     "right_in_ten": 0.998730964467005,
      "first_hit_same_relation": 0.6307106598984772,
-     "first_hit_right_recalled": 0.6197183098591549,
+     "first_hit_right_recalled": 0.9577464788732394,
      "recalled_by_both": 71
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.8703956343792633,
+     "first_hit_right": 0.8731241473396999,
      "right_in_ten": 0.9631650750341064,
      "first_hit_same_relation": 0.9645293315143247,
-     "first_hit_right_recalled": 0.8596491228070176,
+     "first_hit_right_recalled": 0.8614035087719298,
      "recalled_by_both": 570
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8856259659969088,
+     "first_hit_right": 0.8887171561051005,
      "right_in_ten": 0.9613601236476044,
      "first_hit_same_relation": 0.964451313755796,
-     "first_hit_right_recalled": 0.9629629629629629,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 27
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.8199052132701422,
+     "first_hit_right": 0.8222748815165877,
      "right_in_ten": 0.9289099526066351,
      "first_hit_same_relation": 0.9146919431279621,
      "first_hit_right_recalled": 0.9016393442622951,
@@ -1307,15 +1307,15 @@
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.8470588235294118,
+     "first_hit_right": 0.8588235294117647,
      "right_in_ten": 0.9647058823529412,
      "first_hit_same_relation": 0.8941176470588236,
-     "first_hit_right_recalled": 0.9411764705882353,
+     "first_hit_right_recalled": 0.957983193277311,
      "recalled_by_both": 119
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.8831168831168831,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8831168831168831,
      "first_hit_right_recalled": 1.0,
@@ -1331,18 +1331,18 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7058823529411765,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.7058823529411765,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 3
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8333333333333334,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.2222222222222222,
-     "first_hit_right_recalled": 0.8333333333333334,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -1363,7 +1363,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.9166666666666666,
+     "first_hit_right": 0.9861111111111112,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9305555555555556,
      "first_hit_right_recalled": 1.0,
@@ -1371,10 +1371,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.9027777777777778,
+     "first_hit_right": 0.9166666666666666,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9861111111111112,
-     "first_hit_right_recalled": 0.8461538461538461,
+     "first_hit_right_recalled": 0.9230769230769231,
      "recalled_by_both": 13
     }
    }
@@ -1388,31 +1388,31 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7459249676584735,
-   "right_in_ten": 0.9536869340232859,
-   "first_hit_right_recalled": 0.822257806244996,
-   "first_hit_right_not_recalled": 0.709480122324159,
+   "first_hit_right": 0.8227684346701164,
+   "right_in_ten": 0.9539456662354463,
+   "first_hit_right_recalled": 0.8518815052041633,
+   "first_hit_right_not_recalled": 0.808868501529052,
    "first_hit_same_relation": 0.8723156532988358,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9411764705882353,
+     "first_hit_right": 0.9490196078431372,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9803921568627451,
-     "first_hit_right_recalled": 0.926829268292683,
+     "first_hit_right_recalled": 0.9512195121951219,
      "recalled_by_both": 41
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.8856624319419237,
+     "first_hit_right": 0.8874773139745916,
      "right_in_ten": 0.9891107078039928,
      "first_hit_same_relation": 0.9891107078039928,
      "first_hit_right_recalled": 0.9623655913978495,
@@ -1428,7 +1428,7 @@
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.6956521739130435,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6956521739130435,
      "first_hit_right_recalled": 1.0,
@@ -1460,18 +1460,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.8415384615384616,
+     "first_hit_right": 0.8446153846153847,
      "right_in_ten": 0.9923076923076923,
      "first_hit_same_relation": 0.9707692307692307,
-     "first_hit_right_recalled": 0.8882175226586103,
+     "first_hit_right_recalled": 0.8942598187311178,
      "recalled_by_both": 331
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.6549019607843137,
+     "first_hit_right": 0.657516339869281,
      "right_in_ten": 0.9437908496732026,
      "first_hit_same_relation": 0.9790849673202614,
-     "first_hit_right_recalled": 0.7441860465116279,
+     "first_hit_right_recalled": 0.75,
      "recalled_by_both": 344
     },
     "person_band_lead_singer": {
@@ -1484,31 +1484,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5957178841309824,
+     "first_hit_right": 0.9596977329974811,
      "right_in_ten": 0.9949622166246851,
      "first_hit_same_relation": 0.6133501259445844,
-     "first_hit_right_recalled": 0.575,
+     "first_hit_right_recalled": 0.9625,
      "recalled_by_both": 80
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.6129441624365483,
+     "first_hit_right": 0.9619289340101523,
      "right_in_ten": 0.9949238578680203,
      "first_hit_same_relation": 0.5913705583756346,
-     "first_hit_right_recalled": 0.5764705882352941,
+     "first_hit_right_recalled": 0.9647058823529412,
      "recalled_by_both": 85
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.7667121418826739,
-     "right_in_ten": 0.9290586630286494,
+     "first_hit_right": 0.7680763983628922,
+     "right_in_ten": 0.9304229195088677,
      "first_hit_same_relation": 0.9590723055934516,
-     "first_hit_right_recalled": 0.7640845070422535,
+     "first_hit_right_recalled": 0.7658450704225352,
      "recalled_by_both": 568
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8021638330757341,
+     "first_hit_right": 0.8068006182380216,
      "right_in_ten": 0.9304482225656878,
      "first_hit_same_relation": 0.9010819165378671,
      "first_hit_right_recalled": 1.0,
@@ -1524,7 +1524,7 @@
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.650523560209424,
+     "first_hit_right": 0.6518324607329843,
      "right_in_ten": 0.8534031413612565,
      "first_hit_same_relation": 0.8678010471204188,
      "first_hit_right_recalled": 0.8666666666666667,
@@ -1532,15 +1532,15 @@
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.8,
+     "first_hit_right": 0.807843137254902,
      "right_in_ten": 0.9137254901960784,
      "first_hit_same_relation": 0.8509803921568627,
-     "first_hit_right_recalled": 0.9714285714285714,
+     "first_hit_right_recalled": 0.9809523809523809,
      "recalled_by_both": 105
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.948051948051948,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.948051948051948,
      "first_hit_right_recalled": 1.0,
@@ -1556,7 +1556,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.8823529411764706,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8823529411764706,
      "first_hit_right_recalled": 1.0,
@@ -1564,10 +1564,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8888888888888888,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.8888888888888888,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -1597,7 +1597,7 @@
     "superhero_person": {
      "facts": 72,
      "first_hit_right": 0.9166666666666666,
-     "right_in_ten": 0.9861111111111112,
+     "right_in_ten": 1.0,
      "first_hit_same_relation": 1.0,
      "first_hit_right_recalled": 1.0,
      "recalled_by_both": 17
@@ -1613,23 +1613,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6526520051746443,
-   "right_in_ten": 0.9469598965071151,
-   "first_hit_right_recalled": 0.6983240223463687,
-   "first_hit_right_not_recalled": 0.6370421801770526,
+   "first_hit_right": 0.725614489003881,
+   "right_in_ten": 0.9479948253557567,
+   "first_hit_right_recalled": 0.7389537836465211,
+   "first_hit_right_not_recalled": 0.7210553723311925,
    "first_hit_same_relation": 0.8296248382923674,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.7727272727272727,
+     "first_hit_right": 0.9090909090909091,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8181818181818182,
-     "first_hit_right_recalled": 0.7333333333333333,
+     "first_hit_right_recalled": 0.9333333333333333,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.7450980392156863,
+     "first_hit_right": 0.7529411764705882,
      "right_in_ten": 0.9803921568627451,
      "first_hit_same_relation": 0.9333333333333333,
      "first_hit_right_recalled": 0.7333333333333333,
@@ -1637,10 +1637,10 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.6860254083484574,
+     "first_hit_right": 0.691470054446461,
      "right_in_ten": 0.9455535390199638,
      "first_hit_same_relation": 0.8856624319419237,
-     "first_hit_right_recalled": 0.8018018018018018,
+     "first_hit_right_recalled": 0.8108108108108109,
      "recalled_by_both": 111
     },
     "country_capital_city": {
@@ -1653,7 +1653,7 @@
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.6086956521739131,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6086956521739131,
      "first_hit_right_recalled": null,
@@ -1685,55 +1685,55 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.7538461538461538,
+     "first_hit_right": 0.7569230769230769,
      "right_in_ten": 0.9784615384615385,
      "first_hit_same_relation": 0.9046153846153846,
-     "first_hit_right_recalled": 0.7868020304568528,
+     "first_hit_right_recalled": 0.7918781725888325,
      "recalled_by_both": 197
     },
     "landmark_on_continent": {
      "facts": 765,
      "first_hit_right": 0.4823529411764706,
-     "right_in_ten": 0.8967320261437909,
+     "right_in_ten": 0.8980392156862745,
      "first_hit_same_relation": 0.9477124183006536,
      "first_hit_right_recalled": 0.5115511551155115,
      "recalled_by_both": 303
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.8823529411764706,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9411764705882353,
-     "first_hit_right_recalled": 0.75,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 4
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.47858942065491183,
-     "right_in_ten": 0.9496221662468514,
+     "first_hit_right": 0.7997481108312342,
+     "right_in_ten": 0.9521410579345088,
      "first_hit_same_relation": 0.5843828715365239,
-     "first_hit_right_recalled": 0.36923076923076925,
+     "first_hit_right_recalled": 0.8461538461538461,
      "recalled_by_both": 65
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5456852791878173,
-     "right_in_ten": 0.9517766497461929,
+     "first_hit_right": 0.8058375634517766,
+     "right_in_ten": 0.9530456852791879,
      "first_hit_same_relation": 0.5609137055837563,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 0.8275862068965517,
      "recalled_by_both": 58
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.7680763983628922,
+     "first_hit_right": 0.7844474761255116,
      "right_in_ten": 0.975443383356071,
      "first_hit_same_relation": 0.91268758526603,
-     "first_hit_right_recalled": 0.7703180212014135,
+     "first_hit_right_recalled": 0.7897526501766784,
      "recalled_by_both": 566
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8268933539412674,
+     "first_hit_right": 0.8330757341576507,
      "right_in_ten": 0.9721792890262752,
      "first_hit_same_relation": 0.8578052550231839,
      "first_hit_right_recalled": 0.7916666666666666,
@@ -1741,15 +1741,15 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.7464454976303317,
+     "first_hit_right": 0.7511848341232228,
      "right_in_ten": 0.976303317535545,
      "first_hit_same_relation": 0.8056872037914692,
-     "first_hit_right_recalled": 0.6861313868613139,
+     "first_hit_right_recalled": 0.7007299270072993,
      "recalled_by_both": 137
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.7225130890052356,
+     "first_hit_right": 0.7238219895287958,
      "right_in_ten": 0.9397905759162304,
      "first_hit_same_relation": 0.8979057591623036,
      "first_hit_right_recalled": 0.6875,
@@ -1757,18 +1757,18 @@
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.6235294117647059,
-     "right_in_ten": 0.8745098039215686,
+     "first_hit_right": 0.6352941176470588,
+     "right_in_ten": 0.8862745098039215,
      "first_hit_same_relation": 0.8901960784313725,
-     "first_hit_right_recalled": 0.6610169491525424,
+     "first_hit_right_recalled": 0.6779661016949152,
      "recalled_by_both": 59
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.4025974025974026,
-     "right_in_ten": 0.974025974025974,
+     "first_hit_right": 0.961038961038961,
+     "right_in_ten": 0.987012987012987,
      "first_hit_same_relation": 0.4155844155844156,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "pokemon_evolutions": {
@@ -1781,7 +1781,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.5294117647058824,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.5882352941176471,
      "first_hit_right_recalled": 1.0,
@@ -1789,10 +1789,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.5555555555555556,
+     "first_hit_right": 0.9444444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.5555555555555556,
+     "first_hit_right_recalled": 0.9444444444444444,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -1813,7 +1813,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.7222222222222222,
+     "first_hit_right": 0.7361111111111112,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9583333333333334,
      "first_hit_right_recalled": 1.0,
@@ -1821,10 +1821,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.6527777777777778,
+     "first_hit_right": 0.7083333333333334,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8888888888888888,
-     "first_hit_right_recalled": 0.75,
+     "first_hit_right_recalled": 0.8125,
      "recalled_by_both": 16
     }
    }
@@ -1838,23 +1838,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.37865459249676586,
-   "right_in_ten": 0.7093143596377749,
-   "first_hit_right_recalled": 0.39849624060150374,
-   "first_hit_right_not_recalled": 0.3704516364966173,
+   "first_hit_right": 0.4238033635187581,
+   "right_in_ten": 0.7103492884864165,
+   "first_hit_right_recalled": 0.43432109685979653,
+   "first_hit_right_not_recalled": 0.41945511062351437,
    "first_hit_same_relation": 0.7851228978007762,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.7272727272727273,
+     "first_hit_right": 0.7727272727272727,
      "right_in_ten": 0.9090909090909091,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.7333333333333333,
+     "first_hit_right_recalled": 0.8,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.6196078431372549,
+     "first_hit_right": 0.6235294117647059,
      "right_in_ten": 0.8666666666666667,
      "first_hit_same_relation": 0.8549019607843137,
      "first_hit_right_recalled": 0.7428571428571429,
@@ -1918,10 +1918,10 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.35294117647058826,
-     "right_in_ten": 0.7699346405228759,
+     "first_hit_right": 0.3581699346405229,
+     "right_in_ten": 0.7712418300653595,
      "first_hit_same_relation": 0.9647058823529412,
-     "first_hit_right_recalled": 0.3865814696485623,
+     "first_hit_right_recalled": 0.3993610223642173,
      "recalled_by_both": 313
     },
     "person_band_lead_singer": {
@@ -1934,31 +1934,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.29974811083123426,
-     "right_in_ten": 0.7481108312342569,
+     "first_hit_right": 0.5163727959697733,
+     "right_in_ten": 0.7493702770780857,
      "first_hit_same_relation": 0.5591939546599496,
-     "first_hit_right_recalled": 0.312,
+     "first_hit_right_recalled": 0.632,
      "recalled_by_both": 125
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.3350253807106599,
-     "right_in_ten": 0.75,
+     "first_hit_right": 0.5342639593908629,
+     "right_in_ten": 0.751269035532995,
      "first_hit_same_relation": 0.5025380710659898,
-     "first_hit_right_recalled": 0.3508771929824561,
+     "first_hit_right_recalled": 0.6491228070175439,
      "recalled_by_both": 114
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.19645293315143247,
-     "right_in_ten": 0.4147339699863574,
+     "first_hit_right": 0.19781718963165076,
+     "right_in_ten": 0.41609822646657574,
      "first_hit_same_relation": 0.8826739427012278,
-     "first_hit_right_recalled": 0.17702448210922786,
+     "first_hit_right_recalled": 0.17890772128060264,
      "recalled_by_both": 531
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.6259659969088099,
+     "first_hit_right": 0.6275115919629057,
      "right_in_ten": 0.910355486862442,
      "first_hit_same_relation": 0.874806800618238,
      "first_hit_right_recalled": 0.6842105263157895,
@@ -1966,7 +1966,7 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.18246445497630331,
+     "first_hit_right": 0.1872037914691943,
      "right_in_ten": 0.43601895734597157,
      "first_hit_same_relation": 0.54739336492891,
      "first_hit_right_recalled": 0.15217391304347827,
@@ -1974,8 +1974,8 @@
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.19240837696335078,
-     "right_in_ten": 0.5091623036649214,
+     "first_hit_right": 0.1950261780104712,
+     "right_in_ten": 0.5104712041884817,
      "first_hit_same_relation": 0.8651832460732984,
      "first_hit_right_recalled": 0.29508196721311475,
      "recalled_by_both": 61
@@ -1983,14 +1983,14 @@
     "person_plays_pro_sport": {
      "facts": 255,
      "first_hit_right": 0.2823529411764706,
-     "right_in_ten": 0.6705882352941176,
+     "right_in_ten": 0.6784313725490196,
      "first_hit_same_relation": 0.8705882352941177,
      "first_hit_right_recalled": 0.30578512396694213,
      "recalled_by_both": 121
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.7922077922077922,
+     "first_hit_right": 0.8311688311688312,
      "right_in_ten": 0.974025974025974,
      "first_hit_same_relation": 0.8571428571428571,
      "first_hit_right_recalled": 1.0,
@@ -2006,7 +2006,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7058823529411765,
+     "first_hit_right": 0.7647058823529411,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9411764705882353,
      "first_hit_right_recalled": 1.0,
@@ -2038,18 +2038,18 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.6388888888888888,
-     "right_in_ten": 0.9444444444444444,
+     "first_hit_right": 0.6527777777777778,
+     "right_in_ten": 0.9583333333333334,
      "first_hit_same_relation": 0.9444444444444444,
      "first_hit_right_recalled": 1.0,
      "recalled_by_both": 3
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.4722222222222222,
+     "first_hit_right": 0.5138888888888888,
      "right_in_ten": 0.8611111111111112,
      "first_hit_same_relation": 0.6944444444444444,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 1
     }
    }
@@ -2063,23 +2063,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7147477360931436,
-   "right_in_ten": 0.9606727037516171,
-   "first_hit_right_recalled": 0.7966913365259034,
-   "first_hit_right_not_recalled": 0.6801030738082091,
+   "first_hit_right": 0.8016817593790427,
+   "right_in_ten": 0.9610608020698577,
+   "first_hit_right_recalled": 0.8371789290378755,
+   "first_hit_right_not_recalled": 0.7866740290815387,
    "first_hit_same_relation": 0.8389391979301423,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.8901960784313725,
+     "first_hit_right": 0.8980392156862745,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9450980392156862,
      "first_hit_right_recalled": 0.8918918918918919,
@@ -2087,23 +2087,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.8856624319419237,
+     "first_hit_right": 0.8911070780399274,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9709618874773139,
-     "first_hit_right_recalled": 0.9144385026737968,
+     "first_hit_right_recalled": 0.9251336898395722,
      "recalled_by_both": 187
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.9375,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9375,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.9565217391304348,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9565217391304348,
      "first_hit_right_recalled": 1.0,
@@ -2119,10 +2119,10 @@
     },
     "country_largest_city": {
      "facts": 18,
-     "first_hit_right": 0.8888888888888888,
+     "first_hit_right": 0.9444444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9444444444444444,
-     "first_hit_right_recalled": 0.875,
+     "first_hit_right_recalled": 0.9375,
      "recalled_by_both": 16
     },
     "food_from_country": {
@@ -2135,7 +2135,7 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.8830769230769231,
+     "first_hit_right": 0.8861538461538462,
      "right_in_ten": 0.9938461538461538,
      "first_hit_same_relation": 0.9646153846153847,
      "first_hit_right_recalled": 0.8943396226415095,
@@ -2143,82 +2143,82 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.6196078431372549,
+     "first_hit_right": 0.6261437908496732,
      "right_in_ten": 0.9594771241830066,
      "first_hit_same_relation": 0.9699346405228758,
-     "first_hit_right_recalled": 0.6571428571428571,
+     "first_hit_right_recalled": 0.6698412698412698,
      "recalled_by_both": 315
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.8235294117647058,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8235294117647058,
-     "first_hit_right_recalled": 0.7857142857142857,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 14
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5743073047858942,
+     "first_hit_right": 0.9130982367758187,
      "right_in_ten": 0.9949622166246851,
      "first_hit_same_relation": 0.6057934508816121,
-     "first_hit_right_recalled": 0.5263157894736842,
+     "first_hit_right_recalled": 0.9473684210526315,
      "recalled_by_both": 76
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5241116751269036,
-     "right_in_ten": 0.9898477157360406,
+     "first_hit_right": 0.9111675126903553,
+     "right_in_ten": 0.9911167512690355,
      "first_hit_same_relation": 0.5152284263959391,
-     "first_hit_right_recalled": 0.5492957746478874,
+     "first_hit_right_recalled": 0.8591549295774648,
      "recalled_by_both": 71
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.8049113233287858,
+     "first_hit_right": 0.8144611186903138,
      "right_in_ten": 0.9631650750341064,
      "first_hit_same_relation": 0.9154160982264665,
-     "first_hit_right_recalled": 0.8052631578947368,
+     "first_hit_right_recalled": 0.8175438596491228,
      "recalled_by_both": 570
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7604327666151468,
-     "right_in_ten": 0.9304482225656878,
+     "first_hit_right": 0.768160741885626,
+     "right_in_ten": 0.9319938176197836,
      "first_hit_same_relation": 0.7975270479134466,
      "first_hit_right_recalled": 0.9259259259259259,
      "recalled_by_both": 27
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.7227488151658767,
+     "first_hit_right": 0.7274881516587678,
      "right_in_ten": 0.919431279620853,
      "first_hit_same_relation": 0.8744075829383886,
-     "first_hit_right_recalled": 0.8360655737704918,
+     "first_hit_right_recalled": 0.8688524590163934,
      "recalled_by_both": 61
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.6073298429319371,
+     "first_hit_right": 0.6112565445026178,
      "right_in_ten": 0.8717277486910995,
      "first_hit_same_relation": 0.8730366492146597,
-     "first_hit_right_recalled": 0.6956521739130435,
+     "first_hit_right_recalled": 0.717391304347826,
      "recalled_by_both": 92
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.7098039215686275,
-     "right_in_ten": 0.9333333333333333,
+     "first_hit_right": 0.7529411764705882,
+     "right_in_ten": 0.9372549019607843,
      "first_hit_same_relation": 0.8,
-     "first_hit_right_recalled": 0.8319327731092437,
+     "first_hit_right_recalled": 0.8907563025210085,
      "recalled_by_both": 119
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.6103896103896104,
+     "first_hit_right": 0.948051948051948,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6103896103896104,
-     "first_hit_right_recalled": 0.3333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 3
     },
     "pokemon_evolutions": {
@@ -2231,18 +2231,18 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6470588235294118,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 3
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.7222222222222222,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.7222222222222222,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -2263,7 +2263,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.9166666666666666,
+     "first_hit_right": 0.9722222222222222,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9305555555555556,
      "first_hit_right_recalled": 1.0,
@@ -2271,10 +2271,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.7777777777777778,
+     "first_hit_right": 0.9166666666666666,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8333333333333334,
-     "first_hit_right_recalled": 0.9230769230769231,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 13
     }
    }
@@ -2288,34 +2288,34 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7073738680465718,
-   "right_in_ten": 0.9467011642949548,
-   "first_hit_right_recalled": 0.7574797606476593,
-   "first_hit_right_not_recalled": 0.6782573123338106,
+   "first_hit_right": 0.7755498059508409,
+   "right_in_ten": 0.9468305304010349,
+   "first_hit_right_recalled": 0.7916226680746216,
+   "first_hit_right_not_recalled": 0.7662098588668439,
    "first_hit_same_relation": 0.8968952134540751,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9411764705882353,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 17
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9333333333333333,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 0.996078431372549,
      "first_hit_same_relation": 0.9725490196078431,
-     "first_hit_right_recalled": 0.9390243902439024,
+     "first_hit_right_recalled": 0.9512195121951219,
      "recalled_by_both": 82
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.8638838475499092,
+     "first_hit_right": 0.8693284936479129,
      "right_in_ten": 0.985480943738657,
      "first_hit_same_relation": 0.9872958257713249,
-     "first_hit_right_recalled": 0.8968253968253969,
+     "first_hit_right_recalled": 0.9007936507936508,
      "recalled_by_both": 252
     },
     "country_capital_city": {
@@ -2368,10 +2368,10 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5738562091503268,
+     "first_hit_right": 0.5777777777777777,
      "right_in_ten": 0.9267973856209151,
      "first_hit_same_relation": 0.9764705882352941,
-     "first_hit_right_recalled": 0.6549520766773163,
+     "first_hit_right_recalled": 0.6645367412140575,
      "recalled_by_both": 313
     },
     "person_band_lead_singer": {
@@ -2384,31 +2384,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5780856423173804,
-     "right_in_ten": 0.9874055415617129,
+     "first_hit_right": 0.9042821158690176,
+     "right_in_ten": 0.9886649874055415,
      "first_hit_same_relation": 0.6171284634760705,
-     "first_hit_right_recalled": 0.5675675675675675,
+     "first_hit_right_recalled": 0.8918918918918919,
      "recalled_by_both": 148
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5786802030456852,
+     "first_hit_right": 0.899746192893401,
      "right_in_ten": 0.9860406091370558,
      "first_hit_same_relation": 0.5901015228426396,
-     "first_hit_right_recalled": 0.5547445255474452,
+     "first_hit_right_recalled": 0.8540145985401459,
      "recalled_by_both": 137
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.5893587994542974,
+     "first_hit_right": 0.5907230559345157,
      "right_in_ten": 0.8608458390177354,
      "first_hit_same_relation": 0.9604365620736699,
-     "first_hit_right_recalled": 0.6034188034188034,
+     "first_hit_right_recalled": 0.6051282051282051,
      "recalled_by_both": 585
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8083462132921174,
+     "first_hit_right": 0.8098918083462133,
      "right_in_ten": 0.9567233384853169,
      "first_hit_same_relation": 0.9536321483771252,
      "first_hit_right_recalled": 1.0,
@@ -2440,7 +2440,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.961038961038961,
+     "first_hit_right": 0.974025974025974,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.961038961038961,
      "first_hit_right_recalled": 0.7777777777777778,
@@ -2456,7 +2456,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.9411764705882353,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9411764705882353,
      "first_hit_right_recalled": 1.0,
@@ -2464,10 +2464,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.9444444444444444,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.9444444444444444,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -2488,7 +2488,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.9861111111111112,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9861111111111112,
      "first_hit_right_recalled": 1.0,
@@ -2513,23 +2513,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6203104786545925,
-   "right_in_ten": 0.9297542043984476,
-   "first_hit_right_recalled": 0.6998961578400831,
-   "first_hit_right_not_recalled": 0.5939007580978636,
+   "first_hit_right": 0.6997412677878396,
+   "right_in_ten": 0.9306597671410091,
+   "first_hit_right_recalled": 0.7445482866043613,
+   "first_hit_right_not_recalled": 0.6848725017229497,
    "first_hit_same_relation": 0.8047865459249677,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.8636363636363636,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8636363636363636,
-     "first_hit_right_recalled": 0.8,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.8196078431372549,
+     "first_hit_right": 0.8274509803921568,
      "right_in_ten": 0.9921568627450981,
      "first_hit_same_relation": 0.9411764705882353,
      "first_hit_right_recalled": 0.8571428571428571,
@@ -2537,7 +2537,7 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.7695099818511797,
+     "first_hit_right": 0.7767695099818511,
      "right_in_ten": 0.985480943738657,
      "first_hit_same_relation": 0.9237749546279492,
      "first_hit_right_recalled": 0.9147286821705426,
@@ -2545,18 +2545,18 @@
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.8125,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8125,
-     "first_hit_right_recalled": 0.8571428571428571,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 14
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.782608695652174,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.782608695652174,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 1
     },
     "country_language": {
@@ -2585,7 +2585,7 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.7661538461538462,
+     "first_hit_right": 0.7676923076923077,
      "right_in_ten": 0.9784615384615385,
      "first_hit_same_relation": 0.9015384615384615,
      "first_hit_right_recalled": 0.8197674418604651,
@@ -2593,15 +2593,15 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5032679738562091,
+     "first_hit_right": 0.5045751633986928,
      "right_in_ten": 0.9111111111111111,
      "first_hit_same_relation": 0.9568627450980393,
-     "first_hit_right_recalled": 0.5464285714285714,
+     "first_hit_right_recalled": 0.55,
      "recalled_by_both": 280
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.5882352941176471,
+     "first_hit_right": 0.6470588235294118,
      "right_in_ten": 0.8235294117647058,
      "first_hit_same_relation": 0.5882352941176471,
      "first_hit_right_recalled": 0.5,
@@ -2609,31 +2609,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5075566750629723,
-     "right_in_ten": 0.9622166246851386,
+     "first_hit_right": 0.8110831234256927,
+     "right_in_ten": 0.9634760705289672,
      "first_hit_same_relation": 0.5806045340050378,
-     "first_hit_right_recalled": 0.4318181818181818,
+     "first_hit_right_recalled": 0.8522727272727273,
      "recalled_by_both": 88
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.4860406091370558,
+     "first_hit_right": 0.8083756345177665,
      "right_in_ten": 0.9581218274111675,
      "first_hit_same_relation": 0.5063451776649747,
-     "first_hit_right_recalled": 0.59375,
+     "first_hit_right_recalled": 0.859375,
      "recalled_by_both": 64
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.6998635743519782,
+     "first_hit_right": 0.7216916780354706,
      "right_in_ten": 0.9399727148703957,
      "first_hit_same_relation": 0.8744884038199181,
-     "first_hit_right_recalled": 0.7,
+     "first_hit_right_recalled": 0.7210526315789474,
      "recalled_by_both": 570
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7063369397217929,
+     "first_hit_right": 0.7156105100463679,
      "right_in_ten": 0.9227202472952086,
      "first_hit_same_relation": 0.7650695517774343,
      "first_hit_right_recalled": 0.9565217391304348,
@@ -2641,7 +2641,7 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.6398104265402843,
+     "first_hit_right": 0.6445497630331753,
      "right_in_ten": 0.9146919431279621,
      "first_hit_same_relation": 0.7464454976303317,
      "first_hit_right_recalled": 0.7321428571428571,
@@ -2657,18 +2657,18 @@
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.45098039215686275,
-     "right_in_ten": 0.7372549019607844,
+     "first_hit_right": 0.47058823529411764,
+     "right_in_ten": 0.7490196078431373,
      "first_hit_same_relation": 0.7490196078431373,
-     "first_hit_right_recalled": 0.5135135135135135,
+     "first_hit_right_recalled": 0.5540540540540541,
      "recalled_by_both": 74
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.38961038961038963,
-     "right_in_ten": 0.974025974025974,
+     "first_hit_right": 0.922077922077922,
+     "right_in_ten": 0.987012987012987,
      "first_hit_same_relation": 0.4025974025974026,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "pokemon_evolutions": {
@@ -2681,7 +2681,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.4117647058823529,
+     "first_hit_right": 0.8823529411764706,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.47058823529411764,
      "first_hit_right_recalled": 1.0,
@@ -2689,10 +2689,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.4444444444444444,
+     "first_hit_right": 0.8888888888888888,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.4444444444444444,
+     "first_hit_right_recalled": 0.8888888888888888,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -2713,7 +2713,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.7916666666666666,
+     "first_hit_right": 0.8194444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9166666666666666,
      "first_hit_right_recalled": 1.0,
@@ -2721,10 +2721,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5972222222222222,
-     "right_in_ten": 0.9027777777777778,
+     "first_hit_right": 0.75,
+     "right_in_ten": 0.9305555555555556,
      "first_hit_same_relation": 0.75,
-     "first_hit_right_recalled": 0.8461538461538461,
+     "first_hit_right_recalled": 0.9230769230769231,
      "recalled_by_both": 13
     }
    }
@@ -2738,18 +2738,18 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.4304010349288486,
-   "right_in_ten": 0.7433376455368693,
-   "first_hit_right_recalled": 0.4535073409461664,
-   "first_hit_right_not_recalled": 0.41966654035619555,
+   "first_hit_right": 0.4855109961190168,
+   "right_in_ten": 0.7437257438551099,
+   "first_hit_right_recalled": 0.5024469820554649,
+   "first_hit_right_not_recalled": 0.4776430466085638,
    "first_hit_same_relation": 0.8248382923673997,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.7272727272727273,
+     "first_hit_right": 0.7727272727272727,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.7333333333333333,
+     "first_hit_right_recalled": 0.8,
      "recalled_by_both": 15
     },
     "company_ceo": {
@@ -2762,23 +2762,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.5517241379310345,
+     "first_hit_right": 0.558983666061706,
      "right_in_ten": 0.8765880217785844,
      "first_hit_same_relation": 0.9310344827586207,
-     "first_hit_right_recalled": 0.49261083743842365,
+     "first_hit_right_recalled": 0.5073891625615764,
      "recalled_by_both": 203
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.875,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.875,
-     "first_hit_right_recalled": 0.875,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 16
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.9130434782608695,
+     "first_hit_right": 0.9565217391304348,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9565217391304348,
      "first_hit_right_recalled": 1.0,
@@ -2810,18 +2810,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.39692307692307693,
+     "first_hit_right": 0.3984615384615385,
      "right_in_ten": 0.6492307692307693,
      "first_hit_same_relation": 0.6461538461538462,
-     "first_hit_right_recalled": 0.4834123222748815,
+     "first_hit_right_recalled": 0.4881516587677725,
      "recalled_by_both": 211
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.3607843137254902,
+     "first_hit_right": 0.3673202614379085,
      "right_in_ten": 0.788235294117647,
      "first_hit_same_relation": 0.9686274509803922,
-     "first_hit_right_recalled": 0.4297994269340974,
+     "first_hit_right_recalled": 0.44126074498567336,
      "recalled_by_both": 349
     },
     "person_band_lead_singer": {
@@ -2834,18 +2834,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.3702770780856423,
-     "right_in_ten": 0.801007556675063,
+     "first_hit_right": 0.6259445843828715,
+     "right_in_ten": 0.8035264483627204,
      "first_hit_same_relation": 0.5654911838790933,
-     "first_hit_right_recalled": 0.4520547945205479,
+     "first_hit_right_recalled": 0.8356164383561644,
      "recalled_by_both": 146
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.41243654822335024,
-     "right_in_ten": 0.8210659898477157,
+     "first_hit_right": 0.6535532994923858,
+     "right_in_ten": 0.8223350253807107,
      "first_hit_same_relation": 0.5279187817258884,
-     "first_hit_right_recalled": 0.49635036496350365,
+     "first_hit_right_recalled": 0.8613138686131386,
      "recalled_by_both": 137
     },
     "person_native_language": {
@@ -2858,7 +2858,7 @@
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7511591962905718,
+     "first_hit_right": 0.7542503863987635,
      "right_in_ten": 0.9582689335394127,
      "first_hit_same_relation": 0.9119010819165378,
      "first_hit_right_recalled": 0.775,
@@ -2890,10 +2890,10 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.7662337662337663,
+     "first_hit_right": 0.9090909090909091,
      "right_in_ten": 0.974025974025974,
      "first_hit_same_relation": 0.8181818181818182,
-     "first_hit_right_recalled": 0.75,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 4
     },
     "pokemon_evolutions": {
@@ -2906,7 +2906,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.8823529411764706,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8823529411764706,
      "first_hit_right_recalled": 1.0,
@@ -2914,10 +2914,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8888888888888888,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.8888888888888888,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -2946,7 +2946,7 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5416666666666666,
+     "first_hit_right": 0.5694444444444444,
      "right_in_ten": 0.9305555555555556,
      "first_hit_same_relation": 0.7222222222222222,
      "first_hit_right_recalled": 0.0,
@@ -2963,23 +2963,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.7411384217335059,
-   "right_in_ten": 0.9438551099611902,
-   "first_hit_right_recalled": 0.8298638911128903,
-   "first_hit_right_not_recalled": 0.6987767584097859,
+   "first_hit_right": 0.8217335058214748,
+   "right_in_ten": 0.9441138421733506,
+   "first_hit_right_recalled": 0.8610888710968775,
+   "first_hit_right_not_recalled": 0.8029434250764526,
    "first_hit_same_relation": 0.8708926261319534,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9529411764705882,
+     "first_hit_right": 0.9568627450980393,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9921568627450981,
      "first_hit_right_recalled": 0.975609756097561,
@@ -2987,10 +2987,10 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.9328493647912885,
+     "first_hit_right": 0.9346642468239564,
      "right_in_ten": 0.9945553539019963,
      "first_hit_same_relation": 0.9945553539019963,
-     "first_hit_right_recalled": 0.956989247311828,
+     "first_hit_right_recalled": 0.9623655913978495,
      "recalled_by_both": 186
     },
     "country_capital_city": {
@@ -3035,18 +3035,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.84,
+     "first_hit_right": 0.8415384615384616,
      "right_in_ten": 0.98,
      "first_hit_same_relation": 0.9646153846153847,
-     "first_hit_right_recalled": 0.8882175226586103,
+     "first_hit_right_recalled": 0.8912386706948641,
      "recalled_by_both": 331
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.6928104575163399,
+     "first_hit_right": 0.6967320261437908,
      "right_in_ten": 0.9633986928104575,
      "first_hit_same_relation": 0.9790849673202614,
-     "first_hit_right_recalled": 0.7732558139534884,
+     "first_hit_right_recalled": 0.7819767441860465,
      "recalled_by_both": 344
     },
     "person_band_lead_singer": {
@@ -3059,66 +3059,66 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5869017632241813,
-     "right_in_ten": 0.9962216624685138,
+     "first_hit_right": 0.9634760705289672,
+     "right_in_ten": 0.9974811083123426,
      "first_hit_same_relation": 0.6007556675062973,
-     "first_hit_right_recalled": 0.6,
+     "first_hit_right_recalled": 0.975,
      "recalled_by_both": 80
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.6205583756345178,
+     "first_hit_right": 0.9682741116751269,
      "right_in_ten": 0.9961928934010152,
      "first_hit_same_relation": 0.5774111675126904,
-     "first_hit_right_recalled": 0.6,
+     "first_hit_right_recalled": 0.9647058823529412,
      "recalled_by_both": 85
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.7980900409276944,
+     "first_hit_right": 0.7994542974079127,
      "right_in_ten": 0.9331514324693042,
      "first_hit_same_relation": 0.9549795361527967,
-     "first_hit_right_recalled": 0.795774647887324,
+     "first_hit_right_recalled": 0.7975352112676056,
      "recalled_by_both": 568
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7882534775888718,
-     "right_in_ten": 0.9149922720247295,
+     "first_hit_right": 0.794435857805255,
+     "right_in_ten": 0.9165378670788253,
      "first_hit_same_relation": 0.8408037094281299,
      "first_hit_right_recalled": 0.92,
      "recalled_by_both": 25
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.7227488151658767,
+     "first_hit_right": 0.7274881516587678,
      "right_in_ten": 0.9028436018957346,
      "first_hit_same_relation": 0.9123222748815166,
-     "first_hit_right_recalled": 0.7560975609756098,
+     "first_hit_right_recalled": 0.7682926829268293,
      "recalled_by_both": 164
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.5719895287958116,
+     "first_hit_right": 0.5772251308900523,
      "right_in_ten": 0.7722513089005235,
      "first_hit_same_relation": 0.9280104712041884,
-     "first_hit_right_recalled": 0.7833333333333333,
+     "first_hit_right_recalled": 0.8166666666666667,
      "recalled_by_both": 60
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.7686274509803922,
+     "first_hit_right": 0.792156862745098,
      "right_in_ten": 0.8627450980392157,
      "first_hit_same_relation": 0.8666666666666667,
-     "first_hit_right_recalled": 0.9428571428571428,
+     "first_hit_right_recalled": 0.9619047619047619,
      "recalled_by_both": 105
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.7532467532467533,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.7532467532467533,
-     "first_hit_right_recalled": 0.8571428571428571,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 7
     },
     "pokemon_evolutions": {
@@ -3131,7 +3131,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.8235294117647058,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8235294117647058,
      "first_hit_right_recalled": 1.0,
@@ -3139,10 +3139,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8333333333333334,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.8333333333333334,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -3171,7 +3171,7 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.9444444444444444,
+     "first_hit_right": 0.9583333333333334,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9861111111111112,
      "first_hit_right_recalled": 1.0,
@@ -3188,26 +3188,26 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6675291073738681,
+   "first_hit_right": 0.7367399741267788,
    "right_in_ten": 0.9054333764553687,
-   "first_hit_right_recalled": 0.7448081661386836,
-   "first_hit_right_not_recalled": 0.6226222131315198,
+   "first_hit_right_recalled": 0.7845828933474129,
+   "first_hit_right_not_recalled": 0.7089384332174269,
    "first_hit_same_relation": 0.9090556274256145,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9090909090909091,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.8823529411764706,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 17
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9294117647058824,
+     "first_hit_right": 0.9333333333333333,
      "right_in_ten": 0.996078431372549,
      "first_hit_same_relation": 0.9921568627450981,
-     "first_hit_right_recalled": 0.8902439024390244,
+     "first_hit_right_recalled": 0.9024390243902439,
      "recalled_by_both": 82
     },
     "company_hq": {
@@ -3260,18 +3260,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.8276923076923077,
+     "first_hit_right": 0.8292307692307692,
      "right_in_ten": 0.9738461538461538,
      "first_hit_same_relation": 0.9553846153846154,
-     "first_hit_right_recalled": 0.8666666666666667,
+     "first_hit_right_recalled": 0.87,
      "recalled_by_both": 300
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.550326797385621,
+     "first_hit_right": 0.5516339869281046,
      "right_in_ten": 0.8888888888888888,
      "first_hit_same_relation": 0.9908496732026144,
-     "first_hit_right_recalled": 0.6837060702875399,
+     "first_hit_right_recalled": 0.6869009584664537,
      "recalled_by_both": 313
     },
     "person_band_lead_singer": {
@@ -3284,18 +3284,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5629722921914357,
+     "first_hit_right": 0.8979848866498741,
      "right_in_ten": 0.9836272040302267,
      "first_hit_same_relation": 0.6209068010075567,
-     "first_hit_right_recalled": 0.5405405405405406,
+     "first_hit_right_recalled": 0.9391891891891891,
      "recalled_by_both": 148
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5774111675126904,
+     "first_hit_right": 0.899746192893401,
      "right_in_ten": 0.983502538071066,
      "first_hit_same_relation": 0.5862944162436549,
-     "first_hit_right_recalled": 0.6277372262773723,
+     "first_hit_right_recalled": 0.9562043795620438,
      "recalled_by_both": 137
     },
     "person_native_language": {
@@ -3356,7 +3356,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6470588235294118,
      "first_hit_right_recalled": 1.0,
@@ -3364,10 +3364,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.7777777777777778,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.2222222222222222,
-     "first_hit_right_recalled": 0.7777777777777778,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -3413,23 +3413,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.49327296248382924,
-   "right_in_ten": 0.8492884864165589,
-   "first_hit_right_recalled": 0.5786435786435786,
-   "first_hit_right_not_recalled": 0.46186515660944966,
+   "first_hit_right": 0.5583441138421733,
+   "right_in_ten": 0.8516170763260026,
+   "first_hit_right_recalled": 0.6156806156806157,
+   "first_hit_right_not_recalled": 0.5372500442399575,
    "first_hit_same_relation": 0.770633893919793,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.8636363636363636,
+     "first_hit_right": 0.9090909090909091,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.8,
+     "first_hit_right_recalled": 0.8666666666666667,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.6549019607843137,
+     "first_hit_right": 0.6588235294117647,
      "right_in_ten": 0.9137254901960784,
      "first_hit_same_relation": 0.9215686274509803,
      "first_hit_right_recalled": 0.6956521739130435,
@@ -3437,10 +3437,10 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.588021778584392,
+     "first_hit_right": 0.5934664246823956,
      "right_in_ten": 0.8711433756805808,
      "first_hit_same_relation": 0.8475499092558983,
-     "first_hit_right_recalled": 0.6946564885496184,
+     "first_hit_right_recalled": 0.7022900763358778,
      "recalled_by_both": 131
     },
     "country_capital_city": {
@@ -3453,7 +3453,7 @@
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.6086956521739131,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6086956521739131,
      "first_hit_right_recalled": null,
@@ -3493,10 +3493,10 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.39215686274509803,
+     "first_hit_right": 0.3934640522875817,
      "right_in_ten": 0.8352941176470589,
      "first_hit_same_relation": 0.9437908496732026,
-     "first_hit_right_recalled": 0.4865771812080537,
+     "first_hit_right_recalled": 0.4899328859060403,
      "recalled_by_both": 298
     },
     "person_band_lead_singer": {
@@ -3509,31 +3509,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.41435768261964734,
-     "right_in_ten": 0.8816120906801007,
+     "first_hit_right": 0.6687657430730478,
+     "right_in_ten": 0.8853904282115869,
      "first_hit_same_relation": 0.5793450881612091,
-     "first_hit_right_recalled": 0.47191011235955055,
+     "first_hit_right_recalled": 0.8089887640449438,
      "recalled_by_both": 89
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.41624365482233505,
-     "right_in_ten": 0.8781725888324873,
+     "first_hit_right": 0.6713197969543148,
+     "right_in_ten": 0.883248730964467,
      "first_hit_same_relation": 0.5063451776649747,
-     "first_hit_right_recalled": 0.43548387096774194,
+     "first_hit_right_recalled": 0.8387096774193549,
      "recalled_by_both": 62
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.5306957708049114,
-     "right_in_ten": 0.8772169167803547,
+     "first_hit_right": 0.5429740791268759,
+     "right_in_ten": 0.878581173260573,
      "first_hit_same_relation": 0.8581173260572987,
-     "first_hit_right_recalled": 0.517921146953405,
+     "first_hit_right_recalled": 0.532258064516129,
      "recalled_by_both": 558
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.5857805255023184,
+     "first_hit_right": 0.5950540958268934,
      "right_in_ten": 0.8670788253477589,
      "first_hit_same_relation": 0.6707882534775889,
      "first_hit_right_recalled": 0.7,
@@ -3541,34 +3541,34 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.45734597156398105,
+     "first_hit_right": 0.4597156398104265,
      "right_in_ten": 0.7796208530805687,
      "first_hit_same_relation": 0.6184834123222749,
-     "first_hit_right_recalled": 0.512987012987013,
+     "first_hit_right_recalled": 0.5194805194805194,
      "recalled_by_both": 154
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.39397905759162305,
-     "right_in_ten": 0.6845549738219895,
+     "first_hit_right": 0.39528795811518325,
+     "right_in_ten": 0.6858638743455497,
      "first_hit_same_relation": 0.8272251308900523,
      "first_hit_right_recalled": 0.47058823529411764,
      "recalled_by_both": 17
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.34901960784313724,
-     "right_in_ten": 0.6666666666666666,
+     "first_hit_right": 0.3607843137254902,
+     "right_in_ten": 0.6784313725490196,
      "first_hit_same_relation": 0.7725490196078432,
-     "first_hit_right_recalled": 0.42424242424242425,
+     "first_hit_right_recalled": 0.4393939393939394,
      "recalled_by_both": 66
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.22077922077922077,
-     "right_in_ten": 0.8961038961038961,
+     "first_hit_right": 0.8571428571428571,
+     "right_in_ten": 0.974025974025974,
      "first_hit_same_relation": 0.24675324675324675,
-     "first_hit_right_recalled": 0.0,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "pokemon_evolutions": {
@@ -3581,7 +3581,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.5294117647058824,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.5882352941176471,
      "first_hit_right_recalled": 1.0,
@@ -3589,10 +3589,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.5555555555555556,
+     "first_hit_right": 0.9444444444444444,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.5555555555555556,
+     "first_hit_right_recalled": 0.9444444444444444,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -3613,7 +3613,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.4861111111111111,
+     "first_hit_right": 0.5,
      "right_in_ten": 0.9583333333333334,
      "first_hit_same_relation": 0.875,
      "first_hit_right_recalled": 1.0,
@@ -3621,7 +3621,7 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5972222222222222,
+     "first_hit_right": 0.6111111111111112,
      "right_in_ten": 0.9583333333333334,
      "first_hit_same_relation": 0.9305555555555556,
      "first_hit_right_recalled": 0.7333333333333333,
@@ -3638,18 +3638,18 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.47360931435963777,
-   "right_in_ten": 0.8094437257438551,
-   "first_hit_right_recalled": 0.4931506849315068,
-   "first_hit_right_not_recalled": 0.46724965706447186,
+   "first_hit_right": 0.5316946959896507,
+   "right_in_ten": 0.8102199223803364,
+   "first_hit_right_recalled": 0.5252897787144363,
+   "first_hit_right_not_recalled": 0.5337791495198903,
    "first_hit_same_relation": 0.8159120310478655,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.8636363636363636,
+     "first_hit_right": 0.9090909090909091,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.8,
+     "first_hit_right_recalled": 0.8666666666666667,
      "recalled_by_both": 15
     },
     "company_ceo": {
@@ -3662,23 +3662,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.4954627949183303,
+     "first_hit_right": 0.5045372050816697,
      "right_in_ten": 0.8693284936479129,
      "first_hit_same_relation": 0.8548094373865699,
-     "first_hit_right_recalled": 0.48760330578512395,
+     "first_hit_right_recalled": 0.49586776859504134,
      "recalled_by_both": 121
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.75,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.75,
-     "first_hit_right_recalled": 0.7142857142857143,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 14
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.8695652173913043,
+     "first_hit_right": 0.9565217391304348,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9130434782608695,
      "first_hit_right_recalled": null,
@@ -3718,10 +3718,10 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.3869281045751634,
+     "first_hit_right": 0.39477124183006534,
      "right_in_ten": 0.8130718954248366,
      "first_hit_same_relation": 0.9398692810457516,
-     "first_hit_right_recalled": 0.459546925566343,
+     "first_hit_right_recalled": 0.47896440129449835,
      "recalled_by_both": 309
     },
     "person_band_lead_singer": {
@@ -3734,31 +3734,31 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.40428211586901763,
+     "first_hit_right": 0.6511335012594458,
      "right_in_ten": 0.8488664987405542,
      "first_hit_same_relation": 0.5919395465994962,
-     "first_hit_right_recalled": 0.3978494623655914,
+     "first_hit_right_recalled": 0.7311827956989247,
      "recalled_by_both": 93
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.39086294416243655,
-     "right_in_ten": 0.8540609137055838,
+     "first_hit_right": 0.649746192893401,
+     "right_in_ten": 0.8565989847715736,
      "first_hit_same_relation": 0.516497461928934,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 0.7419354838709677,
      "recalled_by_both": 62
     },
     "person_native_language": {
      "facts": 733,
      "first_hit_right": 0.3792633015006821,
-     "right_in_ten": 0.6057298772169167,
+     "right_in_ten": 0.607094133697135,
      "first_hit_same_relation": 0.9085948158253752,
      "first_hit_right_recalled": 0.34593572778827975,
      "recalled_by_both": 529
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.8315301391035549,
+     "first_hit_right": 0.8330757341576507,
      "right_in_ten": 0.9922720247295209,
      "first_hit_same_relation": 0.910355486862442,
      "first_hit_right_recalled": 0.95,
@@ -3767,17 +3767,17 @@
     "person_plays_instrument": {
      "facts": 422,
      "first_hit_right": 0.35071090047393366,
-     "right_in_ten": 0.580568720379147,
+     "right_in_ten": 0.5829383886255924,
      "first_hit_same_relation": 0.8957345971563981,
      "first_hit_right_recalled": 0.31896551724137934,
      "recalled_by_both": 116
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.24476439790575916,
+     "first_hit_right": 0.24738219895287958,
      "right_in_ten": 0.6348167539267016,
      "first_hit_same_relation": 0.975130890052356,
-     "first_hit_right_recalled": 0.36363636363636365,
+     "first_hit_right_recalled": 0.45454545454545453,
      "recalled_by_both": 11
     },
     "person_plays_pro_sport": {
@@ -3790,7 +3790,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.7012987012987013,
+     "first_hit_right": 0.935064935064935,
      "right_in_ten": 0.987012987012987,
      "first_hit_same_relation": 0.7272727272727273,
      "first_hit_right_recalled": 1.0,
@@ -3806,7 +3806,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7647058823529411,
+     "first_hit_right": 0.8823529411764706,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8823529411764706,
      "first_hit_right_recalled": 0.75,
@@ -3814,10 +3814,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.7777777777777778,
+     "first_hit_right": 0.8888888888888888,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.7777777777777778,
+     "first_hit_right_recalled": 0.8888888888888888,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -3838,15 +3838,15 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.4166666666666667,
-     "right_in_ten": 0.8611111111111112,
+     "first_hit_right": 0.4305555555555556,
+     "right_in_ten": 0.8888888888888888,
      "first_hit_same_relation": 0.9583333333333334,
      "first_hit_right_recalled": 1.0,
      "recalled_by_both": 2
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.5,
+     "first_hit_right": 0.5694444444444444,
      "right_in_ten": 0.9583333333333334,
      "first_hit_same_relation": 0.5555555555555556,
      "first_hit_right_recalled": null,
@@ -3863,23 +3863,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6798188874514877,
+   "first_hit_right": 0.758732212160414,
    "right_in_ten": 0.9494178525226391,
-   "first_hit_right_recalled": 0.7227018791264601,
-   "first_hit_right_not_recalled": 0.6651622982121159,
+   "first_hit_right_recalled": 0.7592686642965972,
+   "first_hit_right_not_recalled": 0.7585488630446103,
    "first_hit_same_relation": 0.8184993531694696,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9545454545454546,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.9333333333333333,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.8196078431372549,
+     "first_hit_right": 0.8274509803921568,
      "right_in_ten": 0.996078431372549,
      "first_hit_same_relation": 0.9333333333333333,
      "first_hit_right_recalled": 0.7333333333333333,
@@ -3887,23 +3887,23 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.8366606170598911,
+     "first_hit_right": 0.8457350272232305,
      "right_in_ten": 0.9981851179673321,
      "first_hit_same_relation": 0.9618874773139746,
-     "first_hit_right_recalled": 0.8558558558558559,
+     "first_hit_right_recalled": 0.8648648648648649,
      "recalled_by_both": 111
     },
     "country_capital_city": {
      "facts": 16,
-     "first_hit_right": 0.9375,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9375,
-     "first_hit_right_recalled": 0.9285714285714286,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 14
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.9565217391304348,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9565217391304348,
      "first_hit_right_recalled": null,
@@ -3943,47 +3943,47 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5372549019607843,
+     "first_hit_right": 0.5398692810457516,
      "right_in_ten": 0.9019607843137255,
      "first_hit_same_relation": 0.9607843137254902,
-     "first_hit_right_recalled": 0.6138613861386139,
+     "first_hit_right_recalled": 0.6204620462046204,
      "recalled_by_both": 303
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.8823529411764706,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.8823529411764706,
-     "first_hit_right_recalled": 0.5,
+     "first_hit_right_recalled": 0.75,
      "recalled_by_both": 4
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5239294710327456,
+     "first_hit_right": 0.8753148614609572,
      "right_in_ten": 0.9735516372795969,
      "first_hit_same_relation": 0.5629722921914357,
-     "first_hit_right_recalled": 0.4307692307692308,
+     "first_hit_right_recalled": 0.9076923076923077,
      "recalled_by_both": 65
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5317258883248731,
+     "first_hit_right": 0.8730964467005076,
      "right_in_ten": 0.9758883248730964,
      "first_hit_same_relation": 0.5203045685279187,
-     "first_hit_right_recalled": 0.5344827586206896,
+     "first_hit_right_recalled": 0.8620689655172413,
      "recalled_by_both": 58
     },
     "person_native_language": {
      "facts": 733,
-     "first_hit_right": 0.7339699863574352,
+     "first_hit_right": 0.7421555252387448,
      "right_in_ten": 0.9236016371077762,
      "first_hit_same_relation": 0.8813096862210096,
-     "first_hit_right_recalled": 0.734982332155477,
+     "first_hit_right_recalled": 0.7455830388692579,
      "recalled_by_both": 566
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7449768160741885,
+     "first_hit_right": 0.7480680061823802,
      "right_in_ten": 0.9242658423493045,
      "first_hit_same_relation": 0.7789799072642968,
      "first_hit_right_recalled": 0.6666666666666666,
@@ -3991,10 +3991,10 @@
     },
     "person_plays_instrument": {
      "facts": 422,
-     "first_hit_right": 0.6848341232227488,
+     "first_hit_right": 0.6872037914691943,
      "right_in_ten": 0.9265402843601895,
      "first_hit_same_relation": 0.7559241706161137,
-     "first_hit_right_recalled": 0.6715328467153284,
+     "first_hit_right_recalled": 0.6788321167883211,
      "recalled_by_both": 137
     },
     "person_plays_position_in_sport": {
@@ -4007,15 +4007,15 @@
     },
     "person_plays_pro_sport": {
      "facts": 255,
-     "first_hit_right": 0.6431372549019608,
+     "first_hit_right": 0.6509803921568628,
      "right_in_ten": 0.9254901960784314,
      "first_hit_same_relation": 0.796078431372549,
-     "first_hit_right_recalled": 0.711864406779661,
+     "first_hit_right_recalled": 0.7288135593220338,
      "recalled_by_both": 59
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.7272727272727273,
+     "first_hit_right": 0.974025974025974,
      "right_in_ten": 0.987012987012987,
      "first_hit_same_relation": 0.7272727272727273,
      "first_hit_right_recalled": 1.0,
@@ -4031,7 +4031,7 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.6470588235294118,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6470588235294118,
      "first_hit_right_recalled": 1.0,
@@ -4039,10 +4039,10 @@
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.6666666666666666,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.05555555555555555,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -4063,7 +4063,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.875,
+     "first_hit_right": 0.8888888888888888,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9861111111111112,
      "first_hit_right_recalled": 1.0,
@@ -4071,10 +4071,10 @@
     },
     "superhero_person": {
      "facts": 72,
-     "first_hit_right": 0.7916666666666666,
+     "first_hit_right": 0.875,
      "right_in_ten": 0.9861111111111112,
      "first_hit_same_relation": 0.8611111111111112,
-     "first_hit_right_recalled": 0.75,
+     "first_hit_right_recalled": 0.875,
      "recalled_by_both": 16
     }
    }
@@ -4088,23 +4088,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6746442432082794,
+   "first_hit_right": 0.7441138421733506,
    "right_in_ten": 0.9216041397153946,
-   "first_hit_right_recalled": 0.7201453790238836,
-   "first_hit_right_not_recalled": 0.6595451412818746,
+   "first_hit_right_recalled": 0.7559709241952233,
+   "first_hit_right_not_recalled": 0.7401791867677464,
    "first_hit_same_relation": 0.897542043984476,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.9090909090909091,
+     "first_hit_right": 0.9545454545454546,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9545454545454546,
-     "first_hit_right_recalled": 0.8666666666666667,
+     "first_hit_right_recalled": 0.9333333333333333,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.9411764705882353,
+     "first_hit_right": 0.9450980392156862,
      "right_in_ten": 0.996078431372549,
      "first_hit_same_relation": 0.9921568627450981,
      "first_hit_right_recalled": 0.8571428571428571,
@@ -4160,18 +4160,18 @@
     },
     "landmark_in_country": {
      "facts": 650,
-     "first_hit_right": 0.816923076923077,
+     "first_hit_right": 0.8184615384615385,
      "right_in_ten": 0.9784615384615385,
      "first_hit_same_relation": 0.916923076923077,
-     "first_hit_right_recalled": 0.8430232558139535,
+     "first_hit_right_recalled": 0.8488372093023255,
      "recalled_by_both": 172
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5712418300653594,
+     "first_hit_right": 0.5738562091503268,
      "right_in_ten": 0.9150326797385621,
      "first_hit_same_relation": 0.9673202614379085,
-     "first_hit_right_recalled": 0.625,
+     "first_hit_right_recalled": 0.6321428571428571,
      "recalled_by_both": 280
     },
     "person_band_lead_singer": {
@@ -4184,18 +4184,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.6133501259445844,
+     "first_hit_right": 0.9130982367758187,
      "right_in_ten": 0.982367758186398,
      "first_hit_same_relation": 0.6574307304785895,
-     "first_hit_right_recalled": 0.5795454545454546,
+     "first_hit_right_recalled": 0.9318181818181818,
      "recalled_by_both": 88
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.5583756345177665,
+     "first_hit_right": 0.9187817258883249,
      "right_in_ten": 0.9809644670050761,
      "first_hit_same_relation": 0.5482233502538071,
-     "first_hit_right_recalled": 0.484375,
+     "first_hit_right_recalled": 0.953125,
      "recalled_by_both": 64
     },
     "person_native_language": {
@@ -4240,7 +4240,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.922077922077922,
+     "first_hit_right": 0.948051948051948,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.948051948051948,
      "first_hit_right_recalled": 1.0,
@@ -4256,18 +4256,18 @@
     },
     "presidents_birth_year": {
      "facts": 17,
-     "first_hit_right": 0.7647058823529411,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.7647058823529411,
-     "first_hit_right_recalled": 0.6666666666666666,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 3
     },
     "presidents_election_year": {
      "facts": 18,
-     "first_hit_right": 0.8333333333333334,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.2222222222222222,
-     "first_hit_right_recalled": 0.8333333333333334,
+     "first_hit_right_recalled": 1.0,
      "recalled_by_both": 18
     },
     "product_by_company": {
@@ -4288,7 +4288,7 @@
     },
     "superhero_archnemesis": {
      "facts": 72,
-     "first_hit_right": 0.875,
+     "first_hit_right": 0.8888888888888888,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9722222222222222,
      "first_hit_right_recalled": 1.0,
@@ -4313,23 +4313,23 @@
    ],
    "facts": 7730,
    "candidates_per_fold": 1546,
-   "first_hit_right": 0.6375161707632601,
-   "right_in_ten": 0.919404915912031,
-   "first_hit_right_recalled": 0.697931697931698,
-   "first_hit_right_not_recalled": 0.6152893293222439,
+   "first_hit_right": 0.7060802069857697,
+   "right_in_ten": 0.9196636481241914,
+   "first_hit_right_recalled": 0.7272727272727273,
+   "first_hit_right_not_recalled": 0.6982834896478499,
    "first_hit_same_relation": 0.866882276843467,
    "by_relation": {
     "city_in_country": {
      "facts": 22,
-     "first_hit_right": 0.8636363636363636,
+     "first_hit_right": 0.9090909090909091,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9090909090909091,
-     "first_hit_right_recalled": 0.8,
+     "first_hit_right_recalled": 0.8666666666666667,
      "recalled_by_both": 15
     },
     "company_ceo": {
      "facts": 255,
-     "first_hit_right": 0.8784313725490196,
+     "first_hit_right": 0.8901960784313725,
      "right_in_ten": 0.9921568627450981,
      "first_hit_same_relation": 0.9647058823529412,
      "first_hit_right_recalled": 0.782608695652174,
@@ -4337,7 +4337,7 @@
     },
     "company_hq": {
      "facts": 551,
-     "first_hit_right": 0.7912885662431942,
+     "first_hit_right": 0.7931034482758621,
      "right_in_ten": 0.9709618874773139,
      "first_hit_same_relation": 0.9727767695099818,
      "first_hit_right_recalled": 0.9236641221374046,
@@ -4353,7 +4353,7 @@
     },
     "country_currency": {
      "facts": 23,
-     "first_hit_right": 0.6956521739130435,
+     "first_hit_right": 1.0,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.6956521739130435,
      "first_hit_right_recalled": null,
@@ -4393,15 +4393,15 @@
     },
     "landmark_on_continent": {
      "facts": 765,
-     "first_hit_right": 0.5111111111111111,
+     "first_hit_right": 0.5124183006535947,
      "right_in_ten": 0.8901960784313725,
      "first_hit_same_relation": 0.9490196078431372,
-     "first_hit_right_recalled": 0.6174496644295302,
+     "first_hit_right_recalled": 0.6208053691275168,
      "recalled_by_both": 298
     },
     "person_band_lead_singer": {
      "facts": 17,
-     "first_hit_right": 0.8823529411764706,
+     "first_hit_right": 0.9411764705882353,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.9411764705882353,
      "first_hit_right_recalled": 1.0,
@@ -4409,18 +4409,18 @@
     },
     "person_father": {
      "facts": 794,
-     "first_hit_right": 0.5617128463476071,
-     "right_in_ten": 0.982367758186398,
+     "first_hit_right": 0.9093198992443325,
+     "right_in_ten": 0.9836272040302267,
      "first_hit_same_relation": 0.6032745591939547,
-     "first_hit_right_recalled": 0.5168539325842697,
+     "first_hit_right_recalled": 0.9325842696629213,
      "recalled_by_both": 89
     },
     "person_mother": {
      "facts": 788,
-     "first_hit_right": 0.618020304568528,
-     "right_in_ten": 0.983502538071066,
+     "first_hit_right": 0.9149746192893401,
+     "right_in_ten": 0.9847715736040609,
      "first_hit_same_relation": 0.5901015228426396,
-     "first_hit_right_recalled": 0.5967741935483871,
+     "first_hit_right_recalled": 0.9516129032258065,
      "recalled_by_both": 62
     },
     "person_native_language": {
@@ -4433,7 +4433,7 @@
     },
     "person_occupation": {
      "facts": 647,
-     "first_hit_right": 0.7171561051004637,
+     "first_hit_right": 0.7202472952086554,
      "right_in_ten": 0.9072642967542504,
      "first_hit_same_relation": 0.8547140649149922,
      "first_hit_right_recalled": 0.85,
@@ -4449,7 +4449,7 @@
     },
     "person_plays_position_in_sport": {
      "facts": 764,
-     "first_hit_right": 0.41492146596858637,
+     "first_hit_right": 0.4162303664921466,
      "right_in_ten": 0.7787958115183246,
      "first_hit_same_relation": 0.9424083769633508,
      "first_hit_right_recalled": 0.4117647058823529,
@@ -4465,7 +4465,7 @@
     },
     "person_university": {
      "facts": 77,
-     "first_hit_right": 0.922077922077922,
+     "first_hit_right": 0.961038961038961,
      "right_in_ten": 1.0,
      "first_hit_same_relation": 0.935064935064935,
      "first_hit_right_recalled": 1.0,
@@ -4531,12 +4531,12 @@
   }
  ],
  "manifest": {
-  "commit": "f0cfd2cf7f7d1e740cb8fee66e4107d0d234f95d",
+  "commit": "1060ff93bfc391f8490aa38ca3957b9f11889cba",
   "dirty": true,
   "torch": "2.13.0+rocm7.2",
   "transformers": "5.14.1",
   "numpy": "2.4.4",
   "gpu": "AMD Radeon 8060S",
-  "time": "2026-12-02T22:20:55Z"
+  "time": "2026-12-02T23:18:49Z"
  }
 }

@@ -1,5 +1,5 @@
 {
- "what": "the rotation as a search among the validation facts: is a mapped key's nearest neighbour its own counterpart? At the layers stage 0 read at (full rotation) and the best cell of the grid",
+ "what": "the rotation as a search among the validation facts: is a mapped key's nearest neighbour a key of the same subject? At the layers stage 0 read at (full rotation) and the best cell of the grid. 'the very fact' asks for the same subject AND relation, which two facts with one key cannot both meet",
  "pairs": [
   {
    "donor": "HuggingFaceTB/SmolLM2-1.7B",
@@ -9,8 +9,9 @@
     22,
     5
    ],
-   "first_hit_right": 0.36530612244897964,
-   "right_in_ten": 0.7132653061224491,
+   "first_hit_right": 0.4102040816326531,
+   "right_in_ten": 0.7142857142857143,
+   "first_hit_the_very_fact": 0.36530612244897964,
    "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
     12,
@@ -20,7 +21,7 @@
     0.5,
     0.5
    ],
-   "grid_best_first_hit_right": 0.7775510204081634
+   "grid_best_first_hit_right": 0.8683673469387756
   },
   {
    "donor": "HuggingFaceTB/SmolLM2-1.7B",
@@ -30,8 +31,9 @@
     23,
     6
    ],
-   "first_hit_right": 0.27142857142857146,
-   "right_in_ten": 0.6581632653061225,
+   "first_hit_right": 0.2969387755102041,
+   "right_in_ten": 0.6591836734693878,
+   "first_hit_the_very_fact": 0.27142857142857146,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     10,
@@ -41,7 +43,7 @@
     0.4166666666666667,
     0.3
    ],
-   "grid_best_first_hit_right": 0.7479591836734695
+   "grid_best_first_hit_right": 0.8551020408163266
   },
   {
    "donor": "HuggingFaceTB/SmolLM2-1.7B",
@@ -51,8 +53,9 @@
     23,
     10
    ],
-   "first_hit_right": 0.45510204081632655,
-   "right_in_ten": 0.8336734693877552,
+   "first_hit_right": 0.5102040816326531,
+   "right_in_ten": 0.8367346938775511,
+   "first_hit_the_very_fact": 0.45510204081632655,
    "shuffled_first_hit_right": 0.0020408163265306124,
    "grid_best_layers": [
     18,
@@ -62,7 +65,7 @@
     0.75,
     0.5714285714285714
    ],
-   "grid_best_first_hit_right": 0.763265306122449
+   "grid_best_first_hit_right": 0.842857142857143
   },
   {
    "donor": "HuggingFaceTB/SmolLM2-1.7B",
@@ -72,8 +75,9 @@
     4,
     3
    ],
-   "first_hit_right": 0.7275510204081633,
+   "first_hit_right": 0.8255102040816328,
    "right_in_ten": 0.9775510204081633,
+   "first_hit_the_very_fact": 0.7275510204081633,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     6,
@@ -83,7 +87,7 @@
     0.25,
     0.7272727272727273
    ],
-   "grid_best_first_hit_right": 0.7602040816326532
+   "grid_best_first_hit_right": 0.8591836734693878
   },
   {
    "donor": "Qwen/Qwen2.5-1.5B",
@@ -93,18 +97,19 @@
     9,
     7
    ],
-   "first_hit_right": 0.7020408163265307,
+   "first_hit_right": 0.8071428571428572,
    "right_in_ten": 0.9622448979591838,
-   "shuffled_first_hit_right": 0.0010204081632653062,
+   "first_hit_the_very_fact": 0.7020408163265307,
+   "shuffled_first_hit_right": 0.0020408163265306124,
    "grid_best_layers": [
     14,
-    18
+    12
    ],
    "grid_best_depth": [
     0.5,
-    0.75
+    0.5
    ],
-   "grid_best_first_hit_right": 0.8040816326530613
+   "grid_best_first_hit_right": 0.8897959183673471
   },
   {
    "donor": "Qwen/Qwen2.5-1.5B",
@@ -114,18 +119,19 @@
     12,
     14
    ],
-   "first_hit_right": 0.7959183673469389,
+   "first_hit_right": 0.8836734693877552,
    "right_in_ten": 0.9785714285714286,
+   "first_hit_the_very_fact": 0.7959183673469389,
    "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
     14,
-    12
+    14
    ],
    "grid_best_depth": [
     0.5,
-    0.3
+    0.35
    ],
-   "grid_best_first_hit_right": 0.803061224489796
+   "grid_best_first_hit_right": 0.8918367346938776
   },
   {
    "donor": "Qwen/Qwen2.5-1.5B",
@@ -135,18 +141,19 @@
     12,
     8
    ],
-   "first_hit_right": 0.7714285714285715,
+   "first_hit_right": 0.8571428571428572,
    "right_in_ten": 0.9683673469387756,
-   "shuffled_first_hit_right": 0.0,
+   "first_hit_the_very_fact": 0.7714285714285715,
+   "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
-    16,
-    16
+    2,
+    2
    ],
    "grid_best_depth": [
-    0.5714285714285714,
-    0.5714285714285714
+    0.07142857142857142,
+    0.07142857142857142
    ],
-   "grid_best_first_hit_right": 0.8295918367346939
+   "grid_best_first_hit_right": 0.9122448979591837
   },
   {
    "donor": "Qwen/Qwen2.5-1.5B",
@@ -156,8 +163,9 @@
     12,
     4
    ],
-   "first_hit_right": 0.676530612244898,
-   "right_in_ten": 0.9551020408163267,
+   "first_hit_right": 0.763265306122449,
+   "right_in_ten": 0.9571428571428572,
+   "first_hit_the_very_fact": 0.676530612244898,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     14,
@@ -167,7 +175,7 @@
     0.5,
     0.7272727272727273
    ],
-   "grid_best_first_hit_right": 0.8357142857142857
+   "grid_best_first_hit_right": 0.9183673469387756
   },
   {
    "donor": "ibm-granite/granite-3.1-2b-base",
@@ -177,8 +185,9 @@
     33,
     7
    ],
-   "first_hit_right": 0.4285714285714286,
-   "right_in_ten": 0.7571428571428572,
+   "first_hit_right": 0.4795918367346939,
+   "right_in_ten": 0.7591836734693879,
+   "first_hit_the_very_fact": 0.4285714285714286,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     14,
@@ -188,7 +197,7 @@
     0.35,
     0.5
    ],
-   "grid_best_first_hit_right": 0.7755102040816327
+   "grid_best_first_hit_right": 0.8683673469387756
   },
   {
    "donor": "ibm-granite/granite-3.1-2b-base",
@@ -198,8 +207,9 @@
     10,
     7
    ],
-   "first_hit_right": 0.7418367346938776,
+   "first_hit_right": 0.839795918367347,
    "right_in_ten": 0.9591836734693878,
+   "first_hit_the_very_fact": 0.7418367346938776,
    "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
     12,
@@ -209,7 +219,7 @@
     0.3,
     0.5
    ],
-   "grid_best_first_hit_right": 0.8234693877551021
+   "grid_best_first_hit_right": 0.9071428571428573
   },
   {
    "donor": "ibm-granite/granite-3.1-2b-base",
@@ -219,8 +229,9 @@
     23,
     7
    ],
-   "first_hit_right": 0.7214285714285715,
-   "right_in_ten": 0.9581632653061225,
+   "first_hit_right": 0.7948979591836736,
+   "right_in_ten": 0.9591836734693878,
+   "first_hit_the_very_fact": 0.7214285714285715,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     14,
@@ -230,7 +241,7 @@
     0.35,
     0.5
    ],
-   "grid_best_first_hit_right": 0.8418367346938777
+   "grid_best_first_hit_right": 0.9224489795918368
   },
   {
    "donor": "ibm-granite/granite-3.1-2b-base",
@@ -240,9 +251,10 @@
     11,
     5
    ],
-   "first_hit_right": 0.65,
-   "right_in_ten": 0.9418367346938776,
-   "shuffled_first_hit_right": 0.0020408163265306124,
+   "first_hit_right": 0.7479591836734695,
+   "right_in_ten": 0.942857142857143,
+   "first_hit_the_very_fact": 0.65,
+   "shuffled_first_hit_right": 0.0030612244897959186,
    "grid_best_layers": [
     14,
     16
@@ -251,7 +263,7 @@
     0.35,
     0.7272727272727273
    ],
-   "grid_best_first_hit_right": 0.7989795918367347
+   "grid_best_first_hit_right": 0.879591836734694
   },
   {
    "donor": "meta-llama/Llama-3.2-3B",
@@ -261,18 +273,19 @@
     20,
     7
    ],
-   "first_hit_right": 0.476530612244898,
+   "first_hit_right": 0.5459183673469388,
    "right_in_ten": 0.7959183673469389,
+   "first_hit_the_very_fact": 0.476530612244898,
    "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
-    14,
-    18
+    4,
+    10
    ],
    "grid_best_depth": [
-    0.5,
-    0.75
+    0.14285714285714285,
+    0.4166666666666667
    ],
-   "grid_best_first_hit_right": 0.7622448979591837
+   "grid_best_first_hit_right": 0.8653061224489796
   },
   {
    "donor": "meta-llama/Llama-3.2-3B",
@@ -282,8 +295,9 @@
     8,
     10
    ],
-   "first_hit_right": 0.7510204081632654,
+   "first_hit_right": 0.8408163265306123,
    "right_in_ten": 0.9612244897959185,
+   "first_hit_the_very_fact": 0.7510204081632654,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     2,
@@ -293,7 +307,7 @@
     0.07142857142857142,
     0.07142857142857142
    ],
-   "grid_best_first_hit_right": 0.8255102040816328
+   "grid_best_first_hit_right": 0.9336734693877552
   },
   {
    "donor": "meta-llama/Llama-3.2-3B",
@@ -303,8 +317,9 @@
     22,
     13
    ],
-   "first_hit_right": 0.6816326530612246,
+   "first_hit_right": 0.7642857142857143,
    "right_in_ten": 0.9173469387755103,
+   "first_hit_the_very_fact": 0.6816326530612246,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     14,
@@ -314,7 +329,7 @@
     0.5,
     0.3
    ],
-   "grid_best_first_hit_right": 0.826530612244898
+   "grid_best_first_hit_right": 0.9091836734693879
   },
   {
    "donor": "meta-llama/Llama-3.2-3B",
@@ -324,8 +339,9 @@
     8,
     4
    ],
-   "first_hit_right": 0.5316326530612245,
-   "right_in_ten": 0.8836734693877552,
+   "first_hit_right": 0.6122448979591837,
+   "right_in_ten": 0.8846938775510205,
+   "first_hit_the_very_fact": 0.5316326530612245,
    "shuffled_first_hit_right": 0.004081632653061225,
    "grid_best_layers": [
     14,
@@ -335,7 +351,7 @@
     0.5,
     0.7272727272727273
    ],
-   "grid_best_first_hit_right": 0.7959183673469389
+   "grid_best_first_hit_right": 0.8857142857142858
   },
   {
    "donor": "tiiuae/Falcon3-3B-Base",
@@ -345,8 +361,9 @@
     20,
     6
    ],
-   "first_hit_right": 0.5020408163265306,
-   "right_in_ten": 0.839795918367347,
+   "first_hit_right": 0.5785714285714286,
+   "right_in_ten": 0.8408163265306123,
+   "first_hit_the_very_fact": 0.5020408163265306,
    "shuffled_first_hit_right": 0.0010204081632653062,
    "grid_best_layers": [
     16,
@@ -356,7 +373,7 @@
     0.7272727272727273,
     0.75
    ],
-   "grid_best_first_hit_right": 0.7683673469387756
+   "grid_best_first_hit_right": 0.8510204081632654
   },
   {
    "donor": "tiiuae/Falcon3-3B-Base",
@@ -366,8 +383,9 @@
     10,
     7
    ],
-   "first_hit_right": 0.7000000000000001,
+   "first_hit_right": 0.789795918367347,
    "right_in_ten": 0.9704081632653062,
+   "first_hit_the_very_fact": 0.7000000000000001,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     16,
@@ -377,7 +395,7 @@
     0.7272727272727273,
     0.5
    ],
-   "grid_best_first_hit_right": 0.8214285714285715
+   "grid_best_first_hit_right": 0.9000000000000001
   },
   {
    "donor": "tiiuae/Falcon3-3B-Base",
@@ -387,8 +405,9 @@
     18,
     15
    ],
-   "first_hit_right": 0.6989795918367347,
+   "first_hit_right": 0.7744897959183674,
    "right_in_ten": 0.9418367346938776,
+   "first_hit_the_very_fact": 0.6989795918367347,
    "shuffled_first_hit_right": 0.0,
    "grid_best_layers": [
     16,
@@ -398,7 +417,7 @@
     0.7272727272727273,
     0.3
    ],
-   "grid_best_first_hit_right": 0.7571428571428572
+   "grid_best_first_hit_right": 0.8479591836734695
   },
   {
    "donor": "tiiuae/Falcon3-3B-Base",
@@ -408,8 +427,9 @@
     15,
     7
    ],
-   "first_hit_right": 0.6510204081632653,
+   "first_hit_right": 0.7336734693877551,
    "right_in_ten": 0.9479591836734694,
+   "first_hit_the_very_fact": 0.6510204081632653,
    "shuffled_first_hit_right": 0.005102040816326531,
    "grid_best_layers": [
     16,
@@ -419,16 +439,16 @@
     0.7272727272727273,
     0.5714285714285714
    ],
-   "grid_best_first_hit_right": 0.8132653061224491
+   "grid_best_first_hit_right": 0.9000000000000001
   }
  ],
  "manifest": {
-  "commit": "f0cfd2cf7f7d1e740cb8fee66e4107d0d234f95d",
+  "commit": "1060ff93bfc391f8490aa38ca3957b9f11889cba",
   "dirty": false,
   "torch": "2.13.0+rocm7.2",
   "transformers": "5.14.1",
   "numpy": "2.4.4",
   "gpu": "AMD Radeon 8060S",
-  "time": "2026-12-02T22:18:27Z"
+  "time": "2026-12-02T23:16:21Z"
  }
 }

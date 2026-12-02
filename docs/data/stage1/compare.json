@@ -144,9 +144,9 @@
       14
      ],
      "transfer_at_pick_without_layer0": 0.11231884057971014,
-     "value_at_pick": 0.7775510204081634,
-     "value_at_best_transfer": 0.2908163265306123,
-     "rank_agreement": 0.16626510293023422
+     "value_at_pick": 0.8683673469387756,
+     "value_at_best_transfer": 0.3295918367346939,
+     "rank_agreement": 0.17105096653691776
     }
    }
   },
@@ -293,9 +293,9 @@
       12
      ],
      "transfer_at_pick_without_layer0": 0.0353356890459364,
-     "value_at_pick": 0.7479591836734695,
-     "value_at_best_transfer": 0.30714285714285716,
-     "rank_agreement": 0.4076633274883244
+     "value_at_pick": 0.8551020408163266,
+     "value_at_best_transfer": 0.33877551020408164,
+     "rank_agreement": 0.39907203250056417
     }
    }
   },
@@ -442,9 +442,9 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.012618296529968454,
-     "value_at_pick": 0.763265306122449,
-     "value_at_best_transfer": 0.4795918367346939,
-     "rank_agreement": 0.1069694929667293
+     "value_at_pick": 0.842857142857143,
+     "value_at_best_transfer": 0.5377551020408163,
+     "rank_agreement": 0.10010325924651123
     }
    }
   },
@@ -591,9 +591,9 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.038461538461538464,
-     "value_at_pick": 0.7602040816326532,
-     "value_at_best_transfer": 0.7040816326530613,
-     "rank_agreement": 0.0871105591876986
+     "value_at_pick": 0.8591836734693878,
+     "value_at_best_transfer": 0.806122448979592,
+     "rank_agreement": 0.09632512927008707
     }
    }
   },
@@ -728,21 +728,21 @@
     "lookup": {
      "picks": [
       14,
-      18
+      12
      ],
      "picks_depth": [
       0.5,
-      0.75
+      0.5
      ],
-     "transfer_at_pick": 0.11594202898550725,
+     "transfer_at_pick": 0.2536231884057971,
      "picks_without_layer0": [
       14,
-      18
+      12
      ],
-     "transfer_at_pick_without_layer0": 0.11594202898550725,
-     "value_at_pick": 0.8040816326530613,
-     "value_at_best_transfer": 0.6816326530612246,
-     "rank_agreement": 0.11303344283537746
+     "transfer_at_pick_without_layer0": 0.2536231884057971,
+     "value_at_pick": 0.8897959183673471,
+     "value_at_best_transfer": 0.7887755102040817,
+     "rank_agreement": 0.13926331614033138
     }
    }
   },
@@ -877,21 +877,21 @@
     "lookup": {
      "picks": [
       14,
-      12
+      14
      ],
      "picks_depth": [
       0.5,
-      0.3
+      0.35
      ],
-     "transfer_at_pick": 0.4280701754385965,
+     "transfer_at_pick": 0.42105263157894735,
      "picks_without_layer0": [
       14,
-      12
+      14
      ],
-     "transfer_at_pick_without_layer0": 0.4280701754385965,
-     "value_at_pick": 0.803061224489796,
-     "value_at_best_transfer": 0.7857142857142858,
-     "rank_agreement": 0.6132711240850375
+     "transfer_at_pick_without_layer0": 0.42105263157894735,
+     "value_at_pick": 0.8918367346938776,
+     "value_at_best_transfer": 0.8806122448979593,
+     "rank_agreement": 0.6131087677867612
     }
    }
   },
@@ -1025,22 +1025,22 @@
     },
     "lookup": {
      "picks": [
-      16,
-      16
+      2,
+      2
      ],
      "picks_depth": [
-      0.5714285714285714,
-      0.5714285714285714
+      0.07142857142857142,
+      0.07142857142857142
      ],
-     "transfer_at_pick": 0.03870967741935484,
+     "transfer_at_pick": 0.15806451612903225,
      "picks_without_layer0": [
-      16,
-      16
+      2,
+      2
      ],
-     "transfer_at_pick_without_layer0": 0.03870967741935484,
-     "value_at_pick": 0.8295918367346939,
-     "value_at_best_transfer": 0.763265306122449,
-     "rank_agreement": 0.175913426674848
+     "transfer_at_pick_without_layer0": 0.15806451612903225,
+     "value_at_pick": 0.9122448979591837,
+     "value_at_best_transfer": 0.8520408163265307,
+     "rank_agreement": 0.17095362940178024
     }
    }
   },
@@ -1187,9 +1187,9 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.11739130434782609,
-     "value_at_pick": 0.8357142857142857,
-     "value_at_best_transfer": 0.6642857142857144,
-     "rank_agreement": 0.01585549175682003
+     "value_at_pick": 0.9183673469387756,
+     "value_at_best_transfer": 0.7459183673469388,
+     "rank_agreement": 0.032629356728028455
     }
    }
   },
@@ -1336,9 +1336,9 @@
       12
      ],
      "transfer_at_pick_without_layer0": 0.24734982332155478,
-     "value_at_pick": 0.7755102040816327,
-     "value_at_best_transfer": 0.4091836734693878,
-     "rank_agreement": 0.06777895449573776
+     "value_at_pick": 0.8683673469387756,
+     "value_at_best_transfer": 0.4622448979591837,
+     "rank_agreement": 0.07573568985572665
     }
    }
   },
@@ -1485,9 +1485,9 @@
       14
      ],
      "transfer_at_pick_without_layer0": 0.3719298245614035,
-     "value_at_pick": 0.8234693877551021,
-     "value_at_best_transfer": 0.7020408163265307,
-     "rank_agreement": 0.2956152866381313
+     "value_at_pick": 0.9071428571428573,
+     "value_at_best_transfer": 0.8071428571428572,
+     "rank_agreement": 0.2977937036368904
     }
    }
   },
@@ -1634,9 +1634,9 @@
       14
      ],
      "transfer_at_pick_without_layer0": 0.275,
-     "value_at_pick": 0.8418367346938777,
-     "value_at_best_transfer": 0.692857142857143,
-     "rank_agreement": -0.0065877297997605656
+     "value_at_pick": 0.9224489795918368,
+     "value_at_best_transfer": 0.7642857142857143,
+     "rank_agreement": 0.0009418851916842963
     }
    }
   },
@@ -1783,9 +1783,9 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.04888888888888889,
-     "value_at_pick": 0.7989795918367347,
-     "value_at_best_transfer": 0.6122448979591837,
-     "rank_agreement": -0.08396116373553923
+     "value_at_pick": 0.879591836734694,
+     "value_at_best_transfer": 0.703061224489796,
+     "rank_agreement": -0.06004068453705842
     }
    }
   },
@@ -1919,22 +1919,22 @@
     },
     "lookup": {
      "picks": [
-      14,
-      18
+      4,
+      10
      ],
      "picks_depth": [
-      0.5,
-      0.75
+      0.14285714285714285,
+      0.4166666666666667
      ],
-     "transfer_at_pick": 0.15141955835962145,
+     "transfer_at_pick": 0.1892744479495268,
      "picks_without_layer0": [
-      14,
-      18
+      4,
+      10
      ],
-     "transfer_at_pick_without_layer0": 0.15141955835962145,
-     "value_at_pick": 0.7622448979591837,
-     "value_at_best_transfer": 0.4469387755102041,
-     "rank_agreement": 0.021206108493073028
+     "transfer_at_pick_without_layer0": 0.1892744479495268,
+     "value_at_pick": 0.8653061224489796,
+     "value_at_best_transfer": 0.5142857142857143,
+     "rank_agreement": 0.02103147888500261
     }
    }
   },
@@ -2081,9 +2081,9 @@
       2
      ],
      "transfer_at_pick_without_layer0": 0.15161290322580645,
-     "value_at_pick": 0.8255102040816328,
-     "value_at_best_transfer": 0.7316326530612246,
-     "rank_agreement": 0.32013323876993205
+     "value_at_pick": 0.9336734693877552,
+     "value_at_best_transfer": 0.826530612244898,
+     "rank_agreement": 0.3162157639315
     }
    }
   },
@@ -2230,9 +2230,9 @@
       12
      ],
      "transfer_at_pick_without_layer0": 0.40555555555555556,
-     "value_at_pick": 0.826530612244898,
-     "value_at_best_transfer": 0.6693877551020408,
-     "rank_agreement": 0.4287786105143469
+     "value_at_pick": 0.9091836734693879,
+     "value_at_best_transfer": 0.7448979591836735,
+     "rank_agreement": 0.42149116333480924
     }
    }
   },
@@ -2379,9 +2379,9 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.04,
-     "value_at_pick": 0.7959183673469389,
-     "value_at_best_transfer": 0.489795918367347,
-     "rank_agreement": -0.25114303786030545
+     "value_at_pick": 0.8857142857142858,
+     "value_at_best_transfer": 0.5714285714285715,
+     "rank_agreement": -0.23942268989707324
     }
    }
   },
@@ -2528,9 +2528,9 @@
       18
      ],
      "transfer_at_pick_without_layer0": 0.09401709401709402,
-     "value_at_pick": 0.7683673469387756,
-     "value_at_best_transfer": 0.4724489795918368,
-     "rank_agreement": 0.17202965776690163
+     "value_at_pick": 0.8510204081632654,
+     "value_at_best_transfer": 0.5418367346938776,
+     "rank_agreement": 0.17855707972220627
     }
    }
   },
@@ -2677,9 +2677,9 @@
       14
      ],
      "transfer_at_pick_without_layer0": 0.3782608695652174,
-     "value_at_pick": 0.8214285714285715,
-     "value_at_best_transfer": 0.7102040816326531,
-     "rank_agreement": 0.3855212466218159
+     "value_at_pick": 0.9000000000000001,
+     "value_at_best_transfer": 0.8102040816326531,
+     "rank_agreement": 0.40229839736481104
     }
    }
   },
@@ -2826,9 +2826,9 @@
       12
      ],
      "transfer_at_pick_without_layer0": 0.37333333333333335,
-     "value_at_pick": 0.7571428571428572,
-     "value_at_best_transfer": 0.689795918367347,
-     "rank_agreement": 0.682821771298806
+     "value_at_pick": 0.8479591836734695,
+     "value_at_best_transfer": 0.7683673469387756,
+     "rank_agreement": 0.6843443422009095
     }
    }
   },
@@ -2975,20 +2975,20 @@
       16
      ],
      "transfer_at_pick_without_layer0": 0.036,
-     "value_at_pick": 0.8132653061224491,
-     "value_at_best_transfer": 0.6448979591836735,
-     "rank_agreement": 0.08204407862851887
+     "value_at_pick": 0.9000000000000001,
+     "value_at_best_transfer": 0.7275510204081633,
+     "rank_agreement": 0.07357993050592672
     }
    }
   }
  ],
  "manifest": {
-  "commit": "f0cfd2cf7f7d1e740cb8fee66e4107d0d234f95d",
+  "commit": "1060ff93bfc391f8490aa38ca3957b9f11889cba",
   "dirty": true,
   "torch": "2.13.0+rocm7.2",
   "transformers": "5.14.1",
   "numpy": "2.4.4",
   "gpu": "AMD Radeon 8060S",
-  "time": "2026-12-02T22:18:31Z"
+  "time": "2026-12-02T23:16:24Z"
  }
 }

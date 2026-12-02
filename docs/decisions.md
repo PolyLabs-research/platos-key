@@ -207,3 +207,134 @@ These are observations from the one reading. None was predicted, so none is a cl
    so this is a lead for stage 3 and no more.
 
 The post's dark-memory result (facts a model holds but does not recall) was not attempted.
+
+## D6. Stage 1: the look (2026-12-02)
+
+A look on training and validation facts. The test facts were not touched and nothing here
+was predicted beforehand, so these are findings to test, not results. Outputs are in
+`docs/data/stage1`. Michael asked during the stage whether the idea could become a search
+engine for the internals of models, and agreed to three additions on lookup; they are in
+part 4.
+
+### 1. Being alike does not say a swap will work
+
+For every pair of layers on stage 0's grid, seven measures of how alike the two models' keys
+are, beside the validation transfer accuracy at that pair of layers. If each measure chose
+the layers:
+
+| layers chosen by | transfer there (median of 20 pairs) | recipient depth chosen | agreement in rank with transfer |
+|---|---|---|---|
+| transfer itself | 0.43 | 0.25 | |
+| lookup (part 4) | 0.16 | 0.50 | +0.16 |
+| mutual nearest neighbours | 0.05 | 0.74 | +0.09 |
+| the same, mean key taken off | 0.04 | 0.73 | +0.12 |
+| CKA | 0.03 | 0.82 | +0.17 |
+| Procrustes likeness | 0.00 | 0.88 | +0.17 |
+| held-out spread explained by the rotation | 0.00 | 0.92 | +0.07 |
+| held-out cosine | 0.00 | 0.92 | -0.07 |
+
+Every measure of likeness is highest near the END of both networks, where a swap does
+nothing. The post reports the same for mutual nearest neighbours (4.5%; here 5%), though it
+found that measure highest in the first 5% of depth and here it is highest at 74%. Even how
+well the rotation itself lands on held-out keys says nothing about whether the swap works.
+
+### 2. The subject is spread over all the components
+
+At each pair's chosen layers, only a band of the recipient's principal components was
+swapped and the rest left as the recipient had them (medians of 20 pairs, validation):
+
+| swapped | rotation | self-swap |
+|---|---|---|
+| the whole key | 0.44 | 0.47 |
+| components 0-16 only (33% of the spread) | 0.06 | 0.05 |
+| 16-64 only (17%) | 0.03 | 0.02 |
+| 64-256 only (26%) | 0.02 | 0.03 |
+| 256 and up only (25%) | 0.01 | 0.03 |
+| all but 0-16 | 0.21 | 0.29 |
+| all but 256 and up | 0.35 | 0.35 |
+| the top 16 / 64 / 256 | 0.06 / 0.15 / 0.34 | 0.05 / 0.14 / 0.31 |
+
+No band carries the subject alone and every band is missed. (Stage 0's "16 components keep
+38%" set the other components to the recipient's MEAN; here they still say the other
+subject, and they win.)
+
+### 3. The kind of fact, with many more swaps
+
+Every training and validation fact scored once by a rotation fitted without it (five folds
+by subject): 44,314 swaps over the twenty pairs.
+
+| | relations | swaps | self-swap | rotation | rotation fitted without the relation |
+|---|---|---|---|---|---|
+| answer is one of at most 31 | 8 | 29,962 | 0.51 | 0.49 | 0.35 |
+| answer is one of more than 31 | 5 | 12,126 | 0.37 | 0.27 | 0.25 |
+| all | 24 | 44,314 | 0.49 | 0.43 | 0.33 |
+
+(Relations with 500 swaps or more in the first two rows.) Stage 0's observation holds with
+seven times the swaps: where the answer is one of a few, the rotated key does as well as the
+recipient's own (96%); where it is one of many, 71%. It is a tendency, not a rule (rank
+correlation -0.57 over 13 relations): occupation has 31 answers and transfers at half.
+
+The last column is new. A rotation that never saw a relation, nor any of its subjects,
+still moves that relation's facts: 79% of the usual rate at the median pair. What it loses
+is in the few-answer relations (0.49 to 0.35); the many-answer ones hardly notice (0.27 to
+0.25). So there look to be two parts to a transfer: a general one that carries which
+subject this is, and one that carries a broad property and is learned from examples of that
+property.
+
+### 4. Lookup: the rotation as a search
+
+No model is run. A donor's key is mapped into the recipient's space and the recipient's own
+keys are ranked by cosine. A lookup is right when its first hit is about the query's
+subject. (My first scoring asked for the very fact. Two facts about one subject whose
+prompts begin alike, "Who is X's father" and "Who is X's mother", have one key at X, and 23%
+of validation facts have such a twin; scored that way the first-hit rate read 0.68. The
+first run's files are in the history at f0cfd2c.)
+
+| | first hit right | right in first ten |
+|---|---|---|
+| at stage 0's layers, 980 validation facts as candidates | 0.76 (0.30 to 0.88) | 0.95 |
+| rotation fitted on wrongly paired facts | 0.001 | |
+| best pair of layers on the grid (512 components) | 0.89 (0.84 to 0.93) | |
+| every building fact once, about 1,550 candidates, fitted without it | 0.73 | 0.93 |
+| ... facts both models recall / the rest | 0.75 / 0.72 | |
+
+- **Where:** lookup is best in the MIDDLE of both networks (half way up each), not where
+  swaps work (a quarter of the way up the recipient) and not at the end where the other
+  measures peak. At lookup's best layers a swap works 16% of the time.
+- **It does not need the models to know the fact**: 0.72 for facts at least one model gets
+  wrong.
+- **By kind of subject** it runs from 0.47 (sportspeople, by position) and 0.53 (landmarks,
+  by continent) to 0.85 (people, by parent) and 0.95 (people, by university).
+- **Asked in other words.** With the query taken from a second prompt for the same fact and
+  the index left under the first:
+
+  | | first hit right |
+  |---|---|
+  | same prompt both sides | 0.76 |
+  | query under the second prompt | 0.69 |
+  | both under the second prompt (rotation still fitted on the first) | 0.76 |
+  | the recipient alone, second prompt against first, no rotation | 0.99 |
+
+  The rotation is not tied to the prompt it was fitted on. Inside one model, the key at these
+  layers hardly depends on the wording (0.99). Lookup across models keeps 90% of its accuracy
+  when the query is reworded; the loss is where the subject moves between the start of the
+  prompt and after a question (0.73 to 0.65 over 11 relations; 0.87 to 0.88 over the two
+  where it stays put).
+
+### What this says about a search engine
+
+For it: a mapped key finds its subject three times in four among a thousand, nineteen times
+in twenty within ten hits; it survives rewording; it works for subjects the models know
+little about; the rotation fitted on one prompt serves another; chains and 256 components
+suffice (stage 0), so one compact shared index looks feasible.
+
+Against it, or not yet known: the layers that are best for finding are not the layers where
+a found key can be used (part 1), so a hit needs a second check; all of this is one key at
+a subject's last token for simple facts; candidates were a thousand, not millions; the
+facts are one public set with an odd mix.
+
+### Choices of mine in this stage, his to overrule
+
+- The grid's likeness and lookup figures use the 512-component rotation, as stage 0's grid did.
+- Lookup is scored by subject.
+- The second prompt for a relation is the best of its other candidates by stage 0's count.
