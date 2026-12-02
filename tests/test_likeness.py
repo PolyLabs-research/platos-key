@@ -44,3 +44,15 @@ def test_procrustes_on_top_components():
     full, top = likeness.procrustes(a, b), likeness.procrustes(a, b, 8)
     assert 0 < full <= 1 and 0 < top <= 1
     assert abs(likeness.procrustes(a, b, 10_000) - full) < 1e-12
+
+
+def test_rank_of_own():
+    z_a, z_b, _ = planted(200, 30, 48, seed=25, noise=0.05)
+    fit = maps.fit_bases(maps.basis(z_a[:150]), maps.basis(z_b[:150]))
+    rank = likeness.rank_of_own(fit(z_a[150:]) - fit.mu_b, z_b[150:] - fit.mu_b)
+    assert (rank == 0).all()
+    g = torch.Generator().manual_seed(26)
+    unrelated = likeness.rank_of_own(torch.randn(50, 48, generator=g), torch.randn(50, 48, generator=g))
+    assert (unrelated == 0).double().mean() < 0.2
+    q = torch.tensor([[1.0, 0.0], [0.0, 1.0]]); idx = torch.tensor([[0.0, 2.0], [0.0, 3.0]])
+    assert likeness.rank_of_own(q, idx).tolist() == [0, 0]      # ties are not counted as nearer

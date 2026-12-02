@@ -69,3 +69,13 @@ def cosine(fit, z_a: torch.Tensor, z_b: torch.Tensor) -> float:
     from the recipient's mean key, on facts held out of the fit."""
     z_b = z_b.to(torch.float64)
     return torch.nn.functional.cosine_similarity(fit(z_a) - fit.mu_b, z_b - fit.mu_b, dim=1).mean().item()
+
+
+def rank_of_own(query: torch.Tensor, index: torch.Tensor) -> torch.Tensor:
+    """LOOKUP. Row i of ``query`` and row i of ``index`` are the same fact. For
+    each query, how many rows of the index are nearer to it (by cosine) than
+    its own row: 0 means the search's first hit is the right one."""
+    q = torch.nn.functional.normalize(query.to(torch.float64), dim=1)
+    c = torch.nn.functional.normalize(index.to(torch.float64), dim=1)
+    sim = q @ c.T
+    return (sim > sim.diagonal()[:, None]).sum(1)

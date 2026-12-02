@@ -1,0 +1,2614 @@
+{
+ "what": "each likeness measure set against validation transfer accuracy over stage 0's grid of layers",
+ "pairs": [
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "best_cell": [
+    22,
+    4
+   ],
+   "best_transfer": 0.36594202898550726,
+   "best_depth": [
+    0.9166666666666666,
+    0.14285714285714285
+   ],
+   "self_swap_best": 0.5797101449275363,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.12318840579710146,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.3079710144927536,
+     "value_at_pick": 0.56778990034449,
+     "value_at_best_transfer": 0.04405746274901666,
+     "rank_agreement": 0.5476460435004886
+    },
+    "mknn": {
+     "picks": [
+      20,
+      24
+     ],
+     "picks_depth": [
+      0.8333333333333334,
+      0.8571428571428571
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      24
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4384776902887139,
+     "value_at_best_transfer": 0.18461942257217848,
+     "rank_agreement": 0.01576981286792434
+    },
+    "mknn_centred": {
+     "picks": [
+      20,
+      24
+     ],
+     "picks_depth": [
+      0.8333333333333334,
+      0.8571428571428571
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      24
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4631496062992126,
+     "value_at_best_transfer": 0.19742782152230973,
+     "rank_agreement": 0.02260314535763638
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.12318840579710146,
+     "picks_without_layer0": [
+      6,
+      8
+     ],
+     "transfer_at_pick_without_layer0": 0.2826086956521739,
+     "value_at_pick": 0.7310397160381128,
+     "value_at_best_transfer": 0.2715457325528128,
+     "rank_agreement": 0.47321839836809904
+    },
+    "explained": {
+     "picks": [
+      22,
+      26
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.45267965590786785,
+     "value_at_best_transfer": 0.1300444998592425,
+     "rank_agreement": 0.3842458784881632
+    },
+    "cosine": {
+     "picks": [
+      22,
+      26
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7753863455292569,
+     "value_at_best_transfer": 0.3690647031340868,
+     "rank_agreement": -0.02133265168732696
+    }
+   }
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "best_cell": [
+    22,
+    6
+   ],
+   "best_transfer": 0.24734982332155478,
+   "best_depth": [
+    0.9166666666666666,
+    0.15
+   ],
+   "self_swap_best": 0.42402826855123676,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      2
+     ],
+     "picks_depth": [
+      0.0,
+      0.05
+     ],
+     "transfer_at_pick": 0.038869257950530034,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.17667844522968199,
+     "value_at_pick": 0.5336408219358137,
+     "value_at_best_transfer": 0.041262345154697795,
+     "rank_agreement": 0.5487933818295455
+    },
+    "mknn": {
+     "picks": [
+      20,
+      34
+     ],
+     "picks_depth": [
+      0.8333333333333334,
+      0.85
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      34
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.41239837398373985,
+     "value_at_best_transfer": 0.22184959349593497,
+     "rank_agreement": 0.12570617545443494
+    },
+    "mknn_centred": {
+     "picks": [
+      22,
+      36
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.9
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      36
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4347560975609756,
+     "value_at_best_transfer": 0.251880081300813,
+     "rank_agreement": 0.13824024722651432
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.024734982332155476,
+     "picks_without_layer0": [
+      6,
+      12
+     ],
+     "transfer_at_pick_without_layer0": 0.18374558303886926,
+     "value_at_pick": 0.7025989255166474,
+     "value_at_best_transfer": 0.27363458133035007,
+     "rank_agreement": 0.478078612475911
+    },
+    "explained": {
+     "picks": [
+      22,
+      38
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.42538797978192444,
+     "value_at_best_transfer": 0.1291074203904149,
+     "rank_agreement": 0.3507126859841316
+    },
+    "cosine": {
+     "picks": [
+      22,
+      38
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7414849065090604,
+     "value_at_best_transfer": 0.3767440778460859,
+     "rank_agreement": 0.06723293807184151
+    }
+   }
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "best_cell": [
+    22,
+    10
+   ],
+   "best_transfer": 0.2902208201892745,
+   "best_depth": [
+    0.9166666666666666,
+    0.35714285714285715
+   ],
+   "self_swap_best": 0.5331230283911672,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07255520504731862,
+     "picks_without_layer0": [
+      6,
+      4
+     ],
+     "transfer_at_pick_without_layer0": 0.22082018927444794,
+     "value_at_pick": 0.5955756582885384,
+     "value_at_best_transfer": 0.052678507829092946,
+     "rank_agreement": 0.3895303222802072
+    },
+    "mknn": {
+     "picks": [
+      18,
+      16
+     ],
+     "picks_depth": [
+      0.75,
+      0.5714285714285714
+     ],
+     "transfer_at_pick": 0.012618296529968454,
+     "picks_without_layer0": [
+      18,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.012618296529968454,
+     "value_at_pick": 0.44698965192850426,
+     "value_at_best_transfer": 0.35743179680150516,
+     "rank_agreement": 0.035267588238569354
+    },
+    "mknn_centred": {
+     "picks": [
+      22,
+      22
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.0031545741324921135,
+     "picks_without_layer0": [
+      22,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0031545741324921135,
+     "value_at_pick": 0.46745061147695205,
+     "value_at_best_transfer": 0.37389463781749765,
+     "rank_agreement": 0.029013823578540307
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07255520504731862,
+     "picks_without_layer0": [
+      6,
+      4
+     ],
+     "transfer_at_pick_without_layer0": 0.22082018927444794,
+     "value_at_pick": 0.7401842967818685,
+     "value_at_best_transfer": 0.3510749584044973,
+     "rank_agreement": 0.2600563876473596
+    },
+    "explained": {
+     "picks": [
+      22,
+      22
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.0031545741324921135,
+     "picks_without_layer0": [
+      22,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0031545741324921135,
+     "value_at_pick": 0.4373142774121589,
+     "value_at_best_transfer": 0.3019856936293235,
+     "rank_agreement": 0.08356153289363792
+    },
+    "cosine": {
+     "picks": [
+      22,
+      22
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.0031545741324921135,
+     "picks_without_layer0": [
+      22,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0031545741324921135,
+     "value_at_pick": 0.7400604003866246,
+     "value_at_best_transfer": 0.576579635268866,
+     "rank_agreement": -0.17011707776332377
+    }
+   }
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "best_cell": [
+    4,
+    4
+   ],
+   "best_transfer": 0.32051282051282054,
+   "best_depth": [
+    0.16666666666666666,
+    0.18181818181818182
+   ],
+   "self_swap_best": 0.5042735042735043,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.12393162393162394,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.2564102564102564,
+     "value_at_pick": 0.6568751605076021,
+     "value_at_best_transfer": 0.09542013962680351,
+     "rank_agreement": 0.5723782043589194
+    },
+    "mknn": {
+     "picks": [
+      18,
+      16
+     ],
+     "picks_depth": [
+      0.75,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.01282051282051282,
+     "picks_without_layer0": [
+      18,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.01282051282051282,
+     "value_at_pick": 0.4333938294010889,
+     "value_at_best_transfer": 0.33635813672111314,
+     "rank_agreement": -0.17784746390612197
+    },
+    "mknn_centred": {
+     "picks": [
+      18,
+      16
+     ],
+     "picks_depth": [
+      0.75,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.01282051282051282,
+     "picks_without_layer0": [
+      18,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.01282051282051282,
+     "value_at_pick": 0.45620084694494856,
+     "value_at_best_transfer": 0.40223835450695705,
+     "rank_agreement": -0.14444856067997888
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.12393162393162394,
+     "picks_without_layer0": [
+      6,
+      4
+     ],
+     "transfer_at_pick_without_layer0": 0.3076923076923077,
+     "value_at_pick": 0.726731506830446,
+     "value_at_best_transfer": 0.535501834111739,
+     "rank_agreement": 0.5308604613546356
+    },
+    "explained": {
+     "picks": [
+      22,
+      20
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.41041994532863113,
+     "value_at_best_transfer": 0.21474197669062078,
+     "rank_agreement": 0.24532357959437107
+    },
+    "cosine": {
+     "picks": [
+      22,
+      20
+     ],
+     "picks_depth": [
+      0.9166666666666666,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      22,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7338782371356446,
+     "value_at_best_transfer": 0.4728903018528199,
+     "rank_agreement": -0.11576129776210127
+    }
+   }
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "best_cell": [
+    10,
+    6
+   ],
+   "best_transfer": 0.4420289855072464,
+   "best_depth": [
+    0.35714285714285715,
+    0.25
+   ],
+   "self_swap_best": 0.4891304347826087,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.11956521739130435,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.322463768115942,
+     "value_at_pick": 0.56778990034449,
+     "value_at_best_transfer": 0.1742888192033895,
+     "rank_agreement": -0.07018591726099788
+    },
+    "mknn": {
+     "picks": [
+      24,
+      20
+     ],
+     "picks_depth": [
+      0.8571428571428571,
+      0.8333333333333334
+     ],
+     "transfer_at_pick": 0.007246376811594203,
+     "picks_without_layer0": [
+      24,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.007246376811594203,
+     "value_at_pick": 0.4384776902887139,
+     "value_at_best_transfer": 0.3228346456692914,
+     "rank_agreement": 0.07533369440324761
+    },
+    "mknn_centred": {
+     "picks": [
+      24,
+      20
+     ],
+     "picks_depth": [
+      0.8571428571428571,
+      0.8333333333333334
+     ],
+     "transfer_at_pick": 0.007246376811594203,
+     "picks_without_layer0": [
+      24,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.007246376811594203,
+     "value_at_pick": 0.4631496062992126,
+     "value_at_best_transfer": 0.3509711286089239,
+     "rank_agreement": 0.10187233310218112
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.11956521739130435,
+     "picks_without_layer0": [
+      8,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.42028985507246375,
+     "value_at_pick": 0.7310397160381128,
+     "value_at_best_transfer": 0.5798909108549393,
+     "rank_agreement": 0.14070843941871122
+    },
+    "explained": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.11956521739130435,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.2717391304347826,
+     "value_at_pick": 0.13915098344150212,
+     "value_at_best_transfer": -0.16693649121784282,
+     "rank_agreement": 0.08596585358446253
+    },
+    "cosine": {
+     "picks": [
+      26,
+      22
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9166666666666666
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7543867716094447,
+     "value_at_best_transfer": 0.457874328641355,
+     "rank_agreement": -0.0681207323307738
+    }
+   }
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "best_cell": [
+    12,
+    14
+   ],
+   "best_transfer": 0.43508771929824563,
+   "best_depth": [
+    0.42857142857142855,
+    0.35
+   ],
+   "self_swap_best": 0.4666666666666667,
+   "measures": {
+    "cka": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9493128000242036,
+     "value_at_best_transfer": 0.8505958711510311,
+     "rank_agreement": 0.4226150843760762
+    },
+    "mknn": {
+     "picks": [
+      14,
+      12
+     ],
+     "picks_depth": [
+      0.5,
+      0.3
+     ],
+     "transfer_at_pick": 0.4280701754385965,
+     "picks_without_layer0": [
+      14,
+      12
+     ],
+     "transfer_at_pick_without_layer0": 0.4280701754385965,
+     "value_at_pick": 0.4332501248127808,
+     "value_at_best_transfer": 0.4245631552670993,
+     "rank_agreement": 0.4931569826874614
+    },
+    "mknn_centred": {
+     "picks": [
+      14,
+      12
+     ],
+     "picks_depth": [
+      0.5,
+      0.3
+     ],
+     "transfer_at_pick": 0.4280701754385965,
+     "picks_without_layer0": [
+      14,
+      12
+     ],
+     "transfer_at_pick_without_layer0": 0.4280701754385965,
+     "value_at_pick": 0.4713929106340489,
+     "value_at_best_transfer": 0.45446829755366946,
+     "rank_agreement": 0.5156911622415009
+    },
+    "procrustes": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8675187951594681,
+     "value_at_best_transfer": 0.7549635114966152,
+     "rank_agreement": 0.37469865687062337
+    },
+    "explained": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.547857328062328,
+     "value_at_best_transfer": 0.2499096004596817,
+     "rank_agreement": 0.31577152040933465
+    },
+    "cosine": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7737527897732043,
+     "value_at_best_transfer": 0.6138593528598261,
+     "rank_agreement": 0.3357047192657341
+    }
+   }
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "best_cell": [
+    12,
+    8
+   ],
+   "best_transfer": 0.5161290322580645,
+   "best_depth": [
+    0.42857142857142855,
+    0.2857142857142857
+   ],
+   "self_swap_best": 0.5838709677419355,
+   "measures": {
+    "cka": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9526819612087364,
+     "value_at_best_transfer": 0.8490777314633688,
+     "rank_agreement": 0.19973543497836466
+    },
+    "mknn": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07096774193548387,
+     "picks_without_layer0": [
+      2,
+      2
+     ],
+     "transfer_at_pick_without_layer0": 0.15806451612903225,
+     "value_at_pick": 0.6330123796423659,
+     "value_at_best_transfer": 0.42494268684089864,
+     "rank_agreement": 0.1572281235805529
+    },
+    "mknn_centred": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07096774193548387,
+     "picks_without_layer0": [
+      2,
+      2
+     ],
+     "transfer_at_pick_without_layer0": 0.15806451612903225,
+     "value_at_pick": 0.6267308574048601,
+     "value_at_best_transfer": 0.4619440623567171,
+     "rank_agreement": 0.21761588665141968
+    },
+    "procrustes": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8728906224073616,
+     "value_at_best_transfer": 0.7501109379016342,
+     "rank_agreement": 0.05044107451649149
+    },
+    "explained": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.5460488819263201,
+     "value_at_best_transfer": 0.22494263882577548,
+     "rank_agreement": -0.08243909824765518
+    },
+    "cosine": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7680172588872897,
+     "value_at_best_transfer": 0.5797695381250195,
+     "rank_agreement": -0.10063352166325336
+    }
+   }
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "best_cell": [
+    12,
+    4
+   ],
+   "best_transfer": 0.4652173913043478,
+   "best_depth": [
+    0.42857142857142855,
+    0.18181818181818182
+   ],
+   "self_swap_best": 0.49130434782608695,
+   "measures": {
+    "cka": {
+     "picks": [
+      24,
+      18
+     ],
+     "picks_depth": [
+      0.8571428571428571,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.08695652173913043,
+     "picks_without_layer0": [
+      24,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.08695652173913043,
+     "value_at_pick": 0.9379326017932735,
+     "value_at_best_transfer": 0.7421777429552968,
+     "rank_agreement": 0.14178598125467196
+    },
+    "mknn": {
+     "picks": [
+      22,
+      18
+     ],
+     "picks_depth": [
+      0.7857142857142857,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.06956521739130435,
+     "picks_without_layer0": [
+      22,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.06956521739130435,
+     "value_at_pick": 0.43443287037037037,
+     "value_at_best_transfer": 0.3000578703703704,
+     "rank_agreement": -0.04432341851696691
+    },
+    "mknn_centred": {
+     "picks": [
+      18,
+      16
+     ],
+     "picks_depth": [
+      0.6428571428571429,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.11304347826086956,
+     "picks_without_layer0": [
+      18,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.11304347826086956,
+     "value_at_pick": 0.4629050925925926,
+     "value_at_best_transfer": 0.36400462962962965,
+     "rank_agreement": 0.07272234406959265
+    },
+    "procrustes": {
+     "picks": [
+      26,
+      20
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.004347826086956522,
+     "picks_without_layer0": [
+      26,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.004347826086956522,
+     "value_at_pick": 0.8567358869048877,
+     "value_at_best_transfer": 0.6991834141251213,
+     "rank_agreement": -0.02152673386069971
+    },
+    "explained": {
+     "picks": [
+      26,
+      20
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.004347826086956522,
+     "picks_without_layer0": [
+      26,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.004347826086956522,
+     "value_at_pick": 0.5162797707646768,
+     "value_at_best_transfer": 0.009751182064880126,
+     "rank_agreement": -0.19938227490409652
+    },
+    "cosine": {
+     "picks": [
+      26,
+      20
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.004347826086956522,
+     "picks_without_layer0": [
+      26,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.004347826086956522,
+     "value_at_pick": 0.7528486768590062,
+     "value_at_best_transfer": 0.45397134563089564,
+     "rank_agreement": -0.17183436424423143
+    }
+   }
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "best_cell": [
+    34,
+    6
+   ],
+   "best_transfer": 0.38869257950530034,
+   "best_depth": [
+    0.85,
+    0.25
+   ],
+   "self_swap_best": 0.4664310954063604,
+   "measures": {
+    "cka": {
+     "picks": [
+      2,
+      0
+     ],
+     "picks_depth": [
+      0.05,
+      0.0
+     ],
+     "transfer_at_pick": 0.05653710247349823,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.24381625441696114,
+     "value_at_pick": 0.5336408219358137,
+     "value_at_best_transfer": 0.1392727987661541,
+     "rank_agreement": -0.13201704890709906
+    },
+    "mknn": {
+     "picks": [
+      34,
+      20
+     ],
+     "picks_depth": [
+      0.85,
+      0.8333333333333334
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      34,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.41239837398373985,
+     "value_at_best_transfer": 0.25965447154471544,
+     "rank_agreement": 0.026712269310231074
+    },
+    "mknn_centred": {
+     "picks": [
+      36,
+      22
+     ],
+     "picks_depth": [
+      0.9,
+      0.9166666666666666
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      36,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4347560975609756,
+     "value_at_best_transfer": 0.27815040650406503,
+     "rank_agreement": 0.03521154881161131
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.053003533568904596,
+     "picks_without_layer0": [
+      12,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.3392226148409894,
+     "value_at_pick": 0.7025989255166474,
+     "value_at_best_transfer": 0.5508730979543367,
+     "rank_agreement": 0.03476622858035729
+    },
+    "explained": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.053003533568904596,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.24381625441696114,
+     "value_at_pick": 0.06299497303658419,
+     "value_at_best_transfer": -0.1773190418063293,
+     "rank_agreement": -0.042793277661070495
+    },
+    "cosine": {
+     "picks": [
+      38,
+      22
+     ],
+     "picks_depth": [
+      0.95,
+      0.9166666666666666
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7405622109201356,
+     "value_at_best_transfer": 0.4352307503885319,
+     "rank_agreement": -0.012248476536050972
+    }
+   }
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "best_cell": [
+    10,
+    6
+   ],
+   "best_transfer": 0.4807017543859649,
+   "best_depth": [
+    0.25,
+    0.21428571428571427
+   ],
+   "self_swap_best": 0.5789473684210527,
+   "measures": {
+    "cka": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9493128000242036,
+     "value_at_best_transfer": 0.6879122101068014,
+     "rank_agreement": 0.1458588210855459
+    },
+    "mknn": {
+     "picks": [
+      12,
+      14
+     ],
+     "picks_depth": [
+      0.3,
+      0.5
+     ],
+     "transfer_at_pick": 0.3719298245614035,
+     "picks_without_layer0": [
+      12,
+      14
+     ],
+     "transfer_at_pick_without_layer0": 0.3719298245614035,
+     "value_at_pick": 0.4332501248127808,
+     "value_at_best_transfer": 0.36275586620069894,
+     "rank_agreement": 0.18731379591211986
+    },
+    "mknn_centred": {
+     "picks": [
+      12,
+      14
+     ],
+     "picks_depth": [
+      0.3,
+      0.5
+     ],
+     "transfer_at_pick": 0.3719298245614035,
+     "picks_without_layer0": [
+      12,
+      14
+     ],
+     "transfer_at_pick_without_layer0": 0.3719298245614035,
+     "value_at_pick": 0.4713929106340489,
+     "value_at_best_transfer": 0.3930604093859211,
+     "rank_agreement": 0.21497121865621463
+    },
+    "procrustes": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8675187951594681,
+     "value_at_best_transfer": 0.6862241095861199,
+     "rank_agreement": 0.1531402550688511
+    },
+    "explained": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.5917433438455018,
+     "value_at_best_transfer": 0.05135743480558852,
+     "rank_agreement": 0.06503217059984366
+    },
+    "cosine": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7952633014771066,
+     "value_at_best_transfer": 0.46495141663454725,
+     "rank_agreement": 0.0882819205055458
+    }
+   }
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "best_cell": [
+    24,
+    8
+   ],
+   "best_transfer": 0.45555555555555555,
+   "best_depth": [
+    0.6,
+    0.2857142857142857
+   ],
+   "self_swap_best": 0.5833333333333334,
+   "measures": {
+    "cka": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9553990411524937,
+     "value_at_best_transfer": 0.7283342908729497,
+     "rank_agreement": -0.07103771367346158
+    },
+    "mknn": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.45839061868176306,
+     "value_at_best_transfer": 0.38859684593611,
+     "rank_agreement": -0.08762866873301955
+    },
+    "mknn_centred": {
+     "picks": [
+      36,
+      26
+     ],
+     "picks_depth": [
+      0.9,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      36,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4792155276991508,
+     "value_at_best_transfer": 0.4196118075212293,
+     "rank_agreement": -0.025488298866785837
+    },
+    "procrustes": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8716281602986258,
+     "value_at_best_transfer": 0.7383348549268167,
+     "rank_agreement": -0.1484007631292673
+    },
+    "explained": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.5597475623373899,
+     "value_at_best_transfer": 0.2506083185978084,
+     "rank_agreement": -0.2211221717478175
+    },
+    "cosine": {
+     "picks": [
+      38,
+      26
+     ],
+     "picks_depth": [
+      0.95,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      38,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.770467104121982,
+     "value_at_best_transfer": 0.5944824829791807,
+     "rank_agreement": -0.23634867791681016
+    }
+   }
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "best_cell": [
+    10,
+    4
+   ],
+   "best_transfer": 0.39555555555555555,
+   "best_depth": [
+    0.25,
+    0.18181818181818182
+   ],
+   "self_swap_best": 0.4577777777777778,
+   "measures": {
+    "cka": {
+     "picks": [
+      34,
+      18
+     ],
+     "picks_depth": [
+      0.85,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.022222222222222223,
+     "picks_without_layer0": [
+      34,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.022222222222222223,
+     "value_at_pick": 0.9207162892262751,
+     "value_at_best_transfer": 0.6578718046719048,
+     "rank_agreement": -0.06615914303263216
+    },
+    "mknn": {
+     "picks": [
+      20,
+      16
+     ],
+     "picks_depth": [
+      0.5,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.05333333333333334,
+     "picks_without_layer0": [
+      20,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.05333333333333334,
+     "value_at_pick": 0.39112426035502956,
+     "value_at_best_transfer": 0.30733727810650885,
+     "rank_agreement": -0.14234967288956005
+    },
+    "mknn_centred": {
+     "picks": [
+      12,
+      16
+     ],
+     "picks_depth": [
+      0.3,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.05333333333333334,
+     "picks_without_layer0": [
+      12,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.05333333333333334,
+     "value_at_pick": 0.41704142011834316,
+     "value_at_best_transfer": 0.3553254437869822,
+     "rank_agreement": -0.08712464006581654
+    },
+    "procrustes": {
+     "picks": [
+      34,
+      20
+     ],
+     "picks_depth": [
+      0.85,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      34,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8371464681523024,
+     "value_at_best_transfer": 0.6955184368034456,
+     "rank_agreement": -0.08870243374675284
+    },
+    "explained": {
+     "picks": [
+      34,
+      18
+     ],
+     "picks_depth": [
+      0.85,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.022222222222222223,
+     "picks_without_layer0": [
+      34,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.022222222222222223,
+     "value_at_pick": 0.4596408935529718,
+     "value_at_best_transfer": 0.03458182565781465,
+     "rank_agreement": -0.22050906386119923
+    },
+    "cosine": {
+     "picks": [
+      34,
+      18
+     ],
+     "picks_depth": [
+      0.85,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.022222222222222223,
+     "picks_without_layer0": [
+      34,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.022222222222222223,
+     "value_at_pick": 0.7186772495395616,
+     "value_at_best_transfer": 0.44174121993243365,
+     "rank_agreement": -0.16215887255371542
+    }
+   }
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "best_cell": [
+    20,
+    6
+   ],
+   "best_transfer": 0.41324921135646686,
+   "best_depth": [
+    0.7142857142857143,
+    0.25
+   ],
+   "self_swap_best": 0.4952681388012618,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07886435331230283,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.305993690851735,
+     "value_at_pick": 0.5955756582885384,
+     "value_at_best_transfer": 0.15698986059778136,
+     "rank_agreement": -0.1668598559432277
+    },
+    "mknn": {
+     "picks": [
+      16,
+      18
+     ],
+     "picks_depth": [
+      0.5714285714285714,
+      0.75
+     ],
+     "transfer_at_pick": 0.12302839116719243,
+     "picks_without_layer0": [
+      16,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.12302839116719243,
+     "value_at_pick": 0.44698965192850426,
+     "value_at_best_transfer": 0.26533396048918156,
+     "rank_agreement": -0.016311417739331147
+    },
+    "mknn_centred": {
+     "picks": [
+      22,
+      22
+     ],
+     "picks_depth": [
+      0.7857142857142857,
+      0.9166666666666666
+     ],
+     "transfer_at_pick": 0.0031545741324921135,
+     "picks_without_layer0": [
+      22,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0031545741324921135,
+     "value_at_pick": 0.46745061147695205,
+     "value_at_best_transfer": 0.294167450611477,
+     "rank_agreement": -0.0057197523802774855
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07886435331230283,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.305993690851735,
+     "value_at_pick": 0.7401842967818685,
+     "value_at_best_transfer": 0.5679810205768969,
+     "rank_agreement": 0.027581354619585857
+    },
+    "explained": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.07886435331230283,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.305993690851735,
+     "value_at_pick": 0.23259243186179246,
+     "value_at_best_transfer": -0.08870307765038277,
+     "rank_agreement": -0.030990428272786637
+    },
+    "cosine": {
+     "picks": [
+      26,
+      22
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9166666666666666
+     ],
+     "transfer_at_pick": 0.0031545741324921135,
+     "picks_without_layer0": [
+      26,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.0031545741324921135,
+     "value_at_pick": 0.7534355071761181,
+     "value_at_best_transfer": 0.4666211751914994,
+     "rank_agreement": -0.07371647238068244
+    }
+   }
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "best_cell": [
+    8,
+    10
+   ],
+   "best_transfer": 0.4612903225806452,
+   "best_depth": [
+    0.2857142857142857,
+    0.35714285714285715
+   ],
+   "self_swap_best": 0.5064516129032258,
+   "measures": {
+    "cka": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9526819612087364,
+     "value_at_best_transfer": 0.8167124251675432,
+     "rank_agreement": 0.240435416650065
+    },
+    "mknn": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.11290322580645161,
+     "picks_without_layer0": [
+      2,
+      2
+     ],
+     "transfer_at_pick_without_layer0": 0.15161290322580645,
+     "value_at_pick": 0.6330123796423659,
+     "value_at_best_transfer": 0.4218248509857863,
+     "rank_agreement": 0.2721656878292122
+    },
+    "mknn_centred": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.11290322580645161,
+     "picks_without_layer0": [
+      2,
+      2
+     ],
+     "transfer_at_pick_without_layer0": 0.15161290322580645,
+     "value_at_pick": 0.6267308574048601,
+     "value_at_best_transfer": 0.4529573590096286,
+     "rank_agreement": 0.27674457522173257
+    },
+    "procrustes": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8728906224073616,
+     "value_at_best_transfer": 0.7479786455134614,
+     "rank_agreement": 0.25878602905433945
+    },
+    "explained": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.6248859432366232,
+     "value_at_best_transfer": 0.3384563615087607,
+     "rank_agreement": 0.17286296010008848
+    },
+    "cosine": {
+     "picks": [
+      26,
+      26
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8070865291330622,
+     "value_at_best_transfer": 0.6278780614397904,
+     "rank_agreement": 0.204097570304967
+    }
+   }
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "best_cell": [
+    22,
+    12
+   ],
+   "best_transfer": 0.4222222222222222,
+   "best_depth": [
+    0.7857142857142857,
+    0.3
+   ],
+   "self_swap_best": 0.4444444444444444,
+   "measures": {
+    "cka": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9553990411524937,
+     "value_at_best_transfer": 0.6604478781041114,
+     "rank_agreement": 0.23866321181210404
+    },
+    "mknn": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.45839061868176306,
+     "value_at_best_transfer": 0.3650626769106349,
+     "rank_agreement": 0.29214731237461117
+    },
+    "mknn_centred": {
+     "picks": [
+      26,
+      36
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.9
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      36
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4792155276991508,
+     "value_at_best_transfer": 0.38823291548726246,
+     "rank_agreement": 0.293928858422028
+    },
+    "procrustes": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8716281602986258,
+     "value_at_best_transfer": 0.7194775890466266,
+     "rank_agreement": 0.226242681666858
+    },
+    "explained": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.5981419403528803,
+     "value_at_best_transfer": 0.2766945112235545,
+     "rank_agreement": 0.17963603763167535
+    },
+    "cosine": {
+     "picks": [
+      26,
+      38
+     ],
+     "picks_depth": [
+      0.9285714285714286,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      26,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.790137998237054,
+     "value_at_best_transfer": 0.6131449734213714,
+     "rank_agreement": 0.2029557592753552
+    }
+   }
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "best_cell": [
+    8,
+    4
+   ],
+   "best_transfer": 0.392,
+   "best_depth": [
+    0.2857142857142857,
+    0.18181818181818182
+   ],
+   "self_swap_best": 0.452,
+   "measures": {
+    "cka": {
+     "picks": [
+      22,
+      18
+     ],
+     "picks_depth": [
+      0.7857142857142857,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.036,
+     "picks_without_layer0": [
+      22,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.036,
+     "value_at_pick": 0.9290681830195975,
+     "value_at_best_transfer": 0.6739967874830713,
+     "rank_agreement": -0.14590305330343284
+    },
+    "mknn": {
+     "picks": [
+      16,
+      16
+     ],
+     "picks_depth": [
+      0.5714285714285714,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.044,
+     "picks_without_layer0": [
+      16,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.044,
+     "value_at_pick": 0.4223749312809236,
+     "value_at_best_transfer": 0.2775700934579439,
+     "rank_agreement": -0.2627155260931352
+    },
+    "mknn_centred": {
+     "picks": [
+      16,
+      16
+     ],
+     "picks_depth": [
+      0.5714285714285714,
+      0.7272727272727273
+     ],
+     "transfer_at_pick": 0.044,
+     "picks_without_layer0": [
+      16,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.044,
+     "value_at_pick": 0.4439252336448598,
+     "value_at_best_transfer": 0.3179769103903244,
+     "rank_agreement": -0.19780181867468397
+    },
+    "procrustes": {
+     "picks": [
+      22,
+      20
+     ],
+     "picks_depth": [
+      0.7857142857142857,
+      0.9090909090909091
+     ],
+     "transfer_at_pick": 0.004,
+     "picks_without_layer0": [
+      22,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.004,
+     "value_at_pick": 0.8556406173033673,
+     "value_at_best_transfer": 0.6831355838312703,
+     "rank_agreement": -0.1867419108405826
+    },
+    "explained": {
+     "picks": [
+      20,
+      18
+     ],
+     "picks_depth": [
+      0.7142857142857143,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.032,
+     "picks_without_layer0": [
+      20,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.032,
+     "value_at_pick": 0.5269668840203079,
+     "value_at_best_transfer": 0.04965199269130938,
+     "rank_agreement": -0.34817516449395014
+    },
+    "cosine": {
+     "picks": [
+      20,
+      18
+     ],
+     "picks_depth": [
+      0.7142857142857143,
+      0.8181818181818182
+     ],
+     "transfer_at_pick": 0.032,
+     "picks_without_layer0": [
+      20,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.032,
+     "value_at_pick": 0.7548799151105507,
+     "value_at_best_transfer": 0.44099422907393093,
+     "rank_agreement": -0.2824531572159656
+    }
+   }
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "best_cell": [
+    20,
+    6
+   ],
+   "best_transfer": 0.5,
+   "best_depth": [
+    0.9090909090909091,
+    0.25
+   ],
+   "self_swap_best": 0.5085470085470085,
+   "measures": {
+    "cka": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.14102564102564102,
+     "picks_without_layer0": [
+      6,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.4188034188034188,
+     "value_at_pick": 0.6568751605076021,
+     "value_at_best_transfer": 0.13801199476231513,
+     "rank_agreement": -0.04638591621315606
+    },
+    "mknn": {
+     "picks": [
+      16,
+      18
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.75
+     ],
+     "transfer_at_pick": 0.09401709401709402,
+     "picks_without_layer0": [
+      16,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.09401709401709402,
+     "value_at_pick": 0.4333938294010889,
+     "value_at_best_transfer": 0.2806412583182093,
+     "rank_agreement": 0.10459528418548103
+    },
+    "mknn_centred": {
+     "picks": [
+      16,
+      18
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.75
+     ],
+     "transfer_at_pick": 0.09401709401709402,
+     "picks_without_layer0": [
+      16,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.09401709401709402,
+     "value_at_pick": 0.45620084694494856,
+     "value_at_best_transfer": 0.3074410163339383,
+     "rank_agreement": 0.13006840487756516
+    },
+    "procrustes": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.14102564102564102,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.39316239316239315,
+     "value_at_pick": 0.726731506830446,
+     "value_at_best_transfer": 0.5721307479465486,
+     "rank_agreement": 0.1808685488878337
+    },
+    "explained": {
+     "picks": [
+      0,
+      0
+     ],
+     "picks_depth": [
+      0.0,
+      0.0
+     ],
+     "transfer_at_pick": 0.14102564102564102,
+     "picks_without_layer0": [
+      4,
+      6
+     ],
+     "transfer_at_pick_without_layer0": 0.39316239316239315,
+     "value_at_pick": 0.1551169880990152,
+     "value_at_best_transfer": -0.0937878288877465,
+     "rank_agreement": 0.13708107882475096
+    },
+    "cosine": {
+     "picks": [
+      20,
+      20
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.8333333333333334
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7391878075387113,
+     "value_at_best_transfer": 0.4776989594048913,
+     "rank_agreement": -0.14073873093559713
+    }
+   }
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "best_cell": [
+    10,
+    8
+   ],
+   "best_transfer": 0.44782608695652176,
+   "best_depth": [
+    0.45454545454545453,
+    0.2857142857142857
+   ],
+   "self_swap_best": 0.5826086956521739,
+   "measures": {
+    "cka": {
+     "picks": [
+      18,
+      24
+     ],
+     "picks_depth": [
+      0.8181818181818182,
+      0.8571428571428571
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      18,
+      24
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9379326017932735,
+     "value_at_best_transfer": 0.8009553075392881,
+     "rank_agreement": 0.23291686175936652
+    },
+    "mknn": {
+     "picks": [
+      18,
+      22
+     ],
+     "picks_depth": [
+      0.8181818181818182,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.13043478260869565,
+     "picks_without_layer0": [
+      18,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.13043478260869565,
+     "value_at_pick": 0.43443287037037037,
+     "value_at_best_transfer": 0.3740740740740741,
+     "rank_agreement": 0.3864741204399648
+    },
+    "mknn_centred": {
+     "picks": [
+      16,
+      18
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.6428571428571429
+     ],
+     "transfer_at_pick": 0.34782608695652173,
+     "picks_without_layer0": [
+      16,
+      18
+     ],
+     "transfer_at_pick_without_layer0": 0.34782608695652173,
+     "value_at_pick": 0.4629050925925926,
+     "value_at_best_transfer": 0.40925925925925927,
+     "rank_agreement": 0.39376853380648447
+    },
+    "procrustes": {
+     "picks": [
+      20,
+      26
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8567358869048877,
+     "value_at_best_transfer": 0.7500946322122278,
+     "rank_agreement": 0.23688935984951168
+    },
+    "explained": {
+     "picks": [
+      20,
+      26
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.5857742029615711,
+     "value_at_best_transfer": 0.2514559434489452,
+     "rank_agreement": 0.044109843350830076
+    },
+    "cosine": {
+     "picks": [
+      20,
+      26
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.9285714285714286
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      26
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7805920393239337,
+     "value_at_best_transfer": 0.5740662707261317,
+     "rank_agreement": 0.07858744670888886
+    }
+   }
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "best_cell": [
+    18,
+    14
+   ],
+   "best_transfer": 0.4088888888888889,
+   "best_depth": [
+    0.8181818181818182,
+    0.35
+   ],
+   "self_swap_best": 0.4444444444444444,
+   "measures": {
+    "cka": {
+     "picks": [
+      18,
+      34
+     ],
+     "picks_depth": [
+      0.8181818181818182,
+      0.85
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      18,
+      34
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.9207162892262751,
+     "value_at_best_transfer": 0.7229067806561439,
+     "rank_agreement": 0.37939063354051267
+    },
+    "mknn": {
+     "picks": [
+      16,
+      20
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.5
+     ],
+     "transfer_at_pick": 0.21777777777777776,
+     "picks_without_layer0": [
+      16,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.21777777777777776,
+     "value_at_pick": 0.39112426035502956,
+     "value_at_best_transfer": 0.36319526627218934,
+     "rank_agreement": 0.5045198153981394
+    },
+    "mknn_centred": {
+     "picks": [
+      16,
+      12
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.3
+     ],
+     "transfer_at_pick": 0.37333333333333335,
+     "picks_without_layer0": [
+      16,
+      12
+     ],
+     "transfer_at_pick_without_layer0": 0.37333333333333335,
+     "value_at_pick": 0.41704142011834316,
+     "value_at_best_transfer": 0.38964497041420115,
+     "rank_agreement": 0.559333494869353
+    },
+    "procrustes": {
+     "picks": [
+      20,
+      34
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.85
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      34
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.8371464681523024,
+     "value_at_best_transfer": 0.747486392797801,
+     "rank_agreement": 0.33949161233609254
+    },
+    "explained": {
+     "picks": [
+      20,
+      38
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.4676383080736771,
+     "value_at_best_transfer": 0.2719244397350208,
+     "rank_agreement": 0.19676777694505332
+    },
+    "cosine": {
+     "picks": [
+      20,
+      38
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.95
+     ],
+     "transfer_at_pick": 0.0,
+     "picks_without_layer0": [
+      20,
+      38
+     ],
+     "transfer_at_pick_without_layer0": 0.0,
+     "value_at_pick": 0.7212224118012756,
+     "value_at_best_transfer": 0.616655731037631,
+     "rank_agreement": 0.24291486112598115
+    }
+   }
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "best_cell": [
+    14,
+    8
+   ],
+   "best_transfer": 0.452,
+   "best_depth": [
+    0.6363636363636364,
+    0.2857142857142857
+   ],
+   "self_swap_best": 0.564,
+   "measures": {
+    "cka": {
+     "picks": [
+      18,
+      22
+     ],
+     "picks_depth": [
+      0.8181818181818182,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.004,
+     "picks_without_layer0": [
+      18,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.004,
+     "value_at_pick": 0.9290681830195975,
+     "value_at_best_transfer": 0.7813691713567137,
+     "rank_agreement": 0.13023649342434923
+    },
+    "mknn": {
+     "picks": [
+      16,
+      16
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.5714285714285714
+     ],
+     "transfer_at_pick": 0.036,
+     "picks_without_layer0": [
+      16,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.036,
+     "value_at_pick": 0.4223749312809236,
+     "value_at_best_transfer": 0.38796041781198465,
+     "rank_agreement": 0.2645161290322581
+    },
+    "mknn_centred": {
+     "picks": [
+      16,
+      16
+     ],
+     "picks_depth": [
+      0.7272727272727273,
+      0.5714285714285714
+     ],
+     "transfer_at_pick": 0.036,
+     "picks_without_layer0": [
+      16,
+      16
+     ],
+     "transfer_at_pick_without_layer0": 0.036,
+     "value_at_pick": 0.4439252336448598,
+     "value_at_best_transfer": 0.4147883452446399,
+     "rank_agreement": 0.3103822174030903
+    },
+    "procrustes": {
+     "picks": [
+      20,
+      22
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.7857142857142857
+     ],
+     "transfer_at_pick": 0.004,
+     "picks_without_layer0": [
+      20,
+      22
+     ],
+     "transfer_at_pick_without_layer0": 0.004,
+     "value_at_pick": 0.8556406173033673,
+     "value_at_best_transfer": 0.7581224754656687,
+     "rank_agreement": 0.05259370610414254
+    },
+    "explained": {
+     "picks": [
+      20,
+      20
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.7142857142857143
+     ],
+     "transfer_at_pick": 0.02,
+     "picks_without_layer0": [
+      20,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.02,
+     "value_at_pick": 0.5358667118839042,
+     "value_at_best_transfer": 0.25253740902587185,
+     "rank_agreement": -0.17275438034451318
+    },
+    "cosine": {
+     "picks": [
+      20,
+      20
+     ],
+     "picks_depth": [
+      0.9090909090909091,
+      0.7142857142857143
+     ],
+     "transfer_at_pick": 0.02,
+     "picks_without_layer0": [
+      20,
+      20
+     ],
+     "transfer_at_pick_without_layer0": 0.02,
+     "value_at_pick": 0.751727074577945,
+     "value_at_best_transfer": 0.5819623802563505,
+     "rank_agreement": -0.15641095147736514
+    }
+   }
+  }
+ ],
+ "manifest": {
+  "commit": "ec69f37d58efb6f7d9d4b1e21d8ee171014997ae",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T22:05:30Z"
+ }
+}
