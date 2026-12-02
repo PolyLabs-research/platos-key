@@ -1,0 +1,750 @@
+{
+ "what": "share of training facts each model completes with the answer's first token, per candidate prompt",
+ "chosen": {
+  "city_in_country": "{} is located in the country of",
+  "company_ceo": "Who is the CEO of {}? Their name is",
+  "company_hq": "Where are the headquarters of {}? It is in the city of",
+  "country_capital_city": "The capital of {} is the city of",
+  "country_currency": "What is the official currency of {}? It is called the",
+  "country_language": "In {}, the primary language is",
+  "country_largest_city": "The largest city in {} is the city of",
+  "food_from_country": "{} originates from the country of",
+  "landmark_in_country": "{} is in the country of",
+  "landmark_on_continent": "{} is on the continent of",
+  "person_band_lead_singer": "What band is {} lead singer of? They lead the band named",
+  "person_father": "Who is {}'s father? Their father is named",
+  "person_mother": "Who is {}'s mother? Their mother is named",
+  "person_native_language": "What language does {} speak? They speak",
+  "person_occupation": "By profession, {} is a",
+  "person_plays_instrument": "What instrument does {} play? They play the",
+  "person_plays_position_in_sport": "Which position does {} play? They play as a",
+  "person_plays_pro_sport": "{} plays the sport of",
+  "person_university": "{} went to university at",
+  "pokemon_evolutions": "The evolved form of {} is called a",
+  "presidents_birth_year": "{} was born in",
+  "presidents_election_year": "{} was elected in",
+  "product_by_company": "Which company developed {}? It was developed by",
+  "star_constellation": "{} is part of the constellation named",
+  "superhero_archnemesis": "The name of the superhero archnemesis of {} is",
+  "superhero_person": "What is {}'s secret identity? Their name is"
+ },
+ "table": {
+  "city_in_country": {
+   "{} is part of": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.21052631578947367,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.05263157894736842
+   },
+   "{} is in the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.631578947368421,
+    "meta-llama/Llama-3.2-3B": 0.631578947368421,
+    "ibm-granite/granite-3.1-2b-base": 0.6842105263157895,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.631578947368421,
+    "tiiuae/Falcon3-3B-Base": 0.631578947368421,
+    "Qwen/Qwen2.5-0.5B": 0.5263157894736842
+   },
+   "{} is part of the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.6842105263157895,
+    "meta-llama/Llama-3.2-3B": 0.6842105263157895,
+    "ibm-granite/granite-3.1-2b-base": 0.6842105263157895,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.631578947368421,
+    "tiiuae/Falcon3-3B-Base": 0.631578947368421,
+    "Qwen/Qwen2.5-0.5B": 0.631578947368421
+   },
+   "{} is located in the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.6842105263157895,
+    "meta-llama/Llama-3.2-3B": 0.9473684210526315,
+    "ibm-granite/granite-3.1-2b-base": 0.7368421052631579,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.631578947368421,
+    "tiiuae/Falcon3-3B-Base": 0.631578947368421,
+    "Qwen/Qwen2.5-0.5B": 0.631578947368421
+   }
+  },
+  "company_ceo": {
+   "{}'s CEO is": {
+    "Qwen/Qwen2.5-1.5B": 0.017857142857142856,
+    "meta-llama/Llama-3.2-3B": 0.026785714285714284,
+    "ibm-granite/granite-3.1-2b-base": 0.004464285714285714,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.004464285714285714
+   },
+   "The CEO of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.013392857142857142,
+    "meta-llama/Llama-3.2-3B": 0.008928571428571428,
+    "ibm-granite/granite-3.1-2b-base": 0.008928571428571428,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.004464285714285714,
+    "tiiuae/Falcon3-3B-Base": 0.008928571428571428,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "The name of the CEO of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.022321428571428572,
+    "meta-llama/Llama-3.2-3B": 0.2857142857142857,
+    "ibm-granite/granite-3.1-2b-base": 0.16964285714285715,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.125,
+    "tiiuae/Falcon3-3B-Base": 0.026785714285714284,
+    "Qwen/Qwen2.5-0.5B": 0.008928571428571428
+   },
+   "Who is the CEO of {}? Their name is": {
+    "Qwen/Qwen2.5-1.5B": 0.18303571428571427,
+    "meta-llama/Llama-3.2-3B": 0.49107142857142855,
+    "ibm-granite/granite-3.1-2b-base": 0.3794642857142857,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.16964285714285715,
+    "tiiuae/Falcon3-3B-Base": 0.10714285714285714,
+    "Qwen/Qwen2.5-0.5B": 0.05357142857142857
+   }
+  },
+  "company_hq": {
+   "{} is headquartered in the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.30165289256198347,
+    "meta-llama/Llama-3.2-3B": 0.5764462809917356,
+    "ibm-granite/granite-3.1-2b-base": 0.4132231404958678,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.2727272727272727,
+    "tiiuae/Falcon3-3B-Base": 0.23140495867768596,
+    "Qwen/Qwen2.5-0.5B": 0.18801652892561985
+   },
+   "The headquarters of {} are in the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.2768595041322314,
+    "meta-llama/Llama-3.2-3B": 0.5661157024793388,
+    "ibm-granite/granite-3.1-2b-base": 0.4359504132231405,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.34297520661157027,
+    "tiiuae/Falcon3-3B-Base": 0.27892561983471076,
+    "Qwen/Qwen2.5-0.5B": 0.19421487603305784
+   },
+   "The headquarters of {} is in the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.25413223140495866,
+    "meta-llama/Llama-3.2-3B": 0.5640495867768595,
+    "ibm-granite/granite-3.1-2b-base": 0.4380165289256198,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.3574380165289256,
+    "tiiuae/Falcon3-3B-Base": 0.27892561983471076,
+    "Qwen/Qwen2.5-0.5B": 0.19008264462809918
+   },
+   "Where are the headquarters of {}? It is in the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.36363636363636365,
+    "meta-llama/Llama-3.2-3B": 0.6033057851239669,
+    "ibm-granite/granite-3.1-2b-base": 0.49173553719008267,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.39669421487603307,
+    "tiiuae/Falcon3-3B-Base": 0.24793388429752067,
+    "Qwen/Qwen2.5-0.5B": 0.20454545454545456
+   }
+  },
+  "country_capital_city": {
+   "The capital city of {} is": {
+    "Qwen/Qwen2.5-1.5B": 1.0,
+    "meta-llama/Llama-3.2-3B": 0.8666666666666667,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.8666666666666667,
+    "Qwen/Qwen2.5-0.5B": 0.8666666666666667
+   },
+   "The capital of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.8666666666666667,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 1.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.8666666666666667,
+    "Qwen/Qwen2.5-0.5B": 0.9333333333333333
+   },
+   "The capital of {} is the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 1.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.8666666666666667,
+    "Qwen/Qwen2.5-0.5B": 1.0
+   },
+   "What is the capital of {}? It is the city of": {
+    "Qwen/Qwen2.5-1.5B": 1.0,
+    "meta-llama/Llama-3.2-3B": 0.9333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.8,
+    "Qwen/Qwen2.5-0.5B": 0.6666666666666666
+   }
+  },
+  "country_currency": {
+   "The official currency of {} is the": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.1,
+    "ibm-granite/granite-3.1-2b-base": 0.15,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.15,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.05
+   },
+   "{}'s official currency is the": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.15,
+    "ibm-granite/granite-3.1-2b-base": 0.15,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.1,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.05
+   },
+   "What is the official currency of {}? It is called the": {
+    "Qwen/Qwen2.5-1.5B": 0.1,
+    "meta-llama/Llama-3.2-3B": 0.15,
+    "ibm-granite/granite-3.1-2b-base": 0.4,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.15,
+    "tiiuae/Falcon3-3B-Base": 0.05,
+    "Qwen/Qwen2.5-0.5B": 0.15
+   },
+   "{}'s official currency is called the": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.25,
+    "ibm-granite/granite-3.1-2b-base": 0.15,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.15,
+    "tiiuae/Falcon3-3B-Base": 0.1,
+    "Qwen/Qwen2.5-0.5B": 0.2
+   },
+   "The name of {}'s currency is the": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.15,
+    "ibm-granite/granite-3.1-2b-base": 0.05,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.05,
+    "tiiuae/Falcon3-3B-Base": 0.15,
+    "Qwen/Qwen2.5-0.5B": 0.15
+   }
+  },
+  "country_language": {
+   "People in {} speak": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 0.6666666666666666,
+    "ibm-granite/granite-3.1-2b-base": 0.8,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.9333333333333333,
+    "Qwen/Qwen2.5-0.5B": 0.7333333333333333
+   },
+   "The language used in {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.8666666666666667,
+    "Qwen/Qwen2.5-0.5B": 0.8666666666666667
+   },
+   "In {}, the primary language is": {
+    "Qwen/Qwen2.5-1.5B": 1.0,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 1.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 1.0,
+    "Qwen/Qwen2.5-0.5B": 0.9333333333333333
+   },
+   "{}, where most people speak": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 0.7333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 1.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 0.9333333333333333,
+    "Qwen/Qwen2.5-0.5B": 1.0
+   },
+   "In {}, people speak the language of": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.3333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 0.13333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.06666666666666667,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "People in {} speak the language of": {
+    "Qwen/Qwen2.5-1.5B": 0.06666666666666667,
+    "meta-llama/Llama-3.2-3B": 0.4,
+    "ibm-granite/granite-3.1-2b-base": 0.13333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.5333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.13333333333333333,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   }
+  },
+  "country_largest_city": {
+   "The largest city in {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.8666666666666667,
+    "meta-llama/Llama-3.2-3B": 0.9333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.9333333333333333,
+    "Qwen/Qwen2.5-0.5B": 0.8666666666666667
+   },
+   "The biggest city in {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.8666666666666667,
+    "meta-llama/Llama-3.2-3B": 0.9333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.9333333333333333,
+    "Qwen/Qwen2.5-0.5B": 0.8666666666666667
+   },
+   "What is the largest city in {}? It is the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 0.8666666666666667,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.8666666666666667,
+    "Qwen/Qwen2.5-0.5B": 0.8
+   },
+   "The largest city in {} is the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.9333333333333333,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 0.9333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9333333333333333,
+    "tiiuae/Falcon3-3B-Base": 1.0,
+    "Qwen/Qwen2.5-0.5B": 0.8666666666666667
+   }
+  },
+  "food_from_country": {
+   "{} originates from": {
+    "Qwen/Qwen2.5-1.5B": 0.047619047619047616,
+    "meta-llama/Llama-3.2-3B": 0.5238095238095238,
+    "ibm-granite/granite-3.1-2b-base": 0.42857142857142855,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.23809523809523808,
+    "tiiuae/Falcon3-3B-Base": 0.14285714285714285,
+    "Qwen/Qwen2.5-0.5B": 0.09523809523809523
+   },
+   "{} is from the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.7142857142857143,
+    "meta-llama/Llama-3.2-3B": 0.8571428571428571,
+    "ibm-granite/granite-3.1-2b-base": 0.7142857142857143,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6666666666666666,
+    "tiiuae/Falcon3-3B-Base": 0.6190476190476191,
+    "Qwen/Qwen2.5-0.5B": 0.47619047619047616
+   },
+   "What is the country of origin for {}? It originates from": {
+    "Qwen/Qwen2.5-1.5B": 0.38095238095238093,
+    "meta-llama/Llama-3.2-3B": 0.5714285714285714,
+    "ibm-granite/granite-3.1-2b-base": 0.5714285714285714,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6190476190476191,
+    "tiiuae/Falcon3-3B-Base": 0.5714285714285714,
+    "Qwen/Qwen2.5-0.5B": 0.5714285714285714
+   },
+   "{} originates from the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.6666666666666666,
+    "meta-llama/Llama-3.2-3B": 0.8571428571428571,
+    "ibm-granite/granite-3.1-2b-base": 0.8095238095238095,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.7142857142857143,
+    "tiiuae/Falcon3-3B-Base": 0.6666666666666666,
+    "Qwen/Qwen2.5-0.5B": 0.6190476190476191
+   }
+  },
+  "landmark_in_country": {
+   "{} is in the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.5706713780918727,
+    "meta-llama/Llama-3.2-3B": 0.7438162544169611,
+    "ibm-granite/granite-3.1-2b-base": 0.5106007067137809,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.3392226148409894,
+    "tiiuae/Falcon3-3B-Base": 0.34452296819787986,
+    "Qwen/Qwen2.5-0.5B": 0.29858657243816256
+   },
+   "What country is {} in? It is in": {
+    "Qwen/Qwen2.5-1.5B": 0.4558303886925795,
+    "meta-llama/Llama-3.2-3B": 0.6007067137809188,
+    "ibm-granite/granite-3.1-2b-base": 0.3374558303886926,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.39752650176678445,
+    "tiiuae/Falcon3-3B-Base": 0.3286219081272085,
+    "Qwen/Qwen2.5-0.5B": 0.2226148409893993
+   }
+  },
+  "landmark_on_continent": {
+   "{} is on the continent of": {
+    "Qwen/Qwen2.5-1.5B": 0.5279034690799397,
+    "meta-llama/Llama-3.2-3B": 0.5595776772247361,
+    "ibm-granite/granite-3.1-2b-base": 0.45248868778280543,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.555052790346908,
+    "tiiuae/Falcon3-3B-Base": 0.444947209653092,
+    "Qwen/Qwen2.5-0.5B": 0.3257918552036199
+   },
+   "What continent is {} on? It is on": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.00904977375565611,
+    "ibm-granite/granite-3.1-2b-base": 0.010558069381598794,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.00904977375565611,
+    "tiiuae/Falcon3-3B-Base": 0.0015082956259426848,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   }
+  },
+  "person_band_lead_singer": {
+   "{} is the lead singer of": {
+    "Qwen/Qwen2.5-1.5B": 0.07142857142857142,
+    "meta-llama/Llama-3.2-3B": 0.07142857142857142,
+    "ibm-granite/granite-3.1-2b-base": 0.5,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "{} is the lead singer of the band named": {
+    "Qwen/Qwen2.5-1.5B": 0.5714285714285714,
+    "meta-llama/Llama-3.2-3B": 0.8571428571428571,
+    "ibm-granite/granite-3.1-2b-base": 0.6428571428571429,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.7142857142857143,
+    "tiiuae/Falcon3-3B-Base": 0.07142857142857142,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What band is {} lead singer of? They lead the band named": {
+    "Qwen/Qwen2.5-1.5B": 0.8571428571428571,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 0.9285714285714286,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.9285714285714286,
+    "tiiuae/Falcon3-3B-Base": 0.21428571428571427,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   }
+  },
+  "person_father": {
+   "{}'s father is named": {
+    "Qwen/Qwen2.5-1.5B": 0.04341534008683068,
+    "meta-llama/Llama-3.2-3B": 0.28075253256150506,
+    "ibm-granite/granite-3.1-2b-base": 0.2272069464544139,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.17655571635311143,
+    "tiiuae/Falcon3-3B-Base": 0.059334298118668596,
+    "Qwen/Qwen2.5-0.5B": 0.10419681620839363
+   },
+   "Who is {}'s father? Their father is named": {
+    "Qwen/Qwen2.5-1.5B": 0.12590448625180897,
+    "meta-llama/Llama-3.2-3B": 0.3748191027496382,
+    "ibm-granite/granite-3.1-2b-base": 0.2662807525325615,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.2532561505065123,
+    "tiiuae/Falcon3-3B-Base": 0.15195369030390737,
+    "Qwen/Qwen2.5-0.5B": 0.12011577424023155
+   }
+  },
+  "person_mother": {
+   "{}'s mother is named": {
+    "Qwen/Qwen2.5-1.5B": 0.041116005873715125,
+    "meta-llama/Llama-3.2-3B": 0.19089574155653452,
+    "ibm-granite/granite-3.1-2b-base": 0.2055800293685756,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.14390602055800295,
+    "tiiuae/Falcon3-3B-Base": 0.02643171806167401,
+    "Qwen/Qwen2.5-0.5B": 0.06754772393538913
+   },
+   "Name of mother of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0014684287812041115,
+    "meta-llama/Llama-3.2-3B": 0.24375917767988253,
+    "ibm-granite/granite-3.1-2b-base": 0.014684287812041116,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.1027900146842878,
+    "tiiuae/Falcon3-3B-Base": 0.005873715124816446,
+    "Qwen/Qwen2.5-0.5B": 0.0014684287812041115
+   },
+   "Who is {}'s mother? Their mother is named": {
+    "Qwen/Qwen2.5-1.5B": 0.13509544787077826,
+    "meta-llama/Llama-3.2-3B": 0.34801762114537443,
+    "ibm-granite/granite-3.1-2b-base": 0.24522760646108663,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.22320117474302498,
+    "tiiuae/Falcon3-3B-Base": 0.11160058737151249,
+    "Qwen/Qwen2.5-0.5B": 0.08663729809104258
+   }
+  },
+  "person_native_language": {
+   "{} speaks the language of": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.0,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What language does {} speak? They speak": {
+    "Qwen/Qwen2.5-1.5B": 0.8305343511450382,
+    "meta-llama/Llama-3.2-3B": 0.867175572519084,
+    "ibm-granite/granite-3.1-2b-base": 0.8625954198473282,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.7450381679389313,
+    "tiiuae/Falcon3-3B-Base": 0.815267175572519,
+    "Qwen/Qwen2.5-0.5B": 0.7450381679389313
+   }
+  },
+  "person_occupation": {
+   "{} works as a": {
+    "Qwen/Qwen2.5-1.5B": 0.04107142857142857,
+    "meta-llama/Llama-3.2-3B": 0.055357142857142855,
+    "ibm-granite/granite-3.1-2b-base": 0.04285714285714286,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.01607142857142857,
+    "tiiuae/Falcon3-3B-Base": 0.007142857142857143,
+    "Qwen/Qwen2.5-0.5B": 0.014285714285714285
+   },
+   "By profession, {} is a": {
+    "Qwen/Qwen2.5-1.5B": 0.05714285714285714,
+    "meta-llama/Llama-3.2-3B": 0.11964285714285715,
+    "ibm-granite/granite-3.1-2b-base": 0.10178571428571428,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.09285714285714286,
+    "tiiuae/Falcon3-3B-Base": 0.04642857142857143,
+    "Qwen/Qwen2.5-0.5B": 0.026785714285714284
+   },
+   "{} works professionally as a": {
+    "Qwen/Qwen2.5-1.5B": 0.075,
+    "meta-llama/Llama-3.2-3B": 0.08928571428571429,
+    "ibm-granite/granite-3.1-2b-base": 0.07678571428571429,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.03214285714285714,
+    "tiiuae/Falcon3-3B-Base": 0.02142857142857143,
+    "Qwen/Qwen2.5-0.5B": 0.019642857142857142
+   }
+  },
+  "person_plays_instrument": {
+   "{} plays the": {
+    "Qwen/Qwen2.5-1.5B": 0.22162162162162163,
+    "meta-llama/Llama-3.2-3B": 0.41621621621621624,
+    "ibm-granite/granite-3.1-2b-base": 0.45675675675675675,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.15135135135135136,
+    "tiiuae/Falcon3-3B-Base": 0.06486486486486487,
+    "Qwen/Qwen2.5-0.5B": 0.07027027027027027
+   },
+   "What instrument does {} play? They play the": {
+    "Qwen/Qwen2.5-1.5B": 0.5054054054054054,
+    "meta-llama/Llama-3.2-3B": 0.6756756756756757,
+    "ibm-granite/granite-3.1-2b-base": 0.22432432432432434,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.37027027027027026,
+    "tiiuae/Falcon3-3B-Base": 0.4756756756756757,
+    "Qwen/Qwen2.5-0.5B": 0.4540540540540541
+   },
+   "The instrument that {} plays is called the": {
+    "Qwen/Qwen2.5-1.5B": 0.0891891891891892,
+    "meta-llama/Llama-3.2-3B": 0.0945945945945946,
+    "ibm-granite/granite-3.1-2b-base": 0.20540540540540542,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.11351351351351352,
+    "tiiuae/Falcon3-3B-Base": 0.010810810810810811,
+    "Qwen/Qwen2.5-0.5B": 0.024324324324324326
+   }
+  },
+  "person_plays_position_in_sport": {
+   "{} plays in the position of a": {
+    "Qwen/Qwen2.5-1.5B": 0.25898203592814373,
+    "meta-llama/Llama-3.2-3B": 0.3458083832335329,
+    "ibm-granite/granite-3.1-2b-base": 0.3502994011976048,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.11077844311377245,
+    "tiiuae/Falcon3-3B-Base": 0.0344311377245509,
+    "Qwen/Qwen2.5-0.5B": 0.17365269461077845
+   },
+   "In their sport, {} plays as a": {
+    "Qwen/Qwen2.5-1.5B": 0.22305389221556887,
+    "meta-llama/Llama-3.2-3B": 0.531437125748503,
+    "ibm-granite/granite-3.1-2b-base": 0.014970059880239521,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.25299401197604793,
+    "tiiuae/Falcon3-3B-Base": 0.04341317365269461,
+    "Qwen/Qwen2.5-0.5B": 0.16766467065868262
+   },
+   "Which position does {} play? They play as a": {
+    "Qwen/Qwen2.5-1.5B": 0.38622754491017963,
+    "meta-llama/Llama-3.2-3B": 0.26646706586826346,
+    "ibm-granite/granite-3.1-2b-base": 0.2874251497005988,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.15269461077844312,
+    "tiiuae/Falcon3-3B-Base": 0.03293413173652695,
+    "Qwen/Qwen2.5-0.5B": 0.11077844311377245
+   },
+   "In their sport, {} plays in the position of a": {
+    "Qwen/Qwen2.5-1.5B": 0.12125748502994012,
+    "meta-llama/Llama-3.2-3B": 0.47904191616766467,
+    "ibm-granite/granite-3.1-2b-base": 0.016467065868263474,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.24550898203592814,
+    "tiiuae/Falcon3-3B-Base": 0.08233532934131736,
+    "Qwen/Qwen2.5-0.5B": 0.15568862275449102
+   }
+  },
+  "person_plays_pro_sport": {
+   "{} plays the sport of": {
+    "Qwen/Qwen2.5-1.5B": 0.47345132743362833,
+    "meta-llama/Llama-3.2-3B": 0.6061946902654868,
+    "ibm-granite/granite-3.1-2b-base": 0.6991150442477876,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.4911504424778761,
+    "tiiuae/Falcon3-3B-Base": 0.45132743362831856,
+    "Qwen/Qwen2.5-0.5B": 0.25663716814159293
+   },
+   "What sport does {} play? They play": {
+    "Qwen/Qwen2.5-1.5B": 0.6327433628318584,
+    "meta-llama/Llama-3.2-3B": 0.504424778761062,
+    "ibm-granite/granite-3.1-2b-base": 0.4026548672566372,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.5353982300884956,
+    "tiiuae/Falcon3-3B-Base": 0.4911504424778761,
+    "Qwen/Qwen2.5-0.5B": 0.39823008849557523
+   },
+   "{} plays professionally in the sport of": {
+    "Qwen/Qwen2.5-1.5B": 0.4026548672566372,
+    "meta-llama/Llama-3.2-3B": 0.6592920353982301,
+    "ibm-granite/granite-3.1-2b-base": 0.5707964601769911,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.45132743362831856,
+    "tiiuae/Falcon3-3B-Base": 0.3141592920353982,
+    "Qwen/Qwen2.5-0.5B": 0.2920353982300885
+   }
+  },
+  "person_university": {
+   "For university, {} attended": {
+    "Qwen/Qwen2.5-1.5B": 0.015873015873015872,
+    "meta-llama/Llama-3.2-3B": 0.14285714285714285,
+    "ibm-granite/granite-3.1-2b-base": 0.09523809523809523,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.015873015873015872,
+    "tiiuae/Falcon3-3B-Base": 0.047619047619047616,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "{} went to university at": {
+    "Qwen/Qwen2.5-1.5B": 0.09523809523809523,
+    "meta-llama/Llama-3.2-3B": 0.20634920634920634,
+    "ibm-granite/granite-3.1-2b-base": 0.1111111111111111,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.06349206349206349,
+    "tiiuae/Falcon3-3B-Base": 0.047619047619047616,
+    "Qwen/Qwen2.5-0.5B": 0.015873015873015872
+   },
+   "Which university did {} attend? They attended": {
+    "Qwen/Qwen2.5-1.5B": 0.015873015873015872,
+    "meta-llama/Llama-3.2-3B": 0.09523809523809523,
+    "ibm-granite/granite-3.1-2b-base": 0.031746031746031744,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.015873015873015872,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What is the university that {} went to? They went to": {
+    "Qwen/Qwen2.5-1.5B": 0.015873015873015872,
+    "meta-llama/Llama-3.2-3B": 0.1111111111111111,
+    "ibm-granite/granite-3.1-2b-base": 0.06349206349206349,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.015873015873015872,
+    "tiiuae/Falcon3-3B-Base": 0.015873015873015872,
+    "Qwen/Qwen2.5-0.5B": 0.015873015873015872
+   }
+  },
+  "pokemon_evolutions": {
+   "{} evolves into a": {
+    "Qwen/Qwen2.5-1.5B": 0.16666666666666666,
+    "meta-llama/Llama-3.2-3B": 0.5666666666666667,
+    "ibm-granite/granite-3.1-2b-base": 0.4666666666666667,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.2,
+    "tiiuae/Falcon3-3B-Base": 0.03333333333333333,
+    "Qwen/Qwen2.5-0.5B": 0.1
+   },
+   "What does {} evolve into? It evolves into a": {
+    "Qwen/Qwen2.5-1.5B": 0.26666666666666666,
+    "meta-llama/Llama-3.2-3B": 0.6666666666666666,
+    "ibm-granite/granite-3.1-2b-base": 0.5,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.13333333333333333,
+    "tiiuae/Falcon3-3B-Base": 0.1,
+    "Qwen/Qwen2.5-0.5B": 0.03333333333333333
+   },
+   "The evolved form of {} is called a": {
+    "Qwen/Qwen2.5-1.5B": 0.26666666666666666,
+    "meta-llama/Llama-3.2-3B": 0.7333333333333333,
+    "ibm-granite/granite-3.1-2b-base": 0.5333333333333333,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.4666666666666667,
+    "tiiuae/Falcon3-3B-Base": 0.1,
+    "Qwen/Qwen2.5-0.5B": 0.2
+   }
+  },
+  "presidents_birth_year": {
+   "{} was born in": {
+    "Qwen/Qwen2.5-1.5B": 0.3076923076923077,
+    "meta-llama/Llama-3.2-3B": 0.23076923076923078,
+    "ibm-granite/granite-3.1-2b-base": 0.3076923076923077,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.23076923076923078,
+    "tiiuae/Falcon3-3B-Base": 0.38461538461538464,
+    "Qwen/Qwen2.5-0.5B": 0.8461538461538461
+   }
+  },
+  "presidents_election_year": {
+   "{} was elected in": {
+    "Qwen/Qwen2.5-1.5B": 1.0,
+    "meta-llama/Llama-3.2-3B": 1.0,
+    "ibm-granite/granite-3.1-2b-base": 1.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 1.0,
+    "tiiuae/Falcon3-3B-Base": 1.0,
+    "Qwen/Qwen2.5-0.5B": 1.0
+   }
+  },
+  "product_by_company": {
+   "{} was created by": {
+    "Qwen/Qwen2.5-1.5B": 0.504225352112676,
+    "meta-llama/Llama-3.2-3B": 0.6028169014084507,
+    "ibm-granite/granite-3.1-2b-base": 0.5830985915492958,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.48169014084507045,
+    "tiiuae/Falcon3-3B-Base": 0.39154929577464787,
+    "Qwen/Qwen2.5-0.5B": 0.3211267605633803
+   },
+   "{} is a product of": {
+    "Qwen/Qwen2.5-1.5B": 0.4732394366197183,
+    "meta-llama/Llama-3.2-3B": 0.5605633802816902,
+    "ibm-granite/granite-3.1-2b-base": 0.504225352112676,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.4309859154929577,
+    "tiiuae/Falcon3-3B-Base": 0.37746478873239436,
+    "Qwen/Qwen2.5-0.5B": 0.2704225352112676
+   },
+   "Which company developed {}? It was developed by": {
+    "Qwen/Qwen2.5-1.5B": 0.6197183098591549,
+    "meta-llama/Llama-3.2-3B": 0.6901408450704225,
+    "ibm-granite/granite-3.1-2b-base": 0.7323943661971831,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.5633802816901409,
+    "tiiuae/Falcon3-3B-Base": 0.5070422535211268,
+    "Qwen/Qwen2.5-0.5B": 0.4788732394366197
+   }
+  },
+  "star_constellation": {
+   "{} is part of the constellation named": {
+    "Qwen/Qwen2.5-1.5B": 0.5060728744939271,
+    "meta-llama/Llama-3.2-3B": 0.728744939271255,
+    "ibm-granite/granite-3.1-2b-base": 0.6153846153846154,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6882591093117408,
+    "tiiuae/Falcon3-3B-Base": 0.5303643724696356,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What is the name of the constellation that {} is part of? It is part of": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.02834008097165992,
+    "ibm-granite/granite-3.1-2b-base": 0.024291497975708502,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.004048582995951417,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What is the name of the constellation that {} belongs to? It belongs to": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.0,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.004048582995951417,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   }
+  },
+  "superhero_archnemesis": {
+   "The superhero archnemesis of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.01694915254237288,
+    "meta-llama/Llama-3.2-3B": 0.0,
+    "ibm-granite/granite-3.1-2b-base": 0.1694915254237288,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0847457627118644,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "Who is the superhero archnemesis of {}? It is": {
+    "Qwen/Qwen2.5-1.5B": 0.05084745762711865,
+    "meta-llama/Llama-3.2-3B": 0.05084745762711865,
+    "ibm-granite/granite-3.1-2b-base": 0.23728813559322035,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "The name of the superhero archnemesis of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.03389830508474576,
+    "meta-llama/Llama-3.2-3B": 0.1016949152542373,
+    "ibm-granite/granite-3.1-2b-base": 0.13559322033898305,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.11864406779661017,
+    "tiiuae/Falcon3-3B-Base": 0.01694915254237288,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   }
+  },
+  "superhero_person": {
+   "{}'s secret identity is": {
+    "Qwen/Qwen2.5-1.5B": 0.08064516129032258,
+    "meta-llama/Llama-3.2-3B": 0.16129032258064516,
+    "ibm-granite/granite-3.1-2b-base": 0.3225806451612903,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.03225806451612903,
+    "tiiuae/Falcon3-3B-Base": 0.0967741935483871,
+    "Qwen/Qwen2.5-0.5B": 0.0
+   },
+   "What is {}'s secret identity? Their name is": {
+    "Qwen/Qwen2.5-1.5B": 0.24193548387096775,
+    "meta-llama/Llama-3.2-3B": 0.5,
+    "ibm-granite/granite-3.1-2b-base": 0.41935483870967744,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.016129032258064516,
+    "tiiuae/Falcon3-3B-Base": 0.22580645161290322,
+    "Qwen/Qwen2.5-0.5B": 0.0967741935483871
+   }
+  }
+ },
+ "manifest": {
+  "commit": "a52ec534e4d242a7a0d8d3c59ced2cfb20a85089",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T12:34:31Z"
+ }
+}

@@ -1,0 +1,3255 @@
+{
+ "what": "stage 0's pilot: the reading's code on the validation facts (which also chose the layers)",
+ "registered": false,
+ "split": "val",
+ "pairs": [
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    8,
+    10
+   ],
+   "depth": [
+    0.2857142857142857,
+    0.35714285714285715
+   ],
+   "train_facts": 2181,
+   "swaps": 310,
+   "rotation": 0.47096774193548385,
+   "self_swap": 0.5032258064516129,
+   "rotation_strict": 0.4483870967741935,
+   "self_swap_strict": 0.47419354838709676,
+   "own_prompt_strict": 0.932258064516129,
+   "shuffled": 0.07741935483870968,
+   "random": 0.05806451612903226,
+   "mean_only": 0.06129032258064516,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9903225806451613,
+   "compressed": {
+    "16": 0.22580645161290322,
+    "64": 0.35161290322580646,
+    "256": 0.43870967741935485,
+    "512": 0.4612903225806452
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_ceo": [
+     3,
+     5,
+     5
+    ],
+    "company_hq": [
+     9,
+     14,
+     32
+    ],
+    "country_largest_city": [
+     1,
+     2,
+     2
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     20,
+     18,
+     45
+    ],
+    "landmark_on_continent": [
+     22,
+     21,
+     48
+    ],
+    "person_band_lead_singer": [
+     1,
+     0,
+     2
+    ],
+    "person_father": [
+     3,
+     4,
+     8
+    ],
+    "person_mother": [
+     2,
+     5,
+     10
+    ],
+    "person_native_language": [
+     34,
+     33,
+     62
+    ],
+    "person_occupation": [
+     2,
+     1,
+     3
+    ],
+    "person_plays_instrument": [
+     17,
+     16,
+     21
+    ],
+    "person_plays_position_in_sport": [
+     4,
+     3,
+     5
+    ],
+    "person_plays_pro_sport": [
+     13,
+     16,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     7,
+     7,
+     20
+    ],
+    "star_constellation": [
+     0,
+     0,
+     17
+    ],
+    "superhero_archnemesis": [
+     1,
+     1,
+     2
+    ],
+    "superhero_person": [
+     2,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    7
+   ],
+   "depth": [
+    0.25,
+    0.25
+   ],
+   "train_facts": 2003,
+   "swaps": 285,
+   "rotation": 0.49122807017543857,
+   "self_swap": 0.5789473684210527,
+   "rotation_strict": 0.4666666666666667,
+   "self_swap_strict": 0.5403508771929825,
+   "own_prompt_strict": 0.9368421052631579,
+   "shuffled": 0.056140350877192984,
+   "random": 0.05964912280701754,
+   "mean_only": 0.05263157894736842,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.25263157894736843,
+    "64": 0.34385964912280703,
+    "256": 0.4982456140350877,
+    "512": 0.519298245614035
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     4
+    ],
+    "company_hq": [
+     12,
+     18,
+     32
+    ],
+    "country_largest_city": [
+     2,
+     2,
+     2
+    ],
+    "food_from_country": [
+     2,
+     2,
+     3
+    ],
+    "landmark_in_country": [
+     13,
+     18,
+     35
+    ],
+    "landmark_on_continent": [
+     23,
+     26,
+     43
+    ],
+    "person_band_lead_singer": [
+     0,
+     1,
+     2
+    ],
+    "person_father": [
+     3,
+     6,
+     10
+    ],
+    "person_mother": [
+     4,
+     9,
+     10
+    ],
+    "person_native_language": [
+     36,
+     35,
+     62
+    ],
+    "person_occupation": [
+     0,
+     1,
+     4
+    ],
+    "person_plays_instrument": [
+     8,
+     7,
+     12
+    ],
+    "person_plays_position_in_sport": [
+     8,
+     6,
+     9
+    ],
+    "person_plays_pro_sport": [
+     17,
+     18,
+     18
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     8,
+     7,
+     18
+    ],
+    "star_constellation": [
+     0,
+     0,
+     12
+    ],
+    "superhero_person": [
+     0,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    22,
+    5
+   ],
+   "depth": [
+    0.9166666666666666,
+    0.17857142857142858
+   ],
+   "train_facts": 1905,
+   "swaps": 276,
+   "rotation": 0.38768115942028986,
+   "self_swap": 0.5108695652173914,
+   "rotation_strict": 0.37318840579710144,
+   "self_swap_strict": 0.4673913043478261,
+   "own_prompt_strict": 0.9311594202898551,
+   "shuffled": 0.043478260869565216,
+   "random": 0.057971014492753624,
+   "mean_only": 0.043478260869565216,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9927536231884058,
+   "compressed": {
+    "16": 0.17391304347826086,
+    "64": 0.26811594202898553,
+    "256": 0.3442028985507246,
+    "512": 0.37318840579710144
+   },
+   "by_relation": {
+    "city_in_country": [
+     0,
+     3,
+     3
+    ],
+    "company_ceo": [
+     0,
+     1,
+     2
+    ],
+    "company_hq": [
+     6,
+     12,
+     32
+    ],
+    "country_largest_city": [
+     1,
+     2,
+     2
+    ],
+    "food_from_country": [
+     1,
+     2,
+     3
+    ],
+    "landmark_in_country": [
+     8,
+     9,
+     29
+    ],
+    "landmark_on_continent": [
+     38,
+     29,
+     49
+    ],
+    "person_band_lead_singer": [
+     0,
+     1,
+     2
+    ],
+    "person_father": [
+     1,
+     4,
+     9
+    ],
+    "person_mother": [
+     3,
+     9,
+     13
+    ],
+    "person_native_language": [
+     23,
+     29,
+     58
+    ],
+    "person_occupation": [
+     0,
+     0,
+     3
+    ],
+    "person_plays_instrument": [
+     7,
+     12,
+     14
+    ],
+    "person_plays_position_in_sport": [
+     2,
+     3,
+     6
+    ],
+    "person_plays_pro_sport": [
+     10,
+     15,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     7,
+     9,
+     17
+    ],
+    "star_constellation": [
+     0,
+     1,
+     16
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    7
+   ],
+   "depth": [
+    0.45454545454545453,
+    0.25
+   ],
+   "train_facts": 1728,
+   "swaps": 230,
+   "rotation": 0.44782608695652176,
+   "self_swap": 0.5826086956521739,
+   "rotation_strict": 0.4260869565217391,
+   "self_swap_strict": 0.5521739130434783,
+   "own_prompt_strict": 0.9652173913043478,
+   "shuffled": 0.05652173913043478,
+   "random": 0.04782608695652174,
+   "mean_only": 0.0391304347826087,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.2608695652173913,
+    "64": 0.33043478260869563,
+    "256": 0.44782608695652176,
+    "512": 0.47391304347826085
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_hq": [
+     5,
+     9,
+     21
+    ],
+    "country_largest_city": [
+     2,
+     2,
+     2
+    ],
+    "food_from_country": [
+     2,
+     2,
+     3
+    ],
+    "landmark_in_country": [
+     6,
+     11,
+     24
+    ],
+    "landmark_on_continent": [
+     22,
+     23,
+     40
+    ],
+    "person_father": [
+     1,
+     4,
+     5
+    ],
+    "person_mother": [
+     3,
+     4,
+     6
+    ],
+    "person_native_language": [
+     37,
+     38,
+     64
+    ],
+    "person_occupation": [
+     1,
+     3,
+     4
+    ],
+    "person_plays_instrument": [
+     7,
+     15,
+     16
+    ],
+    "person_plays_pro_sport": [
+     7,
+     9,
+     9
+    ],
+    "product_by_company": [
+     6,
+     7,
+     17
+    ],
+    "star_constellation": [
+     0,
+     0,
+     12
+    ],
+    "superhero_person": [
+     2,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    12,
+    8
+   ],
+   "depth": [
+    0.42857142857142855,
+    0.2857142857142857
+   ],
+   "train_facts": 2181,
+   "swaps": 310,
+   "rotation": 0.5096774193548387,
+   "self_swap": 0.5645161290322581,
+   "rotation_strict": 0.4806451612903226,
+   "self_swap_strict": 0.5258064516129032,
+   "own_prompt_strict": 0.9548387096774194,
+   "shuffled": 0.05161290322580645,
+   "random": 0.04516129032258064,
+   "mean_only": 0.041935483870967745,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.1967741935483871,
+    "64": 0.3709677419354839,
+    "256": 0.4838709677419355,
+    "512": 0.5161290322580645
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_ceo": [
+     2,
+     4,
+     5
+    ],
+    "company_hq": [
+     10,
+     16,
+     32
+    ],
+    "country_largest_city": [
+     2,
+     2,
+     2
+    ],
+    "food_from_country": [
+     2,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     22,
+     23,
+     45
+    ],
+    "landmark_on_continent": [
+     32,
+     27,
+     48
+    ],
+    "person_band_lead_singer": [
+     0,
+     0,
+     2
+    ],
+    "person_father": [
+     2,
+     5,
+     8
+    ],
+    "person_mother": [
+     4,
+     6,
+     10
+    ],
+    "person_native_language": [
+     30,
+     28,
+     62
+    ],
+    "person_occupation": [
+     2,
+     2,
+     3
+    ],
+    "person_plays_instrument": [
+     14,
+     18,
+     21
+    ],
+    "person_plays_position_in_sport": [
+     5,
+     5,
+     5
+    ],
+    "person_plays_pro_sport": [
+     16,
+     16,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     9,
+     9,
+     20
+    ],
+    "star_constellation": [
+     2,
+     2,
+     17
+    ],
+    "superhero_archnemesis": [
+     1,
+     2,
+     2
+    ],
+    "superhero_person": [
+     1,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    7
+   ],
+   "depth": [
+    0.575,
+    0.25
+   ],
+   "train_facts": 2473,
+   "swaps": 360,
+   "rotation": 0.4777777777777778,
+   "self_swap": 0.5833333333333334,
+   "rotation_strict": 0.45,
+   "self_swap_strict": 0.5527777777777778,
+   "own_prompt_strict": 0.9527777777777777,
+   "shuffled": 0.019444444444444445,
+   "random": 0.011111111111111112,
+   "mean_only": 0.005555555555555556,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9972222222222222,
+   "compressed": {
+    "16": 0.13333333333333333,
+    "64": 0.2611111111111111,
+    "256": 0.40555555555555556,
+    "512": 0.44722222222222224
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_ceo": [
+     7,
+     11,
+     15
+    ],
+    "company_hq": [
+     9,
+     18,
+     38
+    ],
+    "country_largest_city": [
+     3,
+     3,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     15,
+     16,
+     37
+    ],
+    "landmark_on_continent": [
+     32,
+     27,
+     43
+    ],
+    "person_band_lead_singer": [
+     1,
+     0,
+     2
+    ],
+    "person_father": [
+     5,
+     11,
+     17
+    ],
+    "person_mother": [
+     5,
+     9,
+     17
+    ],
+    "person_native_language": [
+     23,
+     32,
+     64
+    ],
+    "person_occupation": [
+     3,
+     3,
+     5
+    ],
+    "person_plays_instrument": [
+     11,
+     12,
+     14
+    ],
+    "person_plays_position_in_sport": [
+     12,
+     15,
+     17
+    ],
+    "person_plays_pro_sport": [
+     22,
+     22,
+     22
+    ],
+    "person_university": [
+     2,
+     2,
+     2
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     4
+    ],
+    "product_by_company": [
+     13,
+     14,
+     22
+    ],
+    "star_constellation": [
+     1,
+     4,
+     26
+    ],
+    "superhero_archnemesis": [
+     0,
+     1,
+     2
+    ],
+    "superhero_person": [
+     2,
+     4,
+     4
+    ]
+   },
+   "map_rank": 2048
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    10
+   ],
+   "depth": [
+    0.9583333333333334,
+    0.35714285714285715
+   ],
+   "train_facts": 2126,
+   "swaps": 317,
+   "rotation": 0.3501577287066246,
+   "self_swap": 0.501577287066246,
+   "rotation_strict": 0.34069400630914826,
+   "self_swap_strict": 0.4668769716088328,
+   "own_prompt_strict": 0.9526813880126183,
+   "shuffled": 0.025236593059936908,
+   "random": 0.03470031545741325,
+   "mean_only": 0.04100946372239748,
+   "no_swap_says_donor": 0.0031545741324921135,
+   "no_swap_says_own": 0.9936908517350158,
+   "compressed": {
+    "16": 0.138801261829653,
+    "64": 0.22082018927444794,
+    "256": 0.2996845425867508,
+    "512": 0.3280757097791798
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     2
+    ],
+    "company_hq": [
+     9,
+     19,
+     34
+    ],
+    "country_largest_city": [
+     1,
+     3,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     11,
+     15,
+     32
+    ],
+    "landmark_on_continent": [
+     23,
+     23,
+     50
+    ],
+    "person_band_lead_singer": [
+     0,
+     0,
+     2
+    ],
+    "person_father": [
+     1,
+     8,
+     18
+    ],
+    "person_mother": [
+     2,
+     5,
+     20
+    ],
+    "person_native_language": [
+     16,
+     26,
+     56
+    ],
+    "person_occupation": [
+     1,
+     2,
+     3
+    ],
+    "person_plays_instrument": [
+     14,
+     16,
+     17
+    ],
+    "person_plays_position_in_sport": [
+     3,
+     5,
+     5
+    ],
+    "person_plays_pro_sport": [
+     15,
+     16,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     4
+    ],
+    "product_by_company": [
+     7,
+     11,
+     20
+    ],
+    "star_constellation": [
+     1,
+     2,
+     29
+    ]
+   },
+   "map_rank": 2048
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    15,
+    7
+   ],
+   "depth": [
+    0.6818181818181818,
+    0.25
+   ],
+   "train_facts": 1819,
+   "swaps": 250,
+   "rotation": 0.464,
+   "self_swap": 0.564,
+   "rotation_strict": 0.448,
+   "self_swap_strict": 0.544,
+   "own_prompt_strict": 0.964,
+   "shuffled": 0.032,
+   "random": 0.032,
+   "mean_only": 0.02,
+   "no_swap_says_donor": 0.004,
+   "no_swap_says_own": 0.992,
+   "compressed": {
+    "16": 0.176,
+    "64": 0.316,
+    "256": 0.432,
+    "512": 0.444
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_hq": [
+     9,
+     14,
+     22
+    ],
+    "country_largest_city": [
+     3,
+     3,
+     3
+    ],
+    "food_from_country": [
+     1,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     10,
+     14,
+     30
+    ],
+    "landmark_on_continent": [
+     34,
+     28,
+     42
+    ],
+    "person_father": [
+     4,
+     6,
+     10
+    ],
+    "person_mother": [
+     1,
+     1,
+     5
+    ],
+    "person_native_language": [
+     28,
+     27,
+     64
+    ],
+    "person_occupation": [
+     0,
+     2,
+     2
+    ],
+    "person_plays_instrument": [
+     10,
+     15,
+     16
+    ],
+    "person_plays_pro_sport": [
+     3,
+     9,
+     9
+    ],
+    "product_by_company": [
+     9,
+     11,
+     18
+    ],
+    "star_constellation": [
+     1,
+     1,
+     19
+    ],
+    "superhero_person": [
+     0,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1797
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    12,
+    14
+   ],
+   "depth": [
+    0.42857142857142855,
+    0.35
+   ],
+   "train_facts": 2003,
+   "swaps": 285,
+   "rotation": 0.4280701754385965,
+   "self_swap": 0.43157894736842106,
+   "rotation_strict": 0.4245614035087719,
+   "self_swap_strict": 0.41754385964912283,
+   "own_prompt_strict": 0.9298245614035088,
+   "shuffled": 0.031578947368421054,
+   "random": 0.02456140350877193,
+   "mean_only": 0.010526315789473684,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9859649122807017,
+   "compressed": {
+    "16": 0.16140350877192983,
+    "64": 0.3087719298245614,
+    "256": 0.42105263157894735,
+    "512": 0.43508771929824563
+   },
+   "by_relation": {
+    "city_in_country": [
+     1,
+     0,
+     3
+    ],
+    "company_ceo": [
+     1,
+     3,
+     4
+    ],
+    "company_hq": [
+     12,
+     12,
+     32
+    ],
+    "country_largest_city": [
+     1,
+     1,
+     2
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     6,
+     10,
+     35
+    ],
+    "landmark_on_continent": [
+     14,
+     10,
+     43
+    ],
+    "person_band_lead_singer": [
+     1,
+     0,
+     2
+    ],
+    "person_father": [
+     1,
+     2,
+     10
+    ],
+    "person_mother": [
+     0,
+     0,
+     10
+    ],
+    "person_native_language": [
+     44,
+     35,
+     62
+    ],
+    "person_occupation": [
+     0,
+     2,
+     4
+    ],
+    "person_plays_instrument": [
+     6,
+     8,
+     12
+    ],
+    "person_plays_position_in_sport": [
+     5,
+     8,
+     9
+    ],
+    "person_plays_pro_sport": [
+     18,
+     18,
+     18
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     8,
+     8,
+     18
+    ],
+    "star_constellation": [
+     0,
+     0,
+     12
+    ],
+    "superhero_person": [
+     1,
+     3,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    22,
+    13
+   ],
+   "depth": [
+    0.7857142857142857,
+    0.325
+   ],
+   "train_facts": 2473,
+   "swaps": 360,
+   "rotation": 0.41944444444444445,
+   "self_swap": 0.41944444444444445,
+   "rotation_strict": 0.4027777777777778,
+   "self_swap_strict": 0.3972222222222222,
+   "own_prompt_strict": 0.9416666666666667,
+   "shuffled": 0.030555555555555555,
+   "random": 0.025,
+   "mean_only": 0.025,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9944444444444445,
+   "compressed": {
+    "16": 0.10555555555555556,
+    "64": 0.21388888888888888,
+    "256": 0.35555555555555557,
+    "512": 0.41944444444444445
+   },
+   "by_relation": {
+    "city_in_country": [
+     1,
+     0,
+     3
+    ],
+    "company_ceo": [
+     6,
+     7,
+     15
+    ],
+    "company_hq": [
+     10,
+     11,
+     38
+    ],
+    "country_largest_city": [
+     0,
+     0,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     15,
+     13,
+     37
+    ],
+    "landmark_on_continent": [
+     14,
+     10,
+     43
+    ],
+    "person_band_lead_singer": [
+     0,
+     0,
+     2
+    ],
+    "person_father": [
+     1,
+     2,
+     17
+    ],
+    "person_mother": [
+     3,
+     3,
+     17
+    ],
+    "person_native_language": [
+     39,
+     28,
+     64
+    ],
+    "person_occupation": [
+     1,
+     4,
+     5
+    ],
+    "person_plays_instrument": [
+     10,
+     12,
+     14
+    ],
+    "person_plays_position_in_sport": [
+     12,
+     14,
+     17
+    ],
+    "person_plays_pro_sport": [
+     22,
+     22,
+     22
+    ],
+    "person_university": [
+     0,
+     0,
+     2
+    ],
+    "pokemon_evolutions": [
+     0,
+     1,
+     4
+    ],
+    "product_by_company": [
+     12,
+     15,
+     22
+    ],
+    "star_constellation": [
+     0,
+     1,
+     26
+    ],
+    "superhero_archnemesis": [
+     1,
+     1,
+     2
+    ],
+    "superhero_person": [
+     1,
+     4,
+     4
+    ]
+   },
+   "map_rank": 2048
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    23,
+    6
+   ],
+   "depth": [
+    0.9583333333333334,
+    0.15
+   ],
+   "train_facts": 1968,
+   "swaps": 283,
+   "rotation": 0.31802120141342755,
+   "self_swap": 0.3957597173144876,
+   "rotation_strict": 0.31448763250883394,
+   "self_swap_strict": 0.37809187279151946,
+   "own_prompt_strict": 0.9363957597173145,
+   "shuffled": 0.028268551236749116,
+   "random": 0.038869257950530034,
+   "mean_only": 0.024734982332155476,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.0706713780918728,
+    "64": 0.15901060070671377,
+    "256": 0.2791519434628975,
+    "512": 0.29328621908127206
+   },
+   "by_relation": {
+    "city_in_country": [
+     1,
+     2,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     2
+    ],
+    "company_hq": [
+     1,
+     4,
+     34
+    ],
+    "country_largest_city": [
+     1,
+     0,
+     3
+    ],
+    "food_from_country": [
+     2,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     2,
+     6,
+     27
+    ],
+    "landmark_on_continent": [
+     27,
+     24,
+     43
+    ],
+    "person_band_lead_singer": [
+     0,
+     0,
+     2
+    ],
+    "person_father": [
+     1,
+     4,
+     12
+    ],
+    "person_mother": [
+     0,
+     3,
+     18
+    ],
+    "person_native_language": [
+     25,
+     26,
+     58
+    ],
+    "person_occupation": [
+     1,
+     0,
+     4
+    ],
+    "person_plays_instrument": [
+     4,
+     6,
+     8
+    ],
+    "person_plays_position_in_sport": [
+     2,
+     3,
+     6
+    ],
+    "person_plays_pro_sport": [
+     13,
+     18,
+     18
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     3
+    ],
+    "product_by_company": [
+     9,
+     11,
+     19
+    ],
+    "star_constellation": [
+     0,
+     0,
+     20
+    ]
+   },
+   "map_rank": 1938
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    18,
+    15
+   ],
+   "depth": [
+    0.8181818181818182,
+    0.375
+   ],
+   "train_facts": 1690,
+   "swaps": 225,
+   "rotation": 0.4088888888888889,
+   "self_swap": 0.38222222222222224,
+   "rotation_strict": 0.4,
+   "self_swap_strict": 0.37777777777777777,
+   "own_prompt_strict": 0.9555555555555556,
+   "shuffled": 0.017777777777777778,
+   "random": 0.02666666666666667,
+   "mean_only": 0.02666666666666667,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.17777777777777778,
+    "64": 0.26666666666666666,
+    "256": 0.3688888888888889,
+    "512": 0.40444444444444444
+   },
+   "by_relation": {
+    "city_in_country": [
+     1,
+     0,
+     3
+    ],
+    "company_hq": [
+     5,
+     4,
+     22
+    ],
+    "country_largest_city": [
+     1,
+     0,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     8,
+     5,
+     24
+    ],
+    "landmark_on_continent": [
+     11,
+     7,
+     36
+    ],
+    "person_father": [
+     1,
+     0,
+     7
+    ],
+    "person_mother": [
+     0,
+     0,
+     6
+    ],
+    "person_native_language": [
+     42,
+     36,
+     65
+    ],
+    "person_occupation": [
+     0,
+     2,
+     3
+    ],
+    "person_plays_instrument": [
+     5,
+     7,
+     7
+    ],
+    "person_plays_pro_sport": [
+     6,
+     10,
+     10
+    ],
+    "product_by_company": [
+     9,
+     9,
+     18
+    ],
+    "star_constellation": [
+     0,
+     0,
+     14
+    ],
+    "superhero_person": [
+     0,
+     3,
+     4
+    ]
+   },
+   "map_rank": 1672
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    9,
+    7
+   ],
+   "depth": [
+    0.32142857142857145,
+    0.2916666666666667
+   ],
+   "train_facts": 1905,
+   "swaps": 276,
+   "rotation": 0.4746376811594203,
+   "self_swap": 0.45652173913043476,
+   "rotation_strict": 0.4384057971014493,
+   "self_swap_strict": 0.427536231884058,
+   "own_prompt_strict": 0.9311594202898551,
+   "shuffled": 0.050724637681159424,
+   "random": 0.025362318840579712,
+   "mean_only": 0.021739130434782608,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9963768115942029,
+   "compressed": {
+    "16": 0.1956521739130435,
+    "64": 0.32971014492753625,
+    "256": 0.4528985507246377,
+    "512": 0.4927536231884058
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     2
+    ],
+    "company_hq": [
+     15,
+     12,
+     32
+    ],
+    "country_largest_city": [
+     2,
+     2,
+     2
+    ],
+    "food_from_country": [
+     1,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     7,
+     3,
+     29
+    ],
+    "landmark_on_continent": [
+     28,
+     30,
+     49
+    ],
+    "person_band_lead_singer": [
+     0,
+     1,
+     2
+    ],
+    "person_father": [
+     6,
+     7,
+     9
+    ],
+    "person_mother": [
+     3,
+     2,
+     13
+    ],
+    "person_native_language": [
+     34,
+     23,
+     58
+    ],
+    "person_occupation": [
+     0,
+     3,
+     3
+    ],
+    "person_plays_instrument": [
+     9,
+     10,
+     14
+    ],
+    "person_plays_position_in_sport": [
+     1,
+     1,
+     6
+    ],
+    "person_plays_pro_sport": [
+     14,
+     13,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     0,
+     2
+    ],
+    "product_by_company": [
+     7,
+     11,
+     17
+    ],
+    "star_constellation": [
+     0,
+     0,
+     16
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    7
+   ],
+   "depth": [
+    0.7142857142857143,
+    0.2916666666666667
+   ],
+   "train_facts": 2126,
+   "swaps": 317,
+   "rotation": 0.47003154574132494,
+   "self_swap": 0.4605678233438486,
+   "rotation_strict": 0.45425867507886436,
+   "self_swap_strict": 0.4069400630914827,
+   "own_prompt_strict": 0.9148264984227129,
+   "shuffled": 0.01892744479495268,
+   "random": 0.015772870662460567,
+   "mean_only": 0.012618296529968454,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 0.9936908517350158,
+   "compressed": {
+    "16": 0.14511041009463724,
+    "64": 0.26498422712933756,
+    "256": 0.3911671924290221,
+    "512": 0.43217665615141954
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     2
+    ],
+    "company_hq": [
+     11,
+     12,
+     34
+    ],
+    "country_largest_city": [
+     2,
+     3,
+     3
+    ],
+    "food_from_country": [
+     2,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     11,
+     7,
+     32
+    ],
+    "landmark_on_continent": [
+     36,
+     31,
+     50
+    ],
+    "person_band_lead_singer": [
+     0,
+     1,
+     2
+    ],
+    "person_father": [
+     3,
+     9,
+     18
+    ],
+    "person_mother": [
+     1,
+     8,
+     20
+    ],
+    "person_native_language": [
+     34,
+     20,
+     56
+    ],
+    "person_occupation": [
+     1,
+     2,
+     3
+    ],
+    "person_plays_instrument": [
+     11,
+     10,
+     17
+    ],
+    "person_plays_position_in_sport": [
+     3,
+     3,
+     5
+    ],
+    "person_plays_pro_sport": [
+     15,
+     13,
+     16
+    ],
+    "pokemon_evolutions": [
+     0,
+     3,
+     4
+    ],
+    "product_by_company": [
+     13,
+     13,
+     20
+    ],
+    "star_constellation": [
+     2,
+     3,
+     29
+    ]
+   },
+   "map_rank": 2048
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    33,
+    7
+   ],
+   "depth": [
+    0.825,
+    0.2916666666666667
+   ],
+   "train_facts": 1968,
+   "swaps": 283,
+   "rotation": 0.3992932862190813,
+   "self_swap": 0.4275618374558304,
+   "rotation_strict": 0.3745583038869258,
+   "self_swap_strict": 0.3957597173144876,
+   "own_prompt_strict": 0.9222614840989399,
+   "shuffled": 0.0636042402826855,
+   "random": 0.028268551236749116,
+   "mean_only": 0.007067137809187279,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.12014134275618374,
+    "64": 0.24381625441696114,
+    "256": 0.31802120141342755,
+    "512": 0.36395759717314485
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_ceo": [
+     1,
+     2,
+     2
+    ],
+    "company_hq": [
+     2,
+     10,
+     34
+    ],
+    "country_largest_city": [
+     0,
+     3,
+     3
+    ],
+    "food_from_country": [
+     0,
+     2,
+     3
+    ],
+    "landmark_in_country": [
+     5,
+     7,
+     27
+    ],
+    "landmark_on_continent": [
+     31,
+     23,
+     43
+    ],
+    "person_band_lead_singer": [
+     0,
+     1,
+     2
+    ],
+    "person_father": [
+     4,
+     9,
+     12
+    ],
+    "person_mother": [
+     3,
+     4,
+     18
+    ],
+    "person_native_language": [
+     35,
+     24,
+     58
+    ],
+    "person_occupation": [
+     0,
+     4,
+     4
+    ],
+    "person_plays_instrument": [
+     4,
+     6,
+     8
+    ],
+    "person_plays_position_in_sport": [
+     3,
+     2,
+     6
+    ],
+    "person_plays_pro_sport": [
+     17,
+     13,
+     18
+    ],
+    "pokemon_evolutions": [
+     0,
+     1,
+     3
+    ],
+    "product_by_company": [
+     6,
+     6,
+     19
+    ],
+    "star_constellation": [
+     0,
+     1,
+     20
+    ]
+   },
+   "map_rank": 1938
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    6
+   ],
+   "depth": [
+    0.9090909090909091,
+    0.25
+   ],
+   "train_facts": 1653,
+   "swaps": 234,
+   "rotation": 0.5213675213675214,
+   "self_swap": 0.4700854700854701,
+   "rotation_strict": 0.5,
+   "self_swap_strict": 0.44017094017094016,
+   "own_prompt_strict": 0.9358974358974359,
+   "shuffled": 0.03418803418803419,
+   "random": 0.03418803418803419,
+   "mean_only": 0.021367521367521368,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.23076923076923078,
+    "64": 0.33760683760683763,
+    "256": 0.45726495726495725,
+    "512": 0.5
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_hq": [
+     6,
+     7,
+     23
+    ],
+    "country_largest_city": [
+     1,
+     3,
+     3
+    ],
+    "food_from_country": [
+     1,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     7,
+     6,
+     21
+    ],
+    "landmark_on_continent": [
+     35,
+     28,
+     45
+    ],
+    "person_father": [
+     4,
+     6,
+     9
+    ],
+    "person_mother": [
+     2,
+     2,
+     7
+    ],
+    "person_native_language": [
+     43,
+     22,
+     58
+    ],
+    "person_occupation": [
+     0,
+     2,
+     3
+    ],
+    "person_plays_instrument": [
+     6,
+     10,
+     14
+    ],
+    "person_plays_pro_sport": [
+     7,
+     7,
+     10
+    ],
+    "product_by_company": [
+     7,
+     10,
+     17
+    ],
+    "star_constellation": [
+     0,
+     1,
+     18
+    ]
+   },
+   "map_rank": 1637
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    12,
+    4
+   ],
+   "depth": [
+    0.42857142857142855,
+    0.18181818181818182
+   ],
+   "train_facts": 1728,
+   "swaps": 230,
+   "rotation": 0.46956521739130436,
+   "self_swap": 0.49130434782608695,
+   "rotation_strict": 0.4391304347826087,
+   "self_swap_strict": 0.4608695652173913,
+   "own_prompt_strict": 0.9608695652173913,
+   "shuffled": 0.0391304347826087,
+   "random": 0.06521739130434782,
+   "mean_only": 0.0391304347826087,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.2565217391304348,
+    "64": 0.34782608695652173,
+    "256": 0.4260869565217391,
+    "512": 0.4652173913043478
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_hq": [
+     6,
+     9,
+     21
+    ],
+    "country_largest_city": [
+     1,
+     2,
+     2
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     6,
+     6,
+     24
+    ],
+    "landmark_on_continent": [
+     29,
+     28,
+     40
+    ],
+    "person_father": [
+     3,
+     4,
+     5
+    ],
+    "person_mother": [
+     3,
+     5,
+     6
+    ],
+    "person_native_language": [
+     31,
+     23,
+     64
+    ],
+    "person_occupation": [
+     0,
+     1,
+     4
+    ],
+    "person_plays_instrument": [
+     9,
+     10,
+     16
+    ],
+    "person_plays_pro_sport": [
+     7,
+     9,
+     9
+    ],
+    "product_by_company": [
+     6,
+     6,
+     17
+    ],
+    "star_constellation": [
+     0,
+     0,
+     12
+    ],
+    "superhero_person": [
+     1,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1536
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    8,
+    4
+   ],
+   "depth": [
+    0.2857142857142857,
+    0.18181818181818182
+   ],
+   "train_facts": 1819,
+   "swaps": 250,
+   "rotation": 0.424,
+   "self_swap": 0.436,
+   "rotation_strict": 0.404,
+   "self_swap_strict": 0.412,
+   "own_prompt_strict": 0.956,
+   "shuffled": 0.02,
+   "random": 0.02,
+   "mean_only": 0.016,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.176,
+    "64": 0.288,
+    "256": 0.38,
+    "512": 0.392
+   },
+   "by_relation": {
+    "city_in_country": [
+     3,
+     3,
+     3
+    ],
+    "company_hq": [
+     6,
+     9,
+     22
+    ],
+    "country_largest_city": [
+     1,
+     3,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     7,
+     5,
+     30
+    ],
+    "landmark_on_continent": [
+     34,
+     33,
+     42
+    ],
+    "person_father": [
+     2,
+     6,
+     10
+    ],
+    "person_mother": [
+     2,
+     3,
+     5
+    ],
+    "person_native_language": [
+     25,
+     17,
+     64
+    ],
+    "person_occupation": [
+     0,
+     1,
+     2
+    ],
+    "person_plays_instrument": [
+     10,
+     7,
+     16
+    ],
+    "person_plays_pro_sport": [
+     7,
+     8,
+     9
+    ],
+    "product_by_company": [
+     5,
+     7,
+     18
+    ],
+    "star_constellation": [
+     0,
+     0,
+     19
+    ],
+    "superhero_person": [
+     1,
+     4,
+     4
+    ]
+   },
+   "map_rank": 1797
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    11,
+    5
+   ],
+   "depth": [
+    0.275,
+    0.22727272727272727
+   ],
+   "train_facts": 1690,
+   "swaps": 225,
+   "rotation": 0.4088888888888889,
+   "self_swap": 0.4533333333333333,
+   "rotation_strict": 0.39111111111111113,
+   "self_swap_strict": 0.4266666666666667,
+   "own_prompt_strict": 0.9511111111111111,
+   "shuffled": 0.04888888888888889,
+   "random": 0.022222222222222223,
+   "mean_only": 0.02666666666666667,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.17333333333333334,
+    "64": 0.2311111111111111,
+    "256": 0.36444444444444446,
+    "512": 0.39555555555555555
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_hq": [
+     2,
+     7,
+     22
+    ],
+    "country_largest_city": [
+     2,
+     3,
+     3
+    ],
+    "food_from_country": [
+     3,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     6,
+     6,
+     24
+    ],
+    "landmark_on_continent": [
+     26,
+     26,
+     36
+    ],
+    "person_father": [
+     0,
+     4,
+     7
+    ],
+    "person_mother": [
+     3,
+     4,
+     6
+    ],
+    "person_native_language": [
+     28,
+     24,
+     65
+    ],
+    "person_occupation": [
+     0,
+     1,
+     3
+    ],
+    "person_plays_instrument": [
+     6,
+     5,
+     7
+    ],
+    "person_plays_pro_sport": [
+     8,
+     7,
+     10
+    ],
+    "product_by_company": [
+     5,
+     7,
+     18
+    ],
+    "star_constellation": [
+     0,
+     0,
+     14
+    ],
+    "superhero_person": [
+     1,
+     2,
+     4
+    ]
+   },
+   "map_rank": 1671
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    4,
+    3
+   ],
+   "depth": [
+    0.16666666666666666,
+    0.13636363636363635
+   ],
+   "train_facts": 1653,
+   "swaps": 234,
+   "rotation": 0.3418803418803419,
+   "self_swap": 0.43162393162393164,
+   "rotation_strict": 0.32051282051282054,
+   "self_swap_strict": 0.41025641025641024,
+   "own_prompt_strict": 0.9401709401709402,
+   "shuffled": 0.03418803418803419,
+   "random": 0.029914529914529916,
+   "mean_only": 0.03418803418803419,
+   "no_swap_says_donor": 0.0,
+   "no_swap_says_own": 1.0,
+   "compressed": {
+    "16": 0.1282051282051282,
+    "64": 0.20085470085470086,
+    "256": 0.2777777777777778,
+    "512": 0.3333333333333333
+   },
+   "by_relation": {
+    "city_in_country": [
+     2,
+     3,
+     3
+    ],
+    "company_hq": [
+     2,
+     7,
+     23
+    ],
+    "country_largest_city": [
+     2,
+     3,
+     3
+    ],
+    "food_from_country": [
+     1,
+     3,
+     3
+    ],
+    "landmark_in_country": [
+     4,
+     4,
+     21
+    ],
+    "landmark_on_continent": [
+     31,
+     32,
+     45
+    ],
+    "person_father": [
+     2,
+     3,
+     9
+    ],
+    "person_mother": [
+     2,
+     2,
+     7
+    ],
+    "person_native_language": [
+     19,
+     19,
+     58
+    ],
+    "person_occupation": [
+     0,
+     0,
+     3
+    ],
+    "person_plays_instrument": [
+     3,
+     8,
+     14
+    ],
+    "person_plays_pro_sport": [
+     6,
+     9,
+     10
+    ],
+    "product_by_company": [
+     6,
+     8,
+     17
+    ],
+    "star_constellation": [
+     0,
+     0,
+     18
+    ]
+   },
+   "map_rank": 1637
+  }
+ ],
+ "chains": [
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    8,
+    13,
+    10
+   ],
+   "swaps": 263,
+   "direct": 0.44866920152091255,
+   "chain": 0.4600760456273764,
+   "both": 0.4220532319391635
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    8,
+    7,
+    10
+   ],
+   "swaps": 253,
+   "direct": 0.4624505928853755,
+   "chain": 0.4308300395256917,
+   "both": 0.4150197628458498
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    8,
+    4,
+    10
+   ],
+   "swaps": 211,
+   "direct": 0.44075829383886256,
+   "chain": 0.41232227488151657,
+   "both": 0.3791469194312796
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    7,
+    7
+   ],
+   "swaps": 263,
+   "direct": 0.4372623574144487,
+   "chain": 0.44106463878326996,
+   "both": 0.39923954372623577
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    7,
+    7
+   ],
+   "swaps": 238,
+   "direct": 0.4831932773109244,
+   "chain": 0.4369747899159664,
+   "both": 0.41596638655462187
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    5,
+    7
+   ],
+   "swaps": 199,
+   "direct": 0.5025125628140703,
+   "chain": 0.46733668341708545,
+   "both": 0.45226130653266333
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    22,
+    10,
+    5
+   ],
+   "swaps": 253,
+   "direct": 0.3952569169960474,
+   "chain": 0.40711462450592883,
+   "both": 0.3557312252964427
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    22,
+    6,
+    5
+   ],
+   "swaps": 238,
+   "direct": 0.38235294117647056,
+   "chain": 0.37815126050420167,
+   "both": 0.33613445378151263
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    22,
+    3,
+    5
+   ],
+   "swaps": 203,
+   "direct": 0.39408866995073893,
+   "chain": 0.3645320197044335,
+   "both": 0.30049261083743845
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    7,
+    7
+   ],
+   "swaps": 211,
+   "direct": 0.47393364928909953,
+   "chain": 0.46919431279620855,
+   "both": 0.4218009478672986
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    15,
+    7
+   ],
+   "swaps": 199,
+   "direct": 0.46733668341708545,
+   "chain": 0.4472361809045226,
+   "both": 0.40703517587939697
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "layers": [
+    10,
+    6,
+    7
+   ],
+   "swaps": 203,
+   "direct": 0.41379310344827586,
+   "chain": 0.37438423645320196,
+   "both": 0.3497536945812808
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    12,
+    14,
+    8
+   ],
+   "swaps": 263,
+   "direct": 0.5171102661596958,
+   "chain": 0.4714828897338403,
+   "both": 0.44866920152091255
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    12,
+    7,
+    8
+   ],
+   "swaps": 253,
+   "direct": 0.49407114624505927,
+   "chain": 0.4743083003952569,
+   "both": 0.45849802371541504
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    12,
+    4,
+    8
+   ],
+   "swaps": 211,
+   "direct": 0.5071090047393365,
+   "chain": 0.4881516587677725,
+   "both": 0.4597156398104265
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    7,
+    7
+   ],
+   "swaps": 263,
+   "direct": 0.4828897338403042,
+   "chain": 0.44866920152091255,
+   "both": 0.4144486692015209
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    7,
+    7
+   ],
+   "swaps": 263,
+   "direct": 0.4524714828897338,
+   "chain": 0.4372623574144487,
+   "both": 0.39923954372623577
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    5,
+    7
+   ],
+   "swaps": 213,
+   "direct": 0.4460093896713615,
+   "chain": 0.4413145539906103,
+   "both": 0.41784037558685444
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    5,
+    10
+   ],
+   "swaps": 253,
+   "direct": 0.4189723320158103,
+   "chain": 0.37549407114624506,
+   "both": 0.3557312252964427
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    6,
+    10
+   ],
+   "swaps": 263,
+   "direct": 0.38783269961977185,
+   "chain": 0.376425855513308,
+   "both": 0.35361216730038025
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    23,
+    3,
+    10
+   ],
+   "swaps": 218,
+   "direct": 0.38073394495412843,
+   "chain": 0.3440366972477064,
+   "both": 0.3348623853211009
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    15,
+    7,
+    7
+   ],
+   "swaps": 211,
+   "direct": 0.4597156398104265,
+   "chain": 0.44075829383886256,
+   "both": 0.41706161137440756
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    15,
+    15,
+    7
+   ],
+   "swaps": 213,
+   "direct": 0.4694835680751174,
+   "chain": 0.4460093896713615,
+   "both": 0.4272300469483568
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "meta-llama/Llama-3.2-3B",
+   "layers": [
+    15,
+    6,
+    7
+   ],
+   "swaps": 218,
+   "direct": 0.44495412844036697,
+   "chain": 0.39908256880733944,
+   "both": 0.38073394495412843
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    12,
+    8,
+    14
+   ],
+   "swaps": 263,
+   "direct": 0.3688212927756654,
+   "chain": 0.3650190114068441,
+   "both": 0.33460076045627374
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    12,
+    7,
+    14
+   ],
+   "swaps": 238,
+   "direct": 0.3697478991596639,
+   "chain": 0.3487394957983193,
+   "both": 0.3235294117647059
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    12,
+    4,
+    14
+   ],
+   "swaps": 199,
+   "direct": 0.4120603015075377,
+   "chain": 0.39195979899497485,
+   "both": 0.37185929648241206
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    22,
+    10,
+    13
+   ],
+   "swaps": 263,
+   "direct": 0.4144486692015209,
+   "chain": 0.4144486692015209,
+   "both": 0.376425855513308
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    22,
+    7,
+    13
+   ],
+   "swaps": 263,
+   "direct": 0.4144486692015209,
+   "chain": 0.34600760456273766,
+   "both": 0.33840304182509506
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    22,
+    4,
+    13
+   ],
+   "swaps": 213,
+   "direct": 0.40375586854460094,
+   "chain": 0.352112676056338,
+   "both": 0.3427230046948357
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    23,
+    5,
+    6
+   ],
+   "swaps": 238,
+   "direct": 0.36554621848739494,
+   "chain": 0.3487394957983193,
+   "both": 0.31932773109243695
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    23,
+    10,
+    6
+   ],
+   "swaps": 263,
+   "direct": 0.3650190114068441,
+   "chain": 0.38022813688212925,
+   "both": 0.34980988593155893
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    23,
+    3,
+    6
+   ],
+   "swaps": 200,
+   "direct": 0.33,
+   "chain": 0.335,
+   "both": 0.32
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    18,
+    7,
+    15
+   ],
+   "swaps": 199,
+   "direct": 0.39195979899497485,
+   "chain": 0.3969849246231156,
+   "both": 0.35678391959798994
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    18,
+    7,
+    15
+   ],
+   "swaps": 213,
+   "direct": 0.39436619718309857,
+   "chain": 0.40375586854460094,
+   "both": 0.37089201877934275
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "ibm-granite/granite-3.1-2b-base",
+   "layers": [
+    18,
+    6,
+    15
+   ],
+   "swaps": 200,
+   "direct": 0.39,
+   "chain": 0.395,
+   "both": 0.35
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    9,
+    8,
+    7
+   ],
+   "swaps": 253,
+   "direct": 0.4782608695652174,
+   "chain": 0.4901185770750988,
+   "both": 0.4426877470355731
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    9,
+    14,
+    7
+   ],
+   "swaps": 238,
+   "direct": 0.5504201680672269,
+   "chain": 0.5336134453781513,
+   "both": 0.49159663865546216
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    9,
+    4,
+    7
+   ],
+   "swaps": 203,
+   "direct": 0.5320197044334976,
+   "chain": 0.5270935960591133,
+   "both": 0.49261083743842365
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    10,
+    7
+   ],
+   "swaps": 253,
+   "direct": 0.5335968379446641,
+   "chain": 0.4901185770750988,
+   "both": 0.4624505928853755
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    13,
+    7
+   ],
+   "swaps": 263,
+   "direct": 0.5285171102661597,
+   "chain": 0.532319391634981,
+   "both": 0.4866920152091255
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    4,
+    7
+   ],
+   "swaps": 218,
+   "direct": 0.5045871559633027,
+   "chain": 0.46788990825688076,
+   "both": 0.44495412844036697
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    33,
+    7,
+    7
+   ],
+   "swaps": 238,
+   "direct": 0.4789915966386555,
+   "chain": 0.4327731092436975,
+   "both": 0.3865546218487395
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    33,
+    7,
+    7
+   ],
+   "swaps": 263,
+   "direct": 0.3574144486692015,
+   "chain": 0.40304182509505704,
+   "both": 0.33460076045627374
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "tiiuae/Falcon3-3B-Base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    33,
+    5,
+    7
+   ],
+   "swaps": 200,
+   "direct": 0.44,
+   "chain": 0.425,
+   "both": 0.385
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    7,
+    6
+   ],
+   "swaps": 203,
+   "direct": 0.4876847290640394,
+   "chain": 0.5073891625615764,
+   "both": 0.4433497536945813
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    7,
+    6
+   ],
+   "swaps": 218,
+   "direct": 0.46788990825688076,
+   "chain": 0.44036697247706424,
+   "both": 0.42660550458715596
+  },
+  {
+   "donor": "tiiuae/Falcon3-3B-Base",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "HuggingFaceTB/SmolLM2-1.7B",
+   "layers": [
+    20,
+    15,
+    6
+   ],
+   "swaps": 200,
+   "direct": 0.495,
+   "chain": 0.48,
+   "both": 0.425
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    12,
+    8,
+    4
+   ],
+   "swaps": 211,
+   "direct": 0.45023696682464454,
+   "chain": 0.44075829383886256,
+   "both": 0.41706161137440756
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    12,
+    14,
+    4
+   ],
+   "swaps": 199,
+   "direct": 0.5175879396984925,
+   "chain": 0.4824120603015075,
+   "both": 0.4623115577889447
+  },
+  {
+   "donor": "Qwen/Qwen2.5-1.5B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    12,
+    7,
+    4
+   ],
+   "swaps": 203,
+   "direct": 0.5073891625615764,
+   "chain": 0.4975369458128079,
+   "both": 0.4630541871921182
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    8,
+    10,
+    4
+   ],
+   "swaps": 211,
+   "direct": 0.4597156398104265,
+   "chain": 0.4597156398104265,
+   "both": 0.41232227488151657
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    8,
+    13,
+    4
+   ],
+   "swaps": 213,
+   "direct": 0.4835680751173709,
+   "chain": 0.4647887323943662,
+   "both": 0.431924882629108
+  },
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    8,
+    7,
+    4
+   ],
+   "swaps": 218,
+   "direct": 0.43577981651376146,
+   "chain": 0.43577981651376146,
+   "both": 0.4036697247706422
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    11,
+    7,
+    5
+   ],
+   "swaps": 199,
+   "direct": 0.4623115577889447,
+   "chain": 0.41708542713567837,
+   "both": 0.3869346733668342
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    11,
+    7,
+    5
+   ],
+   "swaps": 213,
+   "direct": 0.4694835680751174,
+   "chain": 0.4647887323943662,
+   "both": 0.431924882629108
+  },
+  {
+   "donor": "ibm-granite/granite-3.1-2b-base",
+   "via": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    11,
+    7,
+    5
+   ],
+   "swaps": 200,
+   "direct": 0.485,
+   "chain": 0.48,
+   "both": 0.45
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "Qwen/Qwen2.5-1.5B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    4,
+    5,
+    3
+   ],
+   "swaps": 203,
+   "direct": 0.3497536945812808,
+   "chain": 0.32019704433497537,
+   "both": 0.31527093596059114
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "meta-llama/Llama-3.2-3B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    4,
+    10,
+    3
+   ],
+   "swaps": 218,
+   "direct": 0.26605504587155965,
+   "chain": 0.29357798165137616,
+   "both": 0.25688073394495414
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "via": "ibm-granite/granite-3.1-2b-base",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "layers": [
+    4,
+    6,
+    3
+   ],
+   "swaps": 200,
+   "direct": 0.365,
+   "chain": 0.36,
+   "both": 0.335
+  }
+ ],
+ "manifest": {
+  "commit": "8679a31f46a56336d6949035c491c6082e490065",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T19:14:27Z"
+ },
+ "snapshots": {
+  "Qwen/Qwen2.5-1.5B": "8faed761d45a263340a0528343f099c05c9a4323",
+  "meta-llama/Llama-3.2-3B": "13afe5124825b4f3751f836b40dafda64c1ed062",
+  "ibm-granite/granite-3.1-2b-base": "bcf4e33e7debde263041db41869f9cdbeaae3f01",
+  "HuggingFaceTB/SmolLM2-1.7B": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "tiiuae/Falcon3-3B-Base": "092c29e3114ff551bd06b93b85424cdb525d227c"
+ }
+}

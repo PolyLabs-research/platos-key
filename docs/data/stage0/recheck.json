@@ -1,0 +1,74 @@
+{
+ "what": "two pairs scanned a second time and compared with the first, number for number",
+ "pairs": [
+  {
+   "donor": "meta-llama/Llama-3.2-3B",
+   "recipient": "Qwen/Qwen2.5-1.5B",
+   "val_swaps": 310,
+   "same_layers_chosen": true,
+   "first_best": [
+    8,
+    10
+   ],
+   "second_best": [
+    8,
+    10
+   ],
+   "grid": {
+    "cells": 196,
+    "cells_differing": 0,
+    "largest_difference_in_swaps": 0.0
+   },
+   "close_up": {
+    "cells": 9,
+    "cells_differing": 0,
+    "largest_difference_in_swaps": 0.0
+   },
+   "self_swap_layers_differing": 0,
+   "self_swap_largest_difference_in_swaps": 0.0,
+   "commits": [
+    "8e04575",
+    "8679a31"
+   ]
+  },
+  {
+   "donor": "HuggingFaceTB/SmolLM2-1.7B",
+   "recipient": "tiiuae/Falcon3-3B-Base",
+   "val_swaps": 234,
+   "same_layers_chosen": true,
+   "first_best": [
+    4,
+    3
+   ],
+   "second_best": [
+    4,
+    3
+   ],
+   "grid": {
+    "cells": 132,
+    "cells_differing": 0,
+    "largest_difference_in_swaps": 0.0
+   },
+   "close_up": {
+    "cells": 9,
+    "cells_differing": 0,
+    "largest_difference_in_swaps": 0.0
+   },
+   "self_swap_layers_differing": 0,
+   "self_swap_largest_difference_in_swaps": 0.0,
+   "commits": [
+    "914f8c8",
+    "8679a31"
+   ]
+  }
+ ],
+ "manifest": {
+  "commit": "8679a31f46a56336d6949035c491c6082e490065",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T19:14:24Z"
+ }
+}

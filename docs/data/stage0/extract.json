@@ -1,0 +1,715 @@
+{
+ "models": {
+  "Qwen/Qwen2.5-1.5B": {
+   "snapshot": "8faed761d45a263340a0528343f099c05c9a4323",
+   "layers": 28,
+   "width": 1536,
+   "unusable": 0,
+   "recalled": {
+    "train": 2669,
+    "val": 380,
+    "test": 750
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     19,
+     27
+    ],
+    "company_ceo": [
+     56,
+     298
+    ],
+    "company_hq": [
+     258,
+     673
+    ],
+    "country_capital_city": [
+     22,
+     24
+    ],
+    "country_currency": [
+     3,
+     30
+    ],
+    "country_language": [
+     24,
+     24
+    ],
+    "country_largest_city": [
+     22,
+     24
+    ],
+    "food_from_country": [
+     21,
+     30
+    ],
+    "landmark_in_country": [
+     478,
+     835
+    ],
+    "landmark_on_continent": [
+     497,
+     945
+    ],
+    "person_band_lead_singer": [
+     17,
+     21
+    ],
+    "person_father": [
+     124,
+     991
+    ],
+    "person_mother": [
+     130,
+     994
+    ],
+    "person_native_language": [
+     758,
+     918
+    ],
+    "person_occupation": [
+     48,
+     821
+    ],
+    "person_plays_instrument": [
+     255,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     351,
+     952
+    ],
+    "person_plays_pro_sport": [
+     156,
+     318
+    ],
+    "person_university": [
+     9,
+     91
+    ],
+    "pokemon_evolutions": [
+     12,
+     44
+    ],
+    "presidents_birth_year": [
+     6,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     305,
+     494
+    ],
+    "star_constellation": [
+     178,
+     362
+    ],
+    "superhero_archnemesis": [
+     4,
+     96
+    ],
+    "superhero_person": [
+     27,
+     90
+    ]
+   }
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "snapshot": "13afe5124825b4f3751f836b40dafda64c1ed062",
+   "layers": 28,
+   "width": 3072,
+   "unusable": 0,
+   "recalled": {
+    "train": 3508,
+    "val": 524,
+    "test": 1002
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     26,
+     27
+    ],
+    "company_ceo": [
+     153,
+     298
+    ],
+    "company_hq": [
+     415,
+     673
+    ],
+    "country_capital_city": [
+     24,
+     24
+    ],
+    "country_currency": [
+     6,
+     30
+    ],
+    "country_language": [
+     24,
+     24
+    ],
+    "country_largest_city": [
+     24,
+     24
+    ],
+    "food_from_country": [
+     26,
+     30
+    ],
+    "landmark_in_country": [
+     628,
+     835
+    ],
+    "landmark_on_continent": [
+     540,
+     945
+    ],
+    "person_band_lead_singer": [
+     20,
+     21
+    ],
+    "person_father": [
+     381,
+     991
+    ],
+    "person_mother": [
+     339,
+     994
+    ],
+    "person_native_language": [
+     794,
+     918
+    ],
+    "person_occupation": [
+     91,
+     821
+    ],
+    "person_plays_instrument": [
+     350,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     253,
+     952
+    ],
+    "person_plays_pro_sport": [
+     196,
+     318
+    ],
+    "person_university": [
+     19,
+     91
+    ],
+    "pokemon_evolutions": [
+     33,
+     44
+    ],
+    "presidents_birth_year": [
+     3,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     343,
+     494
+    ],
+    "star_constellation": [
+     271,
+     362
+    ],
+    "superhero_archnemesis": [
+     10,
+     96
+    ],
+    "superhero_person": [
+     46,
+     90
+    ]
+   }
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "snapshot": "bcf4e33e7debde263041db41869f9cdbeaae3f01",
+   "layers": 40,
+   "width": 2048,
+   "unusable": 0,
+   "recalled": {
+    "train": 2902,
+    "val": 425,
+    "test": 817
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     22,
+     27
+    ],
+    "company_ceo": [
+     114,
+     298
+    ],
+    "company_hq": [
+     350,
+     673
+    ],
+    "country_capital_city": [
+     24,
+     24
+    ],
+    "country_currency": [
+     10,
+     30
+    ],
+    "country_language": [
+     24,
+     24
+    ],
+    "country_largest_city": [
+     23,
+     24
+    ],
+    "food_from_country": [
+     26,
+     30
+    ],
+    "landmark_in_country": [
+     425,
+     835
+    ],
+    "landmark_on_continent": [
+     426,
+     945
+    ],
+    "person_band_lead_singer": [
+     20,
+     21
+    ],
+    "person_father": [
+     253,
+     991
+    ],
+    "person_mother": [
+     246,
+     994
+    ],
+    "person_native_language": [
+     779,
+     918
+    ],
+    "person_occupation": [
+     82,
+     821
+    ],
+    "person_plays_instrument": [
+     117,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     279,
+     952
+    ],
+    "person_plays_pro_sport": [
+     225,
+     318
+    ],
+    "person_university": [
+     10,
+     91
+    ],
+    "pokemon_evolutions": [
+     27,
+     44
+    ],
+    "presidents_birth_year": [
+     5,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     360,
+     494
+    ],
+    "star_constellation": [
+     223,
+     362
+    ],
+    "superhero_archnemesis": [
+     14,
+     96
+    ],
+    "superhero_person": [
+     41,
+     90
+    ]
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "snapshot": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+   "layers": 24,
+   "width": 2048,
+   "unusable": 0,
+   "recalled": {
+    "train": 2497,
+    "val": 376,
+    "test": 722
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     19,
+     27
+    ],
+    "company_ceo": [
+     46,
+     298
+    ],
+    "company_hq": [
+     285,
+     673
+    ],
+    "country_capital_city": [
+     24,
+     24
+    ],
+    "country_currency": [
+     4,
+     30
+    ],
+    "country_language": [
+     24,
+     24
+    ],
+    "country_largest_city": [
+     23,
+     24
+    ],
+    "food_from_country": [
+     22,
+     30
+    ],
+    "landmark_in_country": [
+     299,
+     835
+    ],
+    "landmark_on_continent": [
+     523,
+     945
+    ],
+    "person_band_lead_singer": [
+     18,
+     21
+    ],
+    "person_father": [
+     254,
+     991
+    ],
+    "person_mother": [
+     217,
+     994
+    ],
+    "person_native_language": [
+     678,
+     918
+    ],
+    "person_occupation": [
+     65,
+     821
+    ],
+    "person_plays_instrument": [
+     188,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     139,
+     952
+    ],
+    "person_plays_pro_sport": [
+     163,
+     318
+    ],
+    "person_university": [
+     6,
+     91
+    ],
+    "pokemon_evolutions": [
+     24,
+     44
+    ],
+    "presidents_birth_year": [
+     5,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     290,
+     494
+    ],
+    "star_constellation": [
+     249,
+     362
+    ],
+    "superhero_archnemesis": [
+     10,
+     96
+    ],
+    "superhero_person": [
+     1,
+     90
+    ]
+   }
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "snapshot": "092c29e3114ff551bd06b93b85424cdb525d227c",
+   "layers": 22,
+   "width": 3072,
+   "unusable": 0,
+   "recalled": {
+    "train": 2095,
+    "val": 287,
+    "test": 591
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     19,
+     27
+    ],
+    "company_ceo": [
+     31,
+     298
+    ],
+    "company_hq": [
+     179,
+     673
+    ],
+    "country_capital_city": [
+     21,
+     24
+    ],
+    "country_currency": [
+     1,
+     30
+    ],
+    "country_language": [
+     24,
+     24
+    ],
+    "country_largest_city": [
+     24,
+     24
+    ],
+    "food_from_country": [
+     21,
+     30
+    ],
+    "landmark_in_country": [
+     299,
+     835
+    ],
+    "landmark_on_continent": [
+     410,
+     945
+    ],
+    "person_band_lead_singer": [
+     4,
+     21
+    ],
+    "person_father": [
+     144,
+     991
+    ],
+    "person_mother": [
+     104,
+     994
+    ],
+    "person_native_language": [
+     755,
+     918
+    ],
+    "person_occupation": [
+     40,
+     821
+    ],
+    "person_plays_instrument": [
+     237,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     31,
+     952
+    ],
+    "person_plays_pro_sport": [
+     141,
+     318
+    ],
+    "person_university": [
+     4,
+     91
+    ],
+    "pokemon_evolutions": [
+     4,
+     44
+    ],
+    "presidents_birth_year": [
+     8,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     249,
+     494
+    ],
+    "star_constellation": [
+     179,
+     362
+    ],
+    "superhero_archnemesis": [
+     2,
+     96
+    ],
+    "superhero_person": [
+     23,
+     90
+    ]
+   }
+  },
+  "Qwen/Qwen2.5-0.5B": {
+   "snapshot": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+   "layers": 24,
+   "width": 896,
+   "unusable": 0,
+   "recalled": {
+    "train": 1719,
+    "val": 234,
+    "test": 487
+   },
+   "recalled_by_relation": {
+    "city_in_country": [
+     19,
+     27
+    ],
+    "company_ceo": [
+     16,
+     298
+    ],
+    "company_hq": [
+     152,
+     673
+    ],
+    "country_capital_city": [
+     23,
+     24
+    ],
+    "country_currency": [
+     6,
+     30
+    ],
+    "country_language": [
+     23,
+     24
+    ],
+    "country_largest_city": [
+     21,
+     24
+    ],
+    "food_from_country": [
+     15,
+     30
+    ],
+    "landmark_in_country": [
+     257,
+     835
+    ],
+    "landmark_on_continent": [
+     311,
+     945
+    ],
+    "person_band_lead_singer": [
+     1,
+     21
+    ],
+    "person_father": [
+     110,
+     991
+    ],
+    "person_mother": [
+     85,
+     994
+    ],
+    "person_native_language": [
+     679,
+     918
+    ],
+    "person_occupation": [
+     19,
+     821
+    ],
+    "person_plays_instrument": [
+     239,
+     507
+    ],
+    "person_plays_position_in_sport": [
+     89,
+     952
+    ],
+    "person_plays_pro_sport": [
+     88,
+     318
+    ],
+    "person_university": [
+     2,
+     91
+    ],
+    "pokemon_evolutions": [
+     10,
+     44
+    ],
+    "presidents_birth_year": [
+     14,
+     18
+    ],
+    "presidents_election_year": [
+     19,
+     19
+    ],
+    "product_by_company": [
+     234,
+     494
+    ],
+    "star_constellation": [
+     0,
+     362
+    ],
+    "superhero_archnemesis": [
+     0,
+     96
+    ],
+    "superhero_person": [
+     8,
+     90
+    ]
+   }
+  }
+ },
+ "manifest": {
+  "commit": "a52ec534e4d242a7a0d8d3c59ced2cfb20a85089",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-02T12:38:50Z"
+ }
+}
