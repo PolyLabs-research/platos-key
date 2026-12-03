@@ -1,0 +1,174 @@
+{
+ "models": {
+  "Qwen/Qwen2.5-1.5B": {
+   "tuned": "Qwen/Qwen2.5-1.5B-Instruct",
+   "snapshot": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
+   "tokenizers_agree_on": [
+    483,
+    483
+   ],
+   "chat_subject_not_found": 0,
+   "recalled": {
+    "base": 3799,
+    "tuned": 3598,
+    "both": 3355,
+    "base_only": 444,
+    "tuned_only": 243
+   }
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "tuned": "meta-llama/Llama-3.2-3B-Instruct",
+   "snapshot": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+   "layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
+   "tokenizers_agree_on": [
+    483,
+    483
+   ],
+   "chat_subject_not_found": 0,
+   "recalled": {
+    "base": 5034,
+    "tuned": 4619,
+    "both": 3734,
+    "base_only": 1300,
+    "tuned_only": 885
+   }
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "tuned": "ibm-granite/granite-3.1-2b-instruct",
+   "snapshot": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+   "layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38
+   ],
+   "tokenizers_agree_on": [
+    483,
+    483
+   ],
+   "chat_subject_not_found": 0,
+   "recalled": {
+    "base": 4144,
+    "tuned": 3594,
+    "both": 2959,
+    "base_only": 1185,
+    "tuned_only": 635
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "tuned": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "snapshot": "31b70e2e869a7173562077fd711b654946d38674",
+   "layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22
+   ],
+   "tokenizers_agree_on": [
+    483,
+    483
+   ],
+   "chat_subject_not_found": 0,
+   "recalled": {
+    "base": 3595,
+    "tuned": 3562,
+    "both": 2873,
+    "base_only": 722,
+    "tuned_only": 689
+   }
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "tuned": "tiiuae/Falcon3-3B-Instruct",
+   "snapshot": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+   "layers": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+   ],
+   "tokenizers_agree_on": [
+    483,
+    483
+   ],
+   "chat_subject_not_found": 0,
+   "recalled": {
+    "base": 2973,
+    "tuned": 2250,
+    "both": 1977,
+    "base_only": 996,
+    "tuned_only": 273
+   }
+  }
+ },
+ "manifest": {
+  "commit": "5a89d4ea26716ba8025f797602c6d2878bf55128",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-03T16:12:19Z"
+ }
+}
