@@ -387,6 +387,7 @@ def summary(res: dict) -> dict:
     out = {}
     w = lambda r: str(r["write_layer"])
     out["lookup_no_map_at_write_layer"] = med(r["moved"][w(r)]["lookup_no_map"] for r in rows)
+    out["lookup_no_map_at_write_layer_lowest"] = min(r["moved"][w(r)]["lookup_no_map"] for r in rows)
     out["lookup_no_map_lowest_any_layer"] = min(min(v["lookup_no_map"] for v in r["moved"].values()) for r in rows)
     out["cosine_from_mean_at_write_layer"] = med(r["moved"][w(r)]["cosine_from_mean"] for r in rows)
     out["cosine_from_mean_last_layer_kept"] = med(r["moved"][max(r["moved"], key=int)]["cosine_from_mean"] for r in rows)
@@ -401,7 +402,11 @@ def summary(res: dict) -> dict:
                                        for r in rows if r[side]["changed"]["facts"]) / tot) if tot else float("nan")
         out[f"{side}_brought_back_at_write_layer"] = pooled("brought_back")
         out[f"{side}_by_another_facts_key"] = pooled("by_another_facts_key")
+        out[f"{side}_brought_back_minus_control"] = out[f"{side}_brought_back_at_write_layer"] - out[f"{side}_by_another_facts_key"]
         out[f"{side}_kept"] = med(r[side]["changed"]["at_write_layer"]["kept"] for r in rows)
+    falcon = res["pairs"]["tiiuae/Falcon3-3B-Base"]
+    out["falcon_tuned_reads_base_key_minus_own"] = falcon["into_tuned"]["other_no_map"] - falcon["into_tuned"]["own"]
+    out["falcon_base_reads_tuned_key_over_own"] = falcon["into_base"]["other_no_map"] / falcon["into_base"]["own"]
     fam = [v for r in rows for v in r["into_tuned"]["from_other_families"].values()]
     out["other_families_own_rotation"] = med(v["own_rotation"] for v in fam)
     out["other_families_base_rotation"] = med(v["base_rotation"] for v in fam)

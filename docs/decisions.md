@@ -451,3 +451,60 @@ layer, so this is still a lead. It is the question stage 5 is for.
 
 Also: a recipient's own key sent into the shared space and back out loses some (0.429 against
 0.464), so 512 dimensions do not hold all that a key says.
+
+## D10. Stage 3a's look: a base model beside its chat-tuned version (2026-12-03)
+
+Five pairs: each base model and the chat-tuned model made from it. Both read the same
+tokens (the base's tokenizer; the two agreed on every prompt checked). No rotation is
+involved unless said. A look on validation facts; the facts whose recall changed are taken
+from training and validation facts together, since nothing is fitted to them.
+
+On bare prompts, tuning changed what is recalled a good deal (of 9,646 facts):
+
+| | base | tuned | both | base only | tuned only |
+|---|---|---|---|---|---|
+| Qwen2.5-1.5B | 3,799 | 3,598 | 3,355 | 444 | 243 |
+| Llama-3.2-3B | 5,034 | 4,619 | 3,734 | 1,300 | 885 |
+| Granite-3.1-2B | 4,144 | 3,594 | 2,959 | 1,185 | 635 |
+| SmolLM2-1.7B | 3,595 | 3,562 | 2,873 | 722 | 689 |
+| Falcon3-3B | 2,973 | 2,250 | 1,977 | 996 | 273 |
+
+What the look found, at each model's write layer:
+
+| | Qwen | Llama | Granite | SmolLM2 | Falcon |
+|---|---|---|---|---|---|
+| likeness of the two models' keys (cosine from the mean key) | 0.99 | 0.84 | 0.83 | 0.96 | 0.83 |
+| lookup of one's key among the other's, no map | 1.00 | 1.00 | 0.95 | 1.00 | 0.99 |
+| swaps into the TUNED model: its own key | 0.55 | 0.55 | 0.46 | 0.47 | 0.46 |
+| ... the base's key, no map | 0.56 | 0.55 | 0.50 | 0.45 | 0.61 |
+| swaps into the BASE model: its own key | 0.57 | 0.57 | 0.44 | 0.40 | 0.53 |
+| ... the tuned model's key, no map | 0.55 | 0.55 | 0.41 | 0.38 | 0.31 |
+| facts lost in tuning (count) | 357 | 1,056 | 948 | 565 | 800 |
+| ... brought back by the base's key | 0.19 | 0.22 | 0.28 | 0.26 | 0.30 |
+| ... by another fact's key (control) | 0.08 | 0.04 | 0.04 | 0.08 | 0.06 |
+| facts gained in tuning (count) | 197 | 698 | 505 | 550 | 207 |
+| ... carried to the base by the tuned key | 0.18 | 0.13 | 0.19 | 0.14 | 0.17 |
+| lookup inside the chat format, against the base's bare key | 1.00 | 1.00 | 0.99 | 0.98 | 0.99 |
+
+- **Tuning moves the keys, by different amounts, without making subjects harder to find.**
+  Qwen's hardly move; Llama's, Granite's and Falcon's move a lot (and more with depth: 0.60
+  to 0.68 by the late layers). Lookup with no map stays at 0.95 to 1.00.
+- **A tuned model still reads its base's key as well as its own.** Median 1.01 of its own,
+  lowest 0.97.
+- **Falcon is the exception, and in a telling way.** In tuned Falcon the BASE model's key
+  works better than the tuned model's own (0.61 against 0.46), and in base Falcon the tuned
+  model's key works badly (0.31 against 0.53). Tuning made Falcon's keys worse as keys.
+- **About a quarter of what tuning lost comes back with the base's key** (25% of 3,726 facts,
+  against 5.5% for another fact's key). For those facts the loss is in how the key is formed,
+  below the write layer; for the rest it is above. In the other direction 15.5% of 2,157.
+  Replacing the key on facts both recall keeps the answer 97% of the time.
+- **The base's rotation into the shared space serves the tuned model unchanged**: lookup
+  against other families 0.892 against the base's 0.906; swaps from other families' donors
+  0.48 with the base's rotation, 0.44 with a rotation fitted for the tuned model afresh.
+- **The chat format does not move the subject's key**: a key taken inside the tuned model's
+  chat template finds the base's bare-prompt key 99% of the time.
+
+A fault found by the smoke test and mended before the look: the control for "brought back"
+first allowed another fact with the SAME answer, which brings an answer back by coincidence
+(it read 0.24 to 0.30, above the real figure). It now takes a fact with a different answer.
+By-layer work is done on every fourth layer: the full set took hours on a shared machine.

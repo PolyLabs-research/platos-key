@@ -1,0 +1,19 @@
+{
+ "lookup_no_map_at_write_layer": [0.97, null],
+ "lookup_no_map_at_write_layer_lowest": [0.88, null],
+ "into_tuned_other_over_own": [0.93, null],
+ "into_tuned_other_over_own_lowest": [0.85, null],
+ "falcon_tuned_reads_base_key_minus_own": [0.05, null],
+ "falcon_base_reads_tuned_key_over_own": [null, 0.75],
+ "into_base_other_over_own": [0.88, null],
+ "into_tuned_brought_back_at_write_layer": [0.17, 0.33],
+ "into_tuned_brought_back_minus_control": [0.10, null],
+ "into_base_brought_back_at_write_layer": [0.08, 0.23],
+ "into_base_brought_back_minus_control": [0.05, null],
+ "into_tuned_kept": [0.95, null],
+ "into_base_kept": [0.95, null],
+ "shared_lookup_base_rotation_over_base": [0.96, null],
+ "other_families_base_over_own_rotation": [0.95, null],
+ "other_families_base_rotation": [0.40, 0.55],
+ "chat_among_base_bare_at_write_layer": [0.95, null]
+}
