@@ -28,12 +28,21 @@ Agreed with Michael on 2026-12-02 (D1). Each stage ends with a short report and 
 - **Stage 1. The map.** For every pair of layers: likeness by several measures (how well a
   rotation fits held-out keys, CKA, mutual nearest neighbours) beside transfer accuracy. By
   subspace size and by kind of fact. Where do the measures agree with transfer and where not?
-- **Stage 2. Pointer or fact?** Teach one model made-up facts, transplant its states for the
+- **Stage 2. The shared space.** (Order changed on 2026-12-03, D7.) One space for all the
+  models, a rotation into it for each, in place of a rotation for every pair. Lookup and
+  swaps through it against pair by pair; a real model as the hub against a made-up middle;
+  a model added to a space built without it; the average of several donors' keys against
+  one donor's.
+- **Stage 3. Fresh facts.** A second, more varied set of facts from another source, and a
+  registered test of lookup on it. Stage 0's facts are one public set with an odd mix.
+- **Stage 4. Pointer or fact?** Teach one model made-up facts, transplant its states for the
   made-up subjects, and see whether the recipient gives the made-up answers. By layer.
-- **Stage 3. A central model.** One shared space for all models (one rotation each) against
-  rotations pair by pair. The average of several donors' states against the best single
-  donor. The facts a model holds but fails to recall. Last, and only if the earlier parts
-  show something to gain: writing the change into a model's weights.
+- **Stage 5. A central model.** The facts a model holds but fails to recall. Last, and only
+  if the earlier parts show something to gain: writing the change into a model's weights.
+
+A question raised on the way (2026-12-02): could this become a search engine for the
+internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next
+two pieces (a shared index, and a test on facts that did not shape it).
 
 ## Rules kept
 

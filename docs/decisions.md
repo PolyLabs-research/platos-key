@@ -338,3 +338,17 @@ facts are one public set with an odd mix.
 - The grid's likeness and lookup figures use the 512-component rotation, as stage 0's grid did.
 - Lookup is scored by subject.
 - The second prompt for a relation is the best of its other candidates by stage 0's count.
+
+## D7. Stages 0 and 1 stand; the repository goes to GitHub; the order of what is next (2026-12-03)
+
+I reported stages 0 and 1 and put three questions. Michael's answer: "They stand, push,
+agree on your other points."
+
+- **Stages 0 and 1 stand** as written (D5, D6).
+- **Pushed** to a new PRIVATE repository on his own account, `tripptytrip/platos-key`. He
+  did not name the account or say public or private; private on his own account is how the
+  microwave-background and collider repositories started, and it is the choice that is easy
+  to change. There is no licence file yet: wanted before it is made public.
+- **Next, in this order** (`docs/plan.md`, renumbered): stage 2 the shared space; stage 3 a
+  fresh, more varied set of facts with a registered lookup test; stage 4 the planted made-up
+  facts; stage 5 the central model.
