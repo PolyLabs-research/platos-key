@@ -263,9 +263,8 @@ def with_model(kit, lm, enc, base: str, T: TunedStore, fact_list, split: str, in
     ids, mask, cols = ex.host_tensors(lm, enc, hosts)
     want = host.answer_tok[donors]
     out = {"swaps": int(len(donors)), "by_layer": {}}
-    for layer in T.layers:
-        if layer >= host.n_layers:
-            continue
+    some_layers = [l for l in T.layers if l % 4 == 0 or l == write]
+    for layer in some_layers:
         out["by_layer"][str(layer)] = {
             "own": s0.accuracy(lm, ids, mask, cols, layer, host.take(donors, layer), want),
             "other_no_map": s0.accuracy(lm, ids, mask, cols, layer, giver.take(donors, layer), want)}
@@ -286,18 +285,25 @@ def with_model(kit, lm, enc, base: str, T: TunedStore, fact_list, split: str, in
         f_ids, f_mask, f_cols = ex.host_tensors(lm, enc, facts)
         return s0.accuracy(lm, f_ids, f_mask, f_cols, layer, keys, host.answer_tok[facts])
 
-    # a control for "any disturbance helps": the giver's key for ANOTHER fact of the same relation
+    # A control for "any disturbance brings it back": the giver's key for ANOTHER fact of the
+    # same relation whose answer is a different one. (With the same answer allowed, a key for
+    # another English speaker "brings back" English.) Facts with no such partner are left out.
     by_rel = {}
     for i in pool[giver.recalled[pool]]:
         by_rel.setdefault(fact_list[i].relation, []).append(int(i))
-    other = np.array([rng.choice([j for j in by_rel[fact_list[i].relation] if j != i] or [i]) for i in lost], dtype=np.int64)
-    out["changed"] = {"facts": int(len(lost)), "kept_facts": int(len(kept)), "by_layer": {}}
-    for layer in T.layers:
-        if layer >= host.n_layers:
-            continue
+    partner = {}
+    for i in lost:
+        options = [j for j in by_rel.get(fact_list[i].relation, []) if host.answer_tok[j] != host.answer_tok[i]]
+        if options:
+            partner[int(i)] = int(rng.choice(options))
+    with_partner = np.array(sorted(partner), dtype=np.int64)
+    other = np.array([partner[int(i)] for i in with_partner], dtype=np.int64)
+    out["changed"] = {"facts": int(len(lost)), "facts_with_control": int(len(with_partner)), "kept_facts": int(len(kept)),
+                      "by_layer": {}}
+    for layer in some_layers:
         out["changed"]["by_layer"][str(layer)] = {
             "brought_back": own_prompt(lost, layer, giver.take(lost, layer)),
-            "by_another_facts_key": own_prompt(lost, layer, giver.take(other, layer)) if len(lost) else float("nan"),
+            "by_another_facts_key": own_prompt(with_partner, layer, giver.take(other, layer)),
             "kept": own_prompt(kept, layer, giver.take(kept, layer))}
     out["changed"]["brought_back"] = max(v["brought_back"] for v in out["changed"]["by_layer"].values()) if len(lost) else float("nan")
     out["changed"]["at_write_layer"] = out["changed"]["by_layer"][str(write)]
