@@ -1,0 +1,27 @@
+{
+ "Qwen/Qwen2.5-1.5B": {
+  "write": 6,
+  "read": 12,
+  "look": 14
+ },
+ "meta-llama/Llama-3.2-3B": {
+  "write": 8,
+  "read": 8,
+  "look": 14
+ },
+ "ibm-granite/granite-3.1-2b-base": {
+  "write": 14,
+  "read": 10,
+  "look": 12
+ },
+ "HuggingFaceTB/SmolLM2-1.7B": {
+  "write": 6,
+  "read": 22,
+  "look": 6
+ },
+ "tiiuae/Falcon3-3B-Base": {
+  "write": 4,
+  "read": 20,
+  "look": 16
+ }
+}
