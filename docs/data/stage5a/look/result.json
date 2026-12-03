@@ -1,0 +1,3889 @@
+{
+ "what": "stage 5a's look, on the validation facts",
+ "registered": false,
+ "split": "val",
+ "layers": {
+  "Qwen/Qwen2.5-1.5B": {
+   "write": 6,
+   "read": 12,
+   "look": 14
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "write": 8,
+   "read": 8,
+   "look": 14
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "write": 14,
+   "read": 10,
+   "look": 12
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "write": 6,
+   "read": 22,
+   "look": 6
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "write": 4,
+   "read": 20,
+   "look": 16
+  }
+ },
+ "hub": [
+  "all",
+  512
+ ],
+ "models": {
+  "Qwen/Qwen2.5-1.5B": {
+   "facts": 980,
+   "by_key": {
+    "all": {
+     "own": [
+      379,
+      980
+     ],
+     "own_through": [
+      374,
+      980
+     ],
+     "own_read_through": [
+      379,
+      980
+     ],
+     "crowd": [
+      376,
+      980
+     ],
+     "crowd_and_own": [
+      383,
+      980
+     ],
+     "who_recall": [
+      385,
+      980
+     ],
+     "one|llama3": [
+      376,
+      980
+     ],
+     "one|granite2": [
+      385,
+      980
+     ],
+     "one|smol1.7": [
+      322,
+      980
+     ],
+     "one|falcon3": [
+      306,
+      980
+     ]
+    },
+    "it_gets_wrong": {
+     "own": [
+      0,
+      601
+     ],
+     "own_through": [
+      25,
+      601
+     ],
+     "own_read_through": [
+      31,
+      601
+     ],
+     "crowd": [
+      56,
+      601
+     ],
+     "crowd_and_own": [
+      48,
+      601
+     ],
+     "who_recall": [
+      66,
+      601
+     ],
+     "one|llama3": [
+      57,
+      601
+     ],
+     "one|granite2": [
+      59,
+      601
+     ],
+     "one|smol1.7": [
+      44,
+      601
+     ],
+     "one|falcon3": [
+      40,
+      601
+     ]
+    },
+    "it_gets_right": {
+     "own": [
+      379,
+      379
+     ],
+     "own_through": [
+      349,
+      379
+     ],
+     "own_read_through": [
+      348,
+      379
+     ],
+     "crowd": [
+      320,
+      379
+     ],
+     "crowd_and_own": [
+      335,
+      379
+     ],
+     "who_recall": [
+      319,
+      379
+     ],
+     "one|llama3": [
+      319,
+      379
+     ],
+     "one|granite2": [
+      326,
+      379
+     ],
+     "one|smol1.7": [
+      278,
+      379
+     ],
+     "one|falcon3": [
+      266,
+      379
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "own": [
+      0,
+      336
+     ],
+     "own_through": [
+      4,
+      336
+     ],
+     "own_read_through": [
+      10,
+      336
+     ],
+     "crowd": [
+      16,
+      336
+     ],
+     "crowd_and_own": [
+      14,
+      336
+     ],
+     "who_recall": [
+      16,
+      336
+     ],
+     "one|llama3": [
+      13,
+      336
+     ],
+     "one|granite2": [
+      13,
+      336
+     ],
+     "one|smol1.7": [
+      10,
+      336
+     ],
+     "one|falcon3": [
+      14,
+      336
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "own": [
+      0,
+      130
+     ],
+     "own_through": [
+      7,
+      130
+     ],
+     "own_read_through": [
+      6,
+      130
+     ],
+     "crowd": [
+      15,
+      130
+     ],
+     "crowd_and_own": [
+      14,
+      130
+     ],
+     "who_recall": [
+      24,
+      130
+     ],
+     "one|llama3": [
+      21,
+      130
+     ],
+     "one|granite2": [
+      17,
+      130
+     ],
+     "one|smol1.7": [
+      10,
+      130
+     ],
+     "one|falcon3": [
+      12,
+      130
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "own": [
+      0,
+      78
+     ],
+     "own_through": [
+      5,
+      78
+     ],
+     "own_read_through": [
+      9,
+      78
+     ],
+     "crowd": [
+      12,
+      78
+     ],
+     "crowd_and_own": [
+      10,
+      78
+     ],
+     "who_recall": [
+      16,
+      78
+     ],
+     "one|llama3": [
+      12,
+      78
+     ],
+     "one|granite2": [
+      16,
+      78
+     ],
+     "one|smol1.7": [
+      11,
+      78
+     ],
+     "one|falcon3": [
+      6,
+      78
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "own": [
+      0,
+      39
+     ],
+     "own_through": [
+      2,
+      39
+     ],
+     "own_read_through": [
+      1,
+      39
+     ],
+     "crowd": [
+      5,
+      39
+     ],
+     "crowd_and_own": [
+      2,
+      39
+     ],
+     "who_recall": [
+      2,
+      39
+     ],
+     "one|llama3": [
+      4,
+      39
+     ],
+     "one|granite2": [
+      4,
+      39
+     ],
+     "one|smol1.7": [
+      6,
+      39
+     ],
+     "one|falcon3": [
+      0,
+      39
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "own": [
+      0,
+      18
+     ],
+     "own_through": [
+      7,
+      18
+     ],
+     "own_read_through": [
+      5,
+      18
+     ],
+     "crowd": [
+      8,
+      18
+     ],
+     "crowd_and_own": [
+      8,
+      18
+     ],
+     "who_recall": [
+      8,
+      18
+     ],
+     "one|llama3": [
+      7,
+      18
+     ],
+     "one|granite2": [
+      9,
+      18
+     ],
+     "one|smol1.7": [
+      7,
+      18
+     ],
+     "one|falcon3": [
+      8,
+      18
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "own": [
+      0,
+      265
+     ],
+     "own_through": [
+      21,
+      265
+     ],
+     "own_read_through": [
+      21,
+      265
+     ],
+     "crowd": [
+      40,
+      265
+     ],
+     "crowd_and_own": [
+      34,
+      265
+     ],
+     "who_recall": [
+      50,
+      265
+     ],
+     "one|llama3": [
+      44,
+      265
+     ],
+     "one|granite2": [
+      46,
+      265
+     ],
+     "one|smol1.7": [
+      34,
+      265
+     ],
+     "one|falcon3": [
+      26,
+      265
+     ]
+    },
+    "wrong_but_near": {
+     "own": [
+      0,
+      165
+     ],
+     "own_through": [
+      18,
+      165
+     ],
+     "own_read_through": [
+      22,
+      165
+     ],
+     "crowd": [
+      29,
+      165
+     ],
+     "crowd_and_own": [
+      28,
+      165
+     ],
+     "who_recall": [
+      33,
+      165
+     ],
+     "one|llama3": [
+      25,
+      165
+     ],
+     "one|granite2": [
+      27,
+      165
+     ],
+     "one|smol1.7": [
+      27,
+      165
+     ],
+     "one|falcon3": [
+      23,
+      165
+     ]
+    },
+    "wrong_and_far": {
+     "own": [
+      0,
+      423
+     ],
+     "own_through": [
+      1,
+      423
+     ],
+     "own_read_through": [
+      3,
+      423
+     ],
+     "crowd": [
+      20,
+      423
+     ],
+     "crowd_and_own": [
+      13,
+      423
+     ],
+     "who_recall": [
+      28,
+      423
+     ],
+     "one|llama3": [
+      27,
+      423
+     ],
+     "one|granite2": [
+      25,
+      423
+     ],
+     "one|smol1.7": [
+      12,
+      423
+     ],
+     "one|falcon3": [
+      11,
+      423
+     ]
+    }
+   },
+   "control": {
+    "all": {
+     "control": [
+      165,
+      970
+     ],
+     "crowd": [
+      367,
+      970
+     ]
+    },
+    "it_gets_wrong": {
+     "control": [
+      12,
+      599
+     ],
+     "crowd": [
+      55,
+      599
+     ]
+    },
+    "it_gets_right": {
+     "control": [
+      153,
+      371
+     ],
+     "crowd": [
+      312,
+      371
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "control": [
+      4,
+      335
+     ],
+     "crowd": [
+      16,
+      335
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "control": [
+      1,
+      129
+     ],
+     "crowd": [
+      14,
+      129
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "control": [
+      4,
+      78
+     ],
+     "crowd": [
+      12,
+      78
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "control": [
+      1,
+      39
+     ],
+     "crowd": [
+      5,
+      39
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "control": [
+      2,
+      18
+     ],
+     "crowd": [
+      8,
+      18
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "control": [
+      8,
+      264
+     ],
+     "crowd": [
+      39,
+      264
+     ]
+    },
+    "wrong_but_near": {
+     "control": [
+      8,
+      163
+     ],
+     "crowd": [
+      28,
+      163
+     ]
+    },
+    "wrong_and_far": {
+     "control": [
+      3,
+      423
+     ],
+     "crowd": [
+      20,
+      423
+     ]
+    }
+   },
+   "one_who_recalls_it": [
+    97,
+    475
+   ],
+   "by_relation": {
+    "city_in_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 2,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "company_ceo": {
+     "facts": 31,
+     "own": 5,
+     "crowd": 2,
+     "wrong": 26,
+     "brought_back": 0
+    },
+    "company_hq": {
+     "facts": 67,
+     "own": 34,
+     "crowd": 30,
+     "wrong": 33,
+     "brought_back": 2
+    },
+    "country_capital_city": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_currency": {
+     "facts": 3,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 3,
+     "brought_back": 0
+    },
+    "country_language": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_largest_city": {
+     "facts": 3,
+     "own": 2,
+     "crowd": 2,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "food_from_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "landmark_in_country": {
+     "facts": 84,
+     "own": 49,
+     "crowd": 52,
+     "wrong": 35,
+     "brought_back": 6
+    },
+    "landmark_on_continent": {
+     "facts": 102,
+     "own": 53,
+     "crowd": 57,
+     "wrong": 49,
+     "brought_back": 6
+    },
+    "person_band_lead_singer": {
+     "facts": 3,
+     "own": 2,
+     "crowd": 2,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "person_father": {
+     "facts": 103,
+     "own": 11,
+     "crowd": 11,
+     "wrong": 92,
+     "brought_back": 3
+    },
+    "person_mother": {
+     "facts": 107,
+     "own": 14,
+     "crowd": 8,
+     "wrong": 93,
+     "brought_back": 2
+    },
+    "person_native_language": {
+     "facts": 78,
+     "own": 67,
+     "crowd": 67,
+     "wrong": 11,
+     "brought_back": 5
+    },
+    "person_occupation": {
+     "facts": 87,
+     "own": 6,
+     "crowd": 6,
+     "wrong": 81,
+     "brought_back": 1
+    },
+    "person_plays_instrument": {
+     "facts": 52,
+     "own": 26,
+     "crowd": 23,
+     "wrong": 26,
+     "brought_back": 7
+    },
+    "person_plays_position_in_sport": {
+     "facts": 96,
+     "own": 31,
+     "crowd": 40,
+     "wrong": 65,
+     "brought_back": 17
+    },
+    "person_plays_pro_sport": {
+     "facts": 29,
+     "own": 18,
+     "crowd": 20,
+     "wrong": 11,
+     "brought_back": 2
+    },
+    "person_university": {
+     "facts": 14,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 14,
+     "brought_back": 0
+    },
+    "pokemon_evolutions": {
+     "facts": 5,
+     "own": 2,
+     "crowd": 2,
+     "wrong": 3,
+     "brought_back": 0
+    },
+    "presidents_birth_year": {
+     "facts": 4,
+     "own": 2,
+     "crowd": 3,
+     "wrong": 2,
+     "brought_back": 1
+    },
+    "presidents_election_year": {
+     "facts": 4,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "product_by_company": {
+     "facts": 35,
+     "own": 21,
+     "crowd": 21,
+     "wrong": 14,
+     "brought_back": 2
+    },
+    "star_constellation": {
+     "facts": 42,
+     "own": 18,
+     "crowd": 17,
+     "wrong": 24,
+     "brought_back": 2
+    },
+    "superhero_archnemesis": {
+     "facts": 13,
+     "own": 2,
+     "crowd": 1,
+     "wrong": 11,
+     "brought_back": 0
+    },
+    "superhero_person": {
+     "facts": 10,
+     "own": 4,
+     "crowd": 1,
+     "wrong": 6,
+     "brought_back": 0
+    }
+   }
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "facts": 980,
+   "by_key": {
+    "all": {
+     "own": [
+      523,
+      980
+     ],
+     "own_through": [
+      521,
+      980
+     ],
+     "own_read_through": [
+      521,
+      980
+     ],
+     "crowd": [
+      460,
+      980
+     ],
+     "crowd_and_own": [
+      492,
+      980
+     ],
+     "who_recall": [
+      476,
+      980
+     ],
+     "one|qwen1.5": [
+      440,
+      980
+     ],
+     "one|granite2": [
+      455,
+      980
+     ],
+     "one|smol1.7": [
+      414,
+      980
+     ],
+     "one|falcon3": [
+      423,
+      980
+     ]
+    },
+    "it_gets_wrong": {
+     "own": [
+      0,
+      457
+     ],
+     "own_through": [
+      14,
+      457
+     ],
+     "own_read_through": [
+      14,
+      457
+     ],
+     "crowd": [
+      28,
+      457
+     ],
+     "crowd_and_own": [
+      27,
+      457
+     ],
+     "who_recall": [
+      35,
+      457
+     ],
+     "one|qwen1.5": [
+      23,
+      457
+     ],
+     "one|granite2": [
+      28,
+      457
+     ],
+     "one|smol1.7": [
+      29,
+      457
+     ],
+     "one|falcon3": [
+      35,
+      457
+     ]
+    },
+    "it_gets_right": {
+     "own": [
+      523,
+      523
+     ],
+     "own_through": [
+      507,
+      523
+     ],
+     "own_read_through": [
+      507,
+      523
+     ],
+     "crowd": [
+      432,
+      523
+     ],
+     "crowd_and_own": [
+      465,
+      523
+     ],
+     "who_recall": [
+      441,
+      523
+     ],
+     "one|qwen1.5": [
+      417,
+      523
+     ],
+     "one|granite2": [
+      427,
+      523
+     ],
+     "one|smol1.7": [
+      385,
+      523
+     ],
+     "one|falcon3": [
+      388,
+      523
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "own": [
+      0,
+      337
+     ],
+     "own_through": [
+      5,
+      337
+     ],
+     "own_read_through": [
+      5,
+      337
+     ],
+     "crowd": [
+      12,
+      337
+     ],
+     "crowd_and_own": [
+      13,
+      337
+     ],
+     "who_recall": [
+      12,
+      337
+     ],
+     "one|qwen1.5": [
+      3,
+      337
+     ],
+     "one|granite2": [
+      9,
+      337
+     ],
+     "one|smol1.7": [
+      13,
+      337
+     ],
+     "one|falcon3": [
+      14,
+      337
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "own": [
+      0,
+      76
+     ],
+     "own_through": [
+      1,
+      76
+     ],
+     "own_read_through": [
+      1,
+      76
+     ],
+     "crowd": [
+      4,
+      76
+     ],
+     "crowd_and_own": [
+      3,
+      76
+     ],
+     "who_recall": [
+      11,
+      76
+     ],
+     "one|qwen1.5": [
+      8,
+      76
+     ],
+     "one|granite2": [
+      10,
+      76
+     ],
+     "one|smol1.7": [
+      5,
+      76
+     ],
+     "one|falcon3": [
+      12,
+      76
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "own": [
+      0,
+      23
+     ],
+     "own_through": [
+      3,
+      23
+     ],
+     "own_read_through": [
+      3,
+      23
+     ],
+     "crowd": [
+      3,
+      23
+     ],
+     "crowd_and_own": [
+      3,
+      23
+     ],
+     "who_recall": [
+      4,
+      23
+     ],
+     "one|qwen1.5": [
+      2,
+      23
+     ],
+     "one|granite2": [
+      3,
+      23
+     ],
+     "one|smol1.7": [
+      3,
+      23
+     ],
+     "one|falcon3": [
+      3,
+      23
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "own": [
+      0,
+      10
+     ],
+     "own_through": [
+      0,
+      10
+     ],
+     "own_read_through": [
+      0,
+      10
+     ],
+     "crowd": [
+      3,
+      10
+     ],
+     "crowd_and_own": [
+      2,
+      10
+     ],
+     "who_recall": [
+      2,
+      10
+     ],
+     "one|qwen1.5": [
+      3,
+      10
+     ],
+     "one|granite2": [
+      0,
+      10
+     ],
+     "one|smol1.7": [
+      4,
+      10
+     ],
+     "one|falcon3": [
+      1,
+      10
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "own": [
+      0,
+      11
+     ],
+     "own_through": [
+      5,
+      11
+     ],
+     "own_read_through": [
+      5,
+      11
+     ],
+     "crowd": [
+      6,
+      11
+     ],
+     "crowd_and_own": [
+      6,
+      11
+     ],
+     "who_recall": [
+      6,
+      11
+     ],
+     "one|qwen1.5": [
+      7,
+      11
+     ],
+     "one|granite2": [
+      6,
+      11
+     ],
+     "one|smol1.7": [
+      4,
+      11
+     ],
+     "one|falcon3": [
+      5,
+      11
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "own": [
+      0,
+      120
+     ],
+     "own_through": [
+      9,
+      120
+     ],
+     "own_read_through": [
+      9,
+      120
+     ],
+     "crowd": [
+      16,
+      120
+     ],
+     "crowd_and_own": [
+      14,
+      120
+     ],
+     "who_recall": [
+      23,
+      120
+     ],
+     "one|qwen1.5": [
+      20,
+      120
+     ],
+     "one|granite2": [
+      19,
+      120
+     ],
+     "one|smol1.7": [
+      16,
+      120
+     ],
+     "one|falcon3": [
+      21,
+      120
+     ]
+    },
+    "wrong_but_near": {
+     "own": [
+      0,
+      171
+     ],
+     "own_through": [
+      11,
+      171
+     ],
+     "own_read_through": [
+      11,
+      171
+     ],
+     "crowd": [
+      22,
+      171
+     ],
+     "crowd_and_own": [
+      21,
+      171
+     ],
+     "who_recall": [
+      29,
+      171
+     ],
+     "one|qwen1.5": [
+      19,
+      171
+     ],
+     "one|granite2": [
+      20,
+      171
+     ],
+     "one|smol1.7": [
+      23,
+      171
+     ],
+     "one|falcon3": [
+      30,
+      171
+     ]
+    },
+    "wrong_and_far": {
+     "own": [
+      0,
+      279
+     ],
+     "own_through": [
+      0,
+      279
+     ],
+     "own_read_through": [
+      0,
+      279
+     ],
+     "crowd": [
+      3,
+      279
+     ],
+     "crowd_and_own": [
+      2,
+      279
+     ],
+     "who_recall": [
+      3,
+      279
+     ],
+     "one|qwen1.5": [
+      1,
+      279
+     ],
+     "one|granite2": [
+      4,
+      279
+     ],
+     "one|smol1.7": [
+      3,
+      279
+     ],
+     "one|falcon3": [
+      4,
+      279
+     ]
+    }
+   },
+   "control": {
+    "all": {
+     "control": [
+      173,
+      970
+     ],
+     "crowd": [
+      451,
+      970
+     ]
+    },
+    "it_gets_wrong": {
+     "control": [
+      9,
+      454
+     ],
+     "crowd": [
+      26,
+      454
+     ]
+    },
+    "it_gets_right": {
+     "control": [
+      164,
+      516
+     ],
+     "crowd": [
+      425,
+      516
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "control": [
+      3,
+      336
+     ],
+     "crowd": [
+      11,
+      336
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "control": [
+      1,
+      75
+     ],
+     "crowd": [
+      4,
+      75
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "control": [
+      2,
+      23
+     ],
+     "crowd": [
+      3,
+      23
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "control": [
+      2,
+      10
+     ],
+     "crowd": [
+      3,
+      10
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "control": [
+      1,
+      10
+     ],
+     "crowd": [
+      5,
+      10
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "control": [
+      6,
+      118
+     ],
+     "crowd": [
+      15,
+      118
+     ]
+    },
+    "wrong_but_near": {
+     "control": [
+      9,
+      168
+     ],
+     "crowd": [
+      20,
+      168
+     ]
+    },
+    "wrong_and_far": {
+     "control": [
+      0,
+      279
+     ],
+     "crowd": [
+      3,
+      279
+     ]
+    }
+   },
+   "one_who_recalls_it": [
+    46,
+    196
+   ],
+   "by_relation": {
+    "city_in_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "company_ceo": {
+     "facts": 31,
+     "own": 23,
+     "crowd": 18,
+     "wrong": 8,
+     "brought_back": 0
+    },
+    "company_hq": {
+     "facts": 67,
+     "own": 46,
+     "crowd": 40,
+     "wrong": 21,
+     "brought_back": 1
+    },
+    "country_capital_city": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_currency": {
+     "facts": 3,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 2,
+     "brought_back": 0
+    },
+    "country_language": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_largest_city": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "food_from_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "landmark_in_country": {
+     "facts": 84,
+     "own": 67,
+     "crowd": 60,
+     "wrong": 17,
+     "brought_back": 4
+    },
+    "landmark_on_continent": {
+     "facts": 102,
+     "own": 59,
+     "crowd": 60,
+     "wrong": 43,
+     "brought_back": 3
+    },
+    "person_band_lead_singer": {
+     "facts": 3,
+     "own": 2,
+     "crowd": 2,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "person_father": {
+     "facts": 103,
+     "own": 41,
+     "crowd": 30,
+     "wrong": 62,
+     "brought_back": 3
+    },
+    "person_mother": {
+     "facts": 107,
+     "own": 37,
+     "crowd": 30,
+     "wrong": 70,
+     "brought_back": 3
+    },
+    "person_native_language": {
+     "facts": 78,
+     "own": 68,
+     "crowd": 72,
+     "wrong": 10,
+     "brought_back": 6
+    },
+    "person_occupation": {
+     "facts": 87,
+     "own": 6,
+     "crowd": 3,
+     "wrong": 81,
+     "brought_back": 0
+    },
+    "person_plays_instrument": {
+     "facts": 52,
+     "own": 33,
+     "crowd": 30,
+     "wrong": 19,
+     "brought_back": 4
+    },
+    "person_plays_position_in_sport": {
+     "facts": 96,
+     "own": 25,
+     "crowd": 13,
+     "wrong": 71,
+     "brought_back": 0
+    },
+    "person_plays_pro_sport": {
+     "facts": 29,
+     "own": 24,
+     "crowd": 21,
+     "wrong": 5,
+     "brought_back": 1
+    },
+    "person_university": {
+     "facts": 14,
+     "own": 3,
+     "crowd": 1,
+     "wrong": 11,
+     "brought_back": 0
+    },
+    "pokemon_evolutions": {
+     "facts": 5,
+     "own": 5,
+     "crowd": 2,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "presidents_birth_year": {
+     "facts": 4,
+     "own": 1,
+     "crowd": 3,
+     "wrong": 3,
+     "brought_back": 2
+    },
+    "presidents_election_year": {
+     "facts": 4,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "product_by_company": {
+     "facts": 35,
+     "own": 25,
+     "crowd": 22,
+     "wrong": 10,
+     "brought_back": 1
+    },
+    "star_constellation": {
+     "facts": 42,
+     "own": 35,
+     "crowd": 32,
+     "wrong": 7,
+     "brought_back": 0
+    },
+    "superhero_archnemesis": {
+     "facts": 13,
+     "own": 3,
+     "crowd": 1,
+     "wrong": 10,
+     "brought_back": 0
+    },
+    "superhero_person": {
+     "facts": 10,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 6,
+     "brought_back": 0
+    }
+   }
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "facts": 980,
+   "by_key": {
+    "all": {
+     "own": [
+      420,
+      980
+     ],
+     "own_through": [
+      423,
+      980
+     ],
+     "own_read_through": [
+      413,
+      980
+     ],
+     "crowd": [
+      388,
+      980
+     ],
+     "crowd_and_own": [
+      408,
+      980
+     ],
+     "who_recall": [
+      413,
+      980
+     ],
+     "one|qwen1.5": [
+      373,
+      980
+     ],
+     "one|llama3": [
+      418,
+      980
+     ],
+     "one|smol1.7": [
+      349,
+      980
+     ],
+     "one|falcon3": [
+      342,
+      980
+     ]
+    },
+    "it_gets_wrong": {
+     "own": [
+      0,
+      560
+     ],
+     "own_through": [
+      12,
+      560
+     ],
+     "own_read_through": [
+      18,
+      560
+     ],
+     "crowd": [
+      32,
+      560
+     ],
+     "crowd_and_own": [
+      34,
+      560
+     ],
+     "who_recall": [
+      43,
+      560
+     ],
+     "one|qwen1.5": [
+      29,
+      560
+     ],
+     "one|llama3": [
+      46,
+      560
+     ],
+     "one|smol1.7": [
+      29,
+      560
+     ],
+     "one|falcon3": [
+      28,
+      560
+     ]
+    },
+    "it_gets_right": {
+     "own": [
+      420,
+      420
+     ],
+     "own_through": [
+      411,
+      420
+     ],
+     "own_read_through": [
+      395,
+      420
+     ],
+     "crowd": [
+      356,
+      420
+     ],
+     "crowd_and_own": [
+      374,
+      420
+     ],
+     "who_recall": [
+      370,
+      420
+     ],
+     "one|qwen1.5": [
+      344,
+      420
+     ],
+     "one|llama3": [
+      372,
+      420
+     ],
+     "one|smol1.7": [
+      320,
+      420
+     ],
+     "one|falcon3": [
+      314,
+      420
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "own": [
+      0,
+      336
+     ],
+     "own_through": [
+      2,
+      336
+     ],
+     "own_read_through": [
+      4,
+      336
+     ],
+     "crowd": [
+      5,
+      336
+     ],
+     "crowd_and_own": [
+      8,
+      336
+     ],
+     "who_recall": [
+      5,
+      336
+     ],
+     "one|qwen1.5": [
+      4,
+      336
+     ],
+     "one|llama3": [
+      6,
+      336
+     ],
+     "one|smol1.7": [
+      5,
+      336
+     ],
+     "one|falcon3": [
+      7,
+      336
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "own": [
+      0,
+      132
+     ],
+     "own_through": [
+      5,
+      132
+     ],
+     "own_read_through": [
+      5,
+      132
+     ],
+     "crowd": [
+      6,
+      132
+     ],
+     "crowd_and_own": [
+      6,
+      132
+     ],
+     "who_recall": [
+      14,
+      132
+     ],
+     "one|qwen1.5": [
+      7,
+      132
+     ],
+     "one|llama3": [
+      13,
+      132
+     ],
+     "one|smol1.7": [
+      5,
+      132
+     ],
+     "one|falcon3": [
+      7,
+      132
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "own": [
+      0,
+      43
+     ],
+     "own_through": [
+      3,
+      43
+     ],
+     "own_read_through": [
+      7,
+      43
+     ],
+     "crowd": [
+      8,
+      43
+     ],
+     "crowd_and_own": [
+      8,
+      43
+     ],
+     "who_recall": [
+      10,
+      43
+     ],
+     "one|qwen1.5": [
+      6,
+      43
+     ],
+     "one|llama3": [
+      10,
+      43
+     ],
+     "one|smol1.7": [
+      5,
+      43
+     ],
+     "one|falcon3": [
+      3,
+      43
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "own": [
+      0,
+      31
+     ],
+     "own_through": [
+      2,
+      31
+     ],
+     "own_read_through": [
+      2,
+      31
+     ],
+     "crowd": [
+      8,
+      31
+     ],
+     "crowd_and_own": [
+      7,
+      31
+     ],
+     "who_recall": [
+      9,
+      31
+     ],
+     "one|qwen1.5": [
+      8,
+      31
+     ],
+     "one|llama3": [
+      10,
+      31
+     ],
+     "one|smol1.7": [
+      9,
+      31
+     ],
+     "one|falcon3": [
+      7,
+      31
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "own": [
+      0,
+      18
+     ],
+     "own_through": [
+      0,
+      18
+     ],
+     "own_read_through": [
+      0,
+      18
+     ],
+     "crowd": [
+      5,
+      18
+     ],
+     "crowd_and_own": [
+      5,
+      18
+     ],
+     "who_recall": [
+      5,
+      18
+     ],
+     "one|qwen1.5": [
+      4,
+      18
+     ],
+     "one|llama3": [
+      7,
+      18
+     ],
+     "one|smol1.7": [
+      5,
+      18
+     ],
+     "one|falcon3": [
+      4,
+      18
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "own": [
+      0,
+      224
+     ],
+     "own_through": [
+      10,
+      224
+     ],
+     "own_read_through": [
+      14,
+      224
+     ],
+     "crowd": [
+      27,
+      224
+     ],
+     "crowd_and_own": [
+      26,
+      224
+     ],
+     "who_recall": [
+      38,
+      224
+     ],
+     "one|qwen1.5": [
+      25,
+      224
+     ],
+     "one|llama3": [
+      40,
+      224
+     ],
+     "one|smol1.7": [
+      24,
+      224
+     ],
+     "one|falcon3": [
+      21,
+      224
+     ]
+    },
+    "wrong_but_near": {
+     "own": [
+      0,
+      208
+     ],
+     "own_through": [
+      5,
+      208
+     ],
+     "own_read_through": [
+      12,
+      208
+     ],
+     "crowd": [
+      24,
+      208
+     ],
+     "crowd_and_own": [
+      25,
+      208
+     ],
+     "who_recall": [
+      29,
+      208
+     ],
+     "one|qwen1.5": [
+      20,
+      208
+     ],
+     "one|llama3": [
+      31,
+      208
+     ],
+     "one|smol1.7": [
+      22,
+      208
+     ],
+     "one|falcon3": [
+      21,
+      208
+     ]
+    },
+    "wrong_and_far": {
+     "own": [
+      0,
+      337
+     ],
+     "own_through": [
+      0,
+      337
+     ],
+     "own_read_through": [
+      0,
+      337
+     ],
+     "crowd": [
+      1,
+      337
+     ],
+     "crowd_and_own": [
+      1,
+      337
+     ],
+     "who_recall": [
+      5,
+      337
+     ],
+     "one|qwen1.5": [
+      3,
+      337
+     ],
+     "one|llama3": [
+      8,
+      337
+     ],
+     "one|smol1.7": [
+      1,
+      337
+     ],
+     "one|falcon3": [
+      1,
+      337
+     ]
+    }
+   },
+   "control": {
+    "all": {
+     "control": [
+      177,
+      970
+     ],
+     "crowd": [
+      380,
+      970
+     ]
+    },
+    "it_gets_wrong": {
+     "control": [
+      12,
+      558
+     ],
+     "crowd": [
+      32,
+      558
+     ]
+    },
+    "it_gets_right": {
+     "control": [
+      165,
+      412
+     ],
+     "crowd": [
+      348,
+      412
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "control": [
+      2,
+      335
+     ],
+     "crowd": [
+      5,
+      335
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "control": [
+      5,
+      131
+     ],
+     "crowd": [
+      6,
+      131
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "control": [
+      1,
+      43
+     ],
+     "crowd": [
+      8,
+      43
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "control": [
+      3,
+      31
+     ],
+     "crowd": [
+      8,
+      31
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "control": [
+      1,
+      18
+     ],
+     "crowd": [
+      5,
+      18
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "control": [
+      10,
+      223
+     ],
+     "crowd": [
+      27,
+      223
+     ]
+    },
+    "wrong_but_near": {
+     "control": [
+      11,
+      206
+     ],
+     "crowd": [
+      24,
+      206
+     ]
+    },
+    "wrong_and_far": {
+     "control": [
+      0,
+      337
+     ],
+     "crowd": [
+      1,
+      337
+     ]
+    }
+   },
+   "one_who_recalls_it": [
+    79,
+    383
+   ],
+   "by_relation": {
+    "city_in_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "company_ceo": {
+     "facts": 31,
+     "own": 14,
+     "crowd": 10,
+     "wrong": 17,
+     "brought_back": 1
+    },
+    "company_hq": {
+     "facts": 67,
+     "own": 40,
+     "crowd": 37,
+     "wrong": 27,
+     "brought_back": 1
+    },
+    "country_capital_city": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_currency": {
+     "facts": 3,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 2,
+     "brought_back": 0
+    },
+    "country_language": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_largest_city": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "food_from_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "landmark_in_country": {
+     "facts": 84,
+     "own": 38,
+     "crowd": 40,
+     "wrong": 46,
+     "brought_back": 5
+    },
+    "landmark_on_continent": {
+     "facts": 102,
+     "own": 47,
+     "crowd": 52,
+     "wrong": 55,
+     "brought_back": 5
+    },
+    "person_band_lead_singer": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 2,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "person_father": {
+     "facts": 103,
+     "own": 23,
+     "crowd": 22,
+     "wrong": 80,
+     "brought_back": 2
+    },
+    "person_mother": {
+     "facts": 107,
+     "own": 24,
+     "crowd": 21,
+     "wrong": 83,
+     "brought_back": 3
+    },
+    "person_native_language": {
+     "facts": 78,
+     "own": 68,
+     "crowd": 73,
+     "wrong": 10,
+     "brought_back": 6
+    },
+    "person_occupation": {
+     "facts": 87,
+     "own": 8,
+     "crowd": 7,
+     "wrong": 79,
+     "brought_back": 1
+    },
+    "person_plays_instrument": {
+     "facts": 52,
+     "own": 17,
+     "crowd": 13,
+     "wrong": 35,
+     "brought_back": 1
+    },
+    "person_plays_position_in_sport": {
+     "facts": 96,
+     "own": 31,
+     "crowd": 13,
+     "wrong": 65,
+     "brought_back": 4
+    },
+    "person_plays_pro_sport": {
+     "facts": 29,
+     "own": 24,
+     "crowd": 24,
+     "wrong": 5,
+     "brought_back": 1
+    },
+    "person_university": {
+     "facts": 14,
+     "own": 2,
+     "crowd": 1,
+     "wrong": 12,
+     "brought_back": 0
+    },
+    "pokemon_evolutions": {
+     "facts": 5,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 1,
+     "brought_back": 1
+    },
+    "presidents_birth_year": {
+     "facts": 4,
+     "own": 2,
+     "crowd": 2,
+     "wrong": 2,
+     "brought_back": 0
+    },
+    "presidents_election_year": {
+     "facts": 4,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "product_by_company": {
+     "facts": 35,
+     "own": 24,
+     "crowd": 21,
+     "wrong": 11,
+     "brought_back": 0
+    },
+    "star_constellation": {
+     "facts": 42,
+     "own": 26,
+     "crowd": 24,
+     "wrong": 16,
+     "brought_back": 0
+    },
+    "superhero_archnemesis": {
+     "facts": 13,
+     "own": 3,
+     "crowd": 2,
+     "wrong": 10,
+     "brought_back": 1
+    },
+    "superhero_person": {
+     "facts": 10,
+     "own": 6,
+     "crowd": 4,
+     "wrong": 4,
+     "brought_back": 0
+    }
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "facts": 980,
+   "by_key": {
+    "all": {
+     "own": [
+      376,
+      980
+     ],
+     "own_through": [
+      344,
+      980
+     ],
+     "own_read_through": [
+      343,
+      980
+     ],
+     "crowd": [
+      379,
+      980
+     ],
+     "crowd_and_own": [
+      375,
+      980
+     ],
+     "who_recall": [
+      396,
+      980
+     ],
+     "one|qwen1.5": [
+      351,
+      980
+     ],
+     "one|llama3": [
+      378,
+      980
+     ],
+     "one|granite2": [
+      354,
+      980
+     ],
+     "one|falcon3": [
+      345,
+      980
+     ]
+    },
+    "it_gets_wrong": {
+     "own": [
+      0,
+      604
+     ],
+     "own_through": [
+      24,
+      604
+     ],
+     "own_read_through": [
+      40,
+      604
+     ],
+     "crowd": [
+      62,
+      604
+     ],
+     "crowd_and_own": [
+      61,
+      604
+     ],
+     "who_recall": [
+      76,
+      604
+     ],
+     "one|qwen1.5": [
+      46,
+      604
+     ],
+     "one|llama3": [
+      74,
+      604
+     ],
+     "one|granite2": [
+      57,
+      604
+     ],
+     "one|falcon3": [
+      49,
+      604
+     ]
+    },
+    "it_gets_right": {
+     "own": [
+      376,
+      376
+     ],
+     "own_through": [
+      320,
+      376
+     ],
+     "own_read_through": [
+      303,
+      376
+     ],
+     "crowd": [
+      317,
+      376
+     ],
+     "crowd_and_own": [
+      314,
+      376
+     ],
+     "who_recall": [
+      320,
+      376
+     ],
+     "one|qwen1.5": [
+      305,
+      376
+     ],
+     "one|llama3": [
+      304,
+      376
+     ],
+     "one|granite2": [
+      297,
+      376
+     ],
+     "one|falcon3": [
+      296,
+      376
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "own": [
+      0,
+      335
+     ],
+     "own_through": [
+      5,
+      335
+     ],
+     "own_read_through": [
+      8,
+      335
+     ],
+     "crowd": [
+      14,
+      335
+     ],
+     "crowd_and_own": [
+      14,
+      335
+     ],
+     "who_recall": [
+      14,
+      335
+     ],
+     "one|qwen1.5": [
+      8,
+      335
+     ],
+     "one|llama3": [
+      16,
+      335
+     ],
+     "one|granite2": [
+      7,
+      335
+     ],
+     "one|falcon3": [
+      16,
+      335
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "own": [
+      0,
+      140
+     ],
+     "own_through": [
+      5,
+      140
+     ],
+     "own_read_through": [
+      8,
+      140
+     ],
+     "crowd": [
+      8,
+      140
+     ],
+     "crowd_and_own": [
+      9,
+      140
+     ],
+     "who_recall": [
+      18,
+      140
+     ],
+     "one|qwen1.5": [
+      9,
+      140
+     ],
+     "one|llama3": [
+      17,
+      140
+     ],
+     "one|granite2": [
+      14,
+      140
+     ],
+     "one|falcon3": [
+      9,
+      140
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "own": [
+      0,
+      80
+     ],
+     "own_through": [
+      3,
+      80
+     ],
+     "own_read_through": [
+      10,
+      80
+     ],
+     "crowd": [
+      16,
+      80
+     ],
+     "crowd_and_own": [
+      15,
+      80
+     ],
+     "who_recall": [
+      18,
+      80
+     ],
+     "one|qwen1.5": [
+      9,
+      80
+     ],
+     "one|llama3": [
+      16,
+      80
+     ],
+     "one|granite2": [
+      14,
+      80
+     ],
+     "one|falcon3": [
+      6,
+      80
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "own": [
+      0,
+      32
+     ],
+     "own_through": [
+      6,
+      32
+     ],
+     "own_read_through": [
+      6,
+      32
+     ],
+     "crowd": [
+      17,
+      32
+     ],
+     "crowd_and_own": [
+      16,
+      32
+     ],
+     "who_recall": [
+      19,
+      32
+     ],
+     "one|qwen1.5": [
+      12,
+      32
+     ],
+     "one|llama3": [
+      17,
+      32
+     ],
+     "one|granite2": [
+      13,
+      32
+     ],
+     "one|falcon3": [
+      10,
+      32
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "own": [
+      0,
+      17
+     ],
+     "own_through": [
+      5,
+      17
+     ],
+     "own_read_through": [
+      8,
+      17
+     ],
+     "crowd": [
+      7,
+      17
+     ],
+     "crowd_and_own": [
+      7,
+      17
+     ],
+     "who_recall": [
+      7,
+      17
+     ],
+     "one|qwen1.5": [
+      8,
+      17
+     ],
+     "one|llama3": [
+      8,
+      17
+     ],
+     "one|granite2": [
+      9,
+      17
+     ],
+     "one|falcon3": [
+      8,
+      17
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "own": [
+      0,
+      269
+     ],
+     "own_through": [
+      19,
+      269
+     ],
+     "own_read_through": [
+      32,
+      269
+     ],
+     "crowd": [
+      48,
+      269
+     ],
+     "crowd_and_own": [
+      47,
+      269
+     ],
+     "who_recall": [
+      62,
+      269
+     ],
+     "one|qwen1.5": [
+      38,
+      269
+     ],
+     "one|llama3": [
+      58,
+      269
+     ],
+     "one|granite2": [
+      50,
+      269
+     ],
+     "one|falcon3": [
+      33,
+      269
+     ]
+    },
+    "wrong_but_near": {
+     "own": [
+      0,
+      210
+     ],
+     "own_through": [
+      20,
+      210
+     ],
+     "own_read_through": [
+      34,
+      210
+     ],
+     "crowd": [
+      44,
+      210
+     ],
+     "crowd_and_own": [
+      45,
+      210
+     ],
+     "who_recall": [
+      54,
+      210
+     ],
+     "one|qwen1.5": [
+      38,
+      210
+     ],
+     "one|llama3": [
+      50,
+      210
+     ],
+     "one|granite2": [
+      39,
+      210
+     ],
+     "one|falcon3": [
+      39,
+      210
+     ]
+    },
+    "wrong_and_far": {
+     "own": [
+      0,
+      385
+     ],
+     "own_through": [
+      0,
+      385
+     ],
+     "own_read_through": [
+      4,
+      385
+     ],
+     "crowd": [
+      15,
+      385
+     ],
+     "crowd_and_own": [
+      13,
+      385
+     ],
+     "who_recall": [
+      20,
+      385
+     ],
+     "one|qwen1.5": [
+      5,
+      385
+     ],
+     "one|llama3": [
+      21,
+      385
+     ],
+     "one|granite2": [
+      17,
+      385
+     ],
+     "one|falcon3": [
+      7,
+      385
+     ]
+    }
+   },
+   "control": {
+    "all": {
+     "control": [
+      121,
+      970
+     ],
+     "crowd": [
+      370,
+      970
+     ]
+    },
+    "it_gets_wrong": {
+     "control": [
+      16,
+      602
+     ],
+     "crowd": [
+      61,
+      602
+     ]
+    },
+    "it_gets_right": {
+     "control": [
+      105,
+      368
+     ],
+     "crowd": [
+      309,
+      368
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "control": [
+      3,
+      334
+     ],
+     "crowd": [
+      13,
+      334
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "control": [
+      3,
+      139
+     ],
+     "crowd": [
+      8,
+      139
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "control": [
+      3,
+      80
+     ],
+     "crowd": [
+      16,
+      80
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "control": [
+      4,
+      32
+     ],
+     "crowd": [
+      17,
+      32
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "control": [
+      3,
+      17
+     ],
+     "crowd": [
+      7,
+      17
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "control": [
+      13,
+      268
+     ],
+     "crowd": [
+      48,
+      268
+     ]
+    },
+    "wrong_but_near": {
+     "control": [
+      12,
+      208
+     ],
+     "crowd": [
+      43,
+      208
+     ]
+    },
+    "wrong_and_far": {
+     "control": [
+      3,
+      385
+     ],
+     "crowd": [
+      15,
+      385
+     ]
+    }
+   },
+   "one_who_recalls_it": [
+    127,
+    464
+   ],
+   "by_relation": {
+    "city_in_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "company_ceo": {
+     "facts": 31,
+     "own": 2,
+     "crowd": 1,
+     "wrong": 29,
+     "brought_back": 0
+    },
+    "company_hq": {
+     "facts": 67,
+     "own": 36,
+     "crowd": 33,
+     "wrong": 31,
+     "brought_back": 2
+    },
+    "country_capital_city": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_currency": {
+     "facts": 3,
+     "own": 0,
+     "crowd": 1,
+     "wrong": 3,
+     "brought_back": 1
+    },
+    "country_language": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_largest_city": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "food_from_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 2,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "landmark_in_country": {
+     "facts": 84,
+     "own": 32,
+     "crowd": 36,
+     "wrong": 52,
+     "brought_back": 8
+    },
+    "landmark_on_continent": {
+     "facts": 102,
+     "own": 62,
+     "crowd": 64,
+     "wrong": 40,
+     "brought_back": 7
+    },
+    "person_band_lead_singer": {
+     "facts": 3,
+     "own": 2,
+     "crowd": 1,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "person_father": {
+     "facts": 103,
+     "own": 25,
+     "crowd": 17,
+     "wrong": 78,
+     "brought_back": 4
+    },
+    "person_mother": {
+     "facts": 107,
+     "own": 28,
+     "crowd": 20,
+     "wrong": 79,
+     "brought_back": 2
+    },
+    "person_native_language": {
+     "facts": 78,
+     "own": 60,
+     "crowd": 69,
+     "wrong": 18,
+     "brought_back": 10
+    },
+    "person_occupation": {
+     "facts": 87,
+     "own": 4,
+     "crowd": 3,
+     "wrong": 83,
+     "brought_back": 0
+    },
+    "person_plays_instrument": {
+     "facts": 52,
+     "own": 22,
+     "crowd": 18,
+     "wrong": 30,
+     "brought_back": 3
+    },
+    "person_plays_position_in_sport": {
+     "facts": 96,
+     "own": 12,
+     "crowd": 25,
+     "wrong": 84,
+     "brought_back": 16
+    },
+    "person_plays_pro_sport": {
+     "facts": 29,
+     "own": 19,
+     "crowd": 24,
+     "wrong": 10,
+     "brought_back": 5
+    },
+    "person_university": {
+     "facts": 14,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 14,
+     "brought_back": 0
+    },
+    "pokemon_evolutions": {
+     "facts": 5,
+     "own": 4,
+     "crowd": 3,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "presidents_birth_year": {
+     "facts": 4,
+     "own": 2,
+     "crowd": 3,
+     "wrong": 2,
+     "brought_back": 1
+    },
+    "presidents_election_year": {
+     "facts": 4,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "product_by_company": {
+     "facts": 35,
+     "own": 20,
+     "crowd": 20,
+     "wrong": 15,
+     "brought_back": 2
+    },
+    "star_constellation": {
+     "facts": 42,
+     "own": 29,
+     "crowd": 26,
+     "wrong": 13,
+     "brought_back": 1
+    },
+    "superhero_archnemesis": {
+     "facts": 13,
+     "own": 2,
+     "crowd": 1,
+     "wrong": 11,
+     "brought_back": 0
+    },
+    "superhero_person": {
+     "facts": 10,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 10,
+     "brought_back": 0
+    }
+   }
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "facts": 980,
+   "by_key": {
+    "all": {
+     "own": [
+      287,
+      980
+     ],
+     "own_through": [
+      278,
+      980
+     ],
+     "own_read_through": [
+      284,
+      980
+     ],
+     "crowd": [
+      327,
+      980
+     ],
+     "crowd_and_own": [
+      321,
+      980
+     ],
+     "who_recall": [
+      340,
+      980
+     ],
+     "one|qwen1.5": [
+      312,
+      980
+     ],
+     "one|llama3": [
+      343,
+      980
+     ],
+     "one|granite2": [
+      321,
+      980
+     ],
+     "one|smol1.7": [
+      282,
+      980
+     ]
+    },
+    "it_gets_wrong": {
+     "own": [
+      0,
+      693
+     ],
+     "own_through": [
+      9,
+      693
+     ],
+     "own_read_through": [
+      29,
+      693
+     ],
+     "crowd": [
+      63,
+      693
+     ],
+     "crowd_and_own": [
+      58,
+      693
+     ],
+     "who_recall": [
+      72,
+      693
+     ],
+     "one|qwen1.5": [
+      54,
+      693
+     ],
+     "one|llama3": [
+      84,
+      693
+     ],
+     "one|granite2": [
+      69,
+      693
+     ],
+     "one|smol1.7": [
+      46,
+      693
+     ]
+    },
+    "it_gets_right": {
+     "own": [
+      287,
+      287
+     ],
+     "own_through": [
+      269,
+      287
+     ],
+     "own_read_through": [
+      255,
+      287
+     ],
+     "crowd": [
+      264,
+      287
+     ],
+     "crowd_and_own": [
+      263,
+      287
+     ],
+     "who_recall": [
+      268,
+      287
+     ],
+     "one|qwen1.5": [
+      258,
+      287
+     ],
+     "one|llama3": [
+      259,
+      287
+     ],
+     "one|granite2": [
+      252,
+      287
+     ],
+     "one|smol1.7": [
+      236,
+      287
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "own": [
+      0,
+      335
+     ],
+     "own_through": [
+      1,
+      335
+     ],
+     "own_read_through": [
+      4,
+      335
+     ],
+     "crowd": [
+      1,
+      335
+     ],
+     "crowd_and_own": [
+      2,
+      335
+     ],
+     "who_recall": [
+      1,
+      335
+     ],
+     "one|qwen1.5": [
+      2,
+      335
+     ],
+     "one|llama3": [
+      6,
+      335
+     ],
+     "one|granite2": [
+      2,
+      335
+     ],
+     "one|smol1.7": [
+      8,
+      335
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "own": [
+      0,
+      153
+     ],
+     "own_through": [
+      0,
+      153
+     ],
+     "own_read_through": [
+      5,
+      153
+     ],
+     "crowd": [
+      7,
+      153
+     ],
+     "crowd_and_own": [
+      7,
+      153
+     ],
+     "who_recall": [
+      10,
+      153
+     ],
+     "one|qwen1.5": [
+      4,
+      153
+     ],
+     "one|llama3": [
+      9,
+      153
+     ],
+     "one|granite2": [
+      7,
+      153
+     ],
+     "one|smol1.7": [
+      6,
+      153
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "own": [
+      0,
+      95
+     ],
+     "own_through": [
+      3,
+      95
+     ],
+     "own_read_through": [
+      5,
+      95
+     ],
+     "crowd": [
+      16,
+      95
+     ],
+     "crowd_and_own": [
+      15,
+      95
+     ],
+     "who_recall": [
+      23,
+      95
+     ],
+     "one|qwen1.5": [
+      15,
+      95
+     ],
+     "one|llama3": [
+      25,
+      95
+     ],
+     "one|granite2": [
+      19,
+      95
+     ],
+     "one|smol1.7": [
+      7,
+      95
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "own": [
+      0,
+      61
+     ],
+     "own_through": [
+      1,
+      61
+     ],
+     "own_read_through": [
+      5,
+      61
+     ],
+     "crowd": [
+      13,
+      61
+     ],
+     "crowd_and_own": [
+      8,
+      61
+     ],
+     "who_recall": [
+      12,
+      61
+     ],
+     "one|qwen1.5": [
+      12,
+      61
+     ],
+     "one|llama3": [
+      18,
+      61
+     ],
+     "one|granite2": [
+      14,
+      61
+     ],
+     "one|smol1.7": [
+      4,
+      61
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "own": [
+      0,
+      49
+     ],
+     "own_through": [
+      4,
+      49
+     ],
+     "own_read_through": [
+      10,
+      49
+     ],
+     "crowd": [
+      26,
+      49
+     ],
+     "crowd_and_own": [
+      26,
+      49
+     ],
+     "who_recall": [
+      26,
+      49
+     ],
+     "one|qwen1.5": [
+      21,
+      49
+     ],
+     "one|llama3": [
+      26,
+      49
+     ],
+     "one|granite2": [
+      27,
+      49
+     ],
+     "one|smol1.7": [
+      21,
+      49
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "own": [
+      0,
+      358
+     ],
+     "own_through": [
+      8,
+      358
+     ],
+     "own_read_through": [
+      25,
+      358
+     ],
+     "crowd": [
+      62,
+      358
+     ],
+     "crowd_and_own": [
+      56,
+      358
+     ],
+     "who_recall": [
+      71,
+      358
+     ],
+     "one|qwen1.5": [
+      52,
+      358
+     ],
+     "one|llama3": [
+      78,
+      358
+     ],
+     "one|granite2": [
+      67,
+      358
+     ],
+     "one|smol1.7": [
+      38,
+      358
+     ]
+    },
+    "wrong_but_near": {
+     "own": [
+      0,
+      212
+     ],
+     "own_through": [
+      6,
+      212
+     ],
+     "own_read_through": [
+      22,
+      212
+     ],
+     "crowd": [
+      38,
+      212
+     ],
+     "crowd_and_own": [
+      38,
+      212
+     ],
+     "who_recall": [
+      42,
+      212
+     ],
+     "one|qwen1.5": [
+      34,
+      212
+     ],
+     "one|llama3": [
+      52,
+      212
+     ],
+     "one|granite2": [
+      45,
+      212
+     ],
+     "one|smol1.7": [
+      31,
+      212
+     ]
+    },
+    "wrong_and_far": {
+     "own": [
+      0,
+      475
+     ],
+     "own_through": [
+      1,
+      475
+     ],
+     "own_read_through": [
+      4,
+      475
+     ],
+     "crowd": [
+      22,
+      475
+     ],
+     "crowd_and_own": [
+      17,
+      475
+     ],
+     "who_recall": [
+      27,
+      475
+     ],
+     "one|qwen1.5": [
+      17,
+      475
+     ],
+     "one|llama3": [
+      28,
+      475
+     ],
+     "one|granite2": [
+      21,
+      475
+     ],
+     "one|smol1.7": [
+      13,
+      475
+     ]
+    }
+   },
+   "control": {
+    "all": {
+     "control": [
+      122,
+      970
+     ],
+     "crowd": [
+      318,
+      970
+     ]
+    },
+    "it_gets_wrong": {
+     "control": [
+      23,
+      692
+     ],
+     "crowd": [
+      63,
+      692
+     ]
+    },
+    "it_gets_right": {
+     "control": [
+      99,
+      278
+     ],
+     "crowd": [
+      255,
+      278
+     ]
+    },
+    "wrong_and_0_others_recall": {
+     "control": [
+      2,
+      334
+     ],
+     "crowd": [
+      1,
+      334
+     ]
+    },
+    "wrong_and_1_others_recall": {
+     "control": [
+      2,
+      153
+     ],
+     "crowd": [
+      7,
+      153
+     ]
+    },
+    "wrong_and_2_others_recall": {
+     "control": [
+      7,
+      95
+     ],
+     "crowd": [
+      16,
+      95
+     ]
+    },
+    "wrong_and_3_others_recall": {
+     "control": [
+      5,
+      61
+     ],
+     "crowd": [
+      13,
+      61
+     ]
+    },
+    "wrong_and_4_others_recall": {
+     "control": [
+      7,
+      49
+     ],
+     "crowd": [
+      26,
+      49
+     ]
+    },
+    "wrong_and_some_other_recalls": {
+     "control": [
+      21,
+      358
+     ],
+     "crowd": [
+      62,
+      358
+     ]
+    },
+    "wrong_but_near": {
+     "control": [
+      21,
+      211
+     ],
+     "crowd": [
+      38,
+      211
+     ]
+    },
+    "wrong_and_far": {
+     "control": [
+      1,
+      475
+     ],
+     "crowd": [
+      22,
+      475
+     ]
+    }
+   },
+   "one_who_recalls_it": [
+    191,
+    722
+   ],
+   "by_relation": {
+    "city_in_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "company_ceo": {
+     "facts": 31,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 30,
+     "brought_back": 0
+    },
+    "company_hq": {
+     "facts": 67,
+     "own": 24,
+     "crowd": 28,
+     "wrong": 43,
+     "brought_back": 6
+    },
+    "country_capital_city": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_currency": {
+     "facts": 3,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 3,
+     "brought_back": 0
+    },
+    "country_language": {
+     "facts": 1,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "country_largest_city": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 2,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "food_from_country": {
+     "facts": 3,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "landmark_in_country": {
+     "facts": 84,
+     "own": 34,
+     "crowd": 48,
+     "wrong": 50,
+     "brought_back": 14
+    },
+    "landmark_on_continent": {
+     "facts": 102,
+     "own": 46,
+     "crowd": 53,
+     "wrong": 56,
+     "brought_back": 9
+    },
+    "person_band_lead_singer": {
+     "facts": 3,
+     "own": 1,
+     "crowd": 0,
+     "wrong": 2,
+     "brought_back": 0
+    },
+    "person_father": {
+     "facts": 103,
+     "own": 11,
+     "crowd": 7,
+     "wrong": 92,
+     "brought_back": 0
+    },
+    "person_mother": {
+     "facts": 107,
+     "own": 7,
+     "crowd": 6,
+     "wrong": 100,
+     "brought_back": 0
+    },
+    "person_native_language": {
+     "facts": 78,
+     "own": 69,
+     "crowd": 71,
+     "wrong": 9,
+     "brought_back": 4
+    },
+    "person_occupation": {
+     "facts": 87,
+     "own": 5,
+     "crowd": 5,
+     "wrong": 82,
+     "brought_back": 1
+    },
+    "person_plays_instrument": {
+     "facts": 52,
+     "own": 19,
+     "crowd": 25,
+     "wrong": 33,
+     "brought_back": 8
+    },
+    "person_plays_position_in_sport": {
+     "facts": 96,
+     "own": 0,
+     "crowd": 5,
+     "wrong": 96,
+     "brought_back": 5
+    },
+    "person_plays_pro_sport": {
+     "facts": 29,
+     "own": 11,
+     "crowd": 22,
+     "wrong": 18,
+     "brought_back": 11
+    },
+    "person_university": {
+     "facts": 14,
+     "own": 0,
+     "crowd": 0,
+     "wrong": 14,
+     "brought_back": 0
+    },
+    "pokemon_evolutions": {
+     "facts": 5,
+     "own": 0,
+     "crowd": 2,
+     "wrong": 5,
+     "brought_back": 2
+    },
+    "presidents_birth_year": {
+     "facts": 4,
+     "own": 3,
+     "crowd": 3,
+     "wrong": 1,
+     "brought_back": 0
+    },
+    "presidents_election_year": {
+     "facts": 4,
+     "own": 4,
+     "crowd": 4,
+     "wrong": 0,
+     "brought_back": 0
+    },
+    "product_by_company": {
+     "facts": 35,
+     "own": 18,
+     "crowd": 15,
+     "wrong": 17,
+     "brought_back": 1
+    },
+    "star_constellation": {
+     "facts": 42,
+     "own": 18,
+     "crowd": 20,
+     "wrong": 24,
+     "brought_back": 2
+    },
+    "superhero_archnemesis": {
+     "facts": 13,
+     "own": 1,
+     "crowd": 1,
+     "wrong": 12,
+     "brought_back": 0
+    },
+    "superhero_person": {
+     "facts": 10,
+     "own": 4,
+     "crowd": 1,
+     "wrong": 6,
+     "brought_back": 0
+    }
+   }
+  }
+ },
+ "manifest": {
+  "commit": "bea255943b49c7e1f8df327719eff5a1e5d35917",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-03T21:57:19Z"
+ },
+ "snapshots": {
+  "Qwen/Qwen2.5-1.5B": "8faed761d45a263340a0528343f099c05c9a4323",
+  "meta-llama/Llama-3.2-3B": "13afe5124825b4f3751f836b40dafda64c1ed062",
+  "ibm-granite/granite-3.1-2b-base": "bcf4e33e7debde263041db41869f9cdbeaae3f01",
+  "HuggingFaceTB/SmolLM2-1.7B": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "tiiuae/Falcon3-3B-Base": "092c29e3114ff551bd06b93b85424cdb525d227c"
+ }
+}

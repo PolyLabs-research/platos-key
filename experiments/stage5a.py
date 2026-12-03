@@ -200,6 +200,29 @@ def summary(res: dict) -> dict:
     out["brought_back_when_near"] = rate(pooled(t, "wrong_but_near", "crowd"))
     out["brought_back_when_far"] = rate(pooled(t, "wrong_and_far", "crowd"))
     out["brought_back_4_minus_0_others"] = out["brought_back_when_4_others_recall"] - out["brought_back_when_0_others_recall"]
+    # the same comparison net of the control, on the facts that have one
+    four = "wrong_and_4_others_recall"
+    out["brought_back_4_others_minus_control"] = (rate(pooled(t, four, "crowd", "control"))
+                                                  - rate(pooled(t, four, "control", "control")))
+    out["brought_back_near_minus_far"] = out["brought_back_when_near"] - out["brought_back_when_far"]
+    for m, tb in t.items():
+        out[f"crowd_minus_own_{ex.SHORT[m]}"] = rate(tb["by_key"]["all"]["crowd"]) - rate(tb["by_key"]["all"]["own"])
+    # by kind of fact: relations whose answer is one of at most 31, and the rest (as in stage 1)
+    from platos_key import facts as facts_mod
+    answers: dict[str, set] = {}
+    for f in facts_mod.all_facts():
+        answers.setdefault(f.relation, set()).add(f.answer.lower())
+    few = {r for r, a in answers.items() if len(a) <= 31}
+
+    def over(rels, top, bottom):
+        num = sum(tb["by_relation"][r][top] for tb in t.values() for r in tb["by_relation"] if r in rels)
+        den = sum(tb["by_relation"][r][bottom] for tb in t.values() for r in tb["by_relation"] if r in rels)
+        return num / den
+
+    for name, rels in (("few", few), ("many", set(answers) - few)):
+        out[f"crowd_minus_own_{name}_answers"] = over(rels, "crowd", "facts") - over(rels, "own", "facts")
+        out[f"brought_back_{name}_answers"] = over(rels, "brought_back", "wrong")
+    out["brought_back_few_minus_many"] = out["brought_back_few_answers"] - out["brought_back_many_answers"]
     return out
 
 

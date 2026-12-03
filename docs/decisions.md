@@ -577,3 +577,45 @@ Polylabs yes."
   not say public, so it stays private until he does. It now carries the licences his other
   repositories carry (code Apache-2.0, everything else CC BY 4.0), and these documents say
   "the owner" where they named him, as the others do.
+
+## D13. Stage 5a's look: the crowd's key in a model's own prompt (2026-12-03)
+
+The owner's question was whether averaging between the models improves accuracy. For every
+validation fact (980 a model, 4,900 in all) each model read its own prompt with its key for
+the subject, at its write layer, replaced by a key out of stage 2's shared space.
+
+| key used | right |
+|---|---|
+| its own | 0.405 |
+| its own, sent through the shared space and back | 0.396 |
+| the mean of the four other models' keys (the crowd) | 0.394 |
+| the crowd's and its own, averaged | 0.404 |
+| one other model's (average of the four) | 0.372 |
+
+**No. Averaged over the five models the crowd's key changes nothing: 0.394 against 0.405.**
+It is two effects cancelling:
+
+- of the facts a model gets WRONG, the crowd's key brings back 8.3% (2.5% by the control,
+  the crowd's key for another fact with a different answer; 2.9% by the model's own key
+  merely sent through the shared space);
+- of the facts it gets RIGHT, the crowd's key keeps 85.1% (its own key through the shared
+  space keeps 93.5%).
+
+Where the gain is, and is not:
+
+- **By model.** Falcon, the weakest (0.29 on its own), gains 4 points. SmolLM2 and Qwen are
+  level. Granite loses 3 and Llama, the strongest (0.53), loses 6.
+- **By how many of the other four recall the fact.** None: 2.7% brought back (control 0.8%).
+  One: 6.2% (1.9%). Two: 17% (5%). Three: 27% (9%). All four: 46% (12.5%). What the others
+  agree on comes back often; what none of them knows does not come back at all.
+- **By how near the model was.** Answer already in its top five: 16% brought back. Not: 3%.
+- **By kind of fact.** Answer one of at most 31: 11.3% brought back and the crowd's key is
+  level with its own (+0.8). One of many: 5.2%, and the crowd's key costs 3.5 points.
+
+For scale, on the same facts: the best single model is right on 53.5%, the average model on
+40.7%, three or more of the five on 39.0%, and at least one of the five on 65.8%. So a
+model with the crowd's key (39.4%) does no better than a vote among the five, and much worse
+than simply asking the best one. Whatever this is good for, it is not a cheap way to a more
+accurate model. It does show that a key from other models carries something a model can use
+and its own key lacked, for about one wrong fact in twelve, and for nearly half of those
+the other four all know.

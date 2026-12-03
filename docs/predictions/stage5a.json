@@ -1,0 +1,16 @@
+{
+ "crowd_minus_own": [-0.04, 0.01],
+ "crowd_and_own_minus_own": [-0.03, 0.015],
+ "brought_back_by_crowd": [0.05, 0.12],
+ "brought_back_minus_control": [0.03, null],
+ "kept_by_crowd": [0.80, 0.90],
+ "brought_back_when_4_others_recall": [0.30, 0.60],
+ "brought_back_4_others_minus_control": [0.15, null],
+ "brought_back_when_0_others_recall": [null, 0.06],
+ "crowd_minus_own_falcon3": [0.01, null],
+ "crowd_minus_own_llama3": [null, -0.03],
+ "brought_back_near_minus_far": [0.06, null],
+ "crowd_minus_own_few_answers": [-0.02, null],
+ "crowd_minus_own_many_answers": [null, -0.01],
+ "brought_back_few_minus_many": [0.03, null]
+}
