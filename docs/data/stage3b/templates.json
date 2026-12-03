@@ -1,0 +1,663 @@
+{
+ "what": "share of fresh training facts each model completes with the answer's first token, per candidate prompt",
+ "chosen": {
+  "director": "{} was directed by",
+  "screenwriter": "The screenplay of {} was written by",
+  "genre": "{} belongs to the genre of",
+  "producer": "{} was produced by",
+  "author": "{} was written by",
+  "composer": "The music of {} was composed by",
+  "country": "{} is located in the country of",
+  "capital": "The capital of {} is the city of",
+  "place of birth": "{} was born in the city of",
+  "father": "{}'s father is named",
+  "sport": "{} plays the sport of",
+  "occupation": "By profession, {} is a",
+  "capital of": "{} is the capital of",
+  "religion": "{} follows the religion of",
+  "mother": "{}'s mother is named",
+  "color": "The color of {} is"
+ },
+ "table": {
+  "director": {
+   "The director of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.007547169811320755,
+    "meta-llama/Llama-3.2-3B": 0.009433962264150943,
+    "ibm-granite/granite-3.1-2b-base": 0.03962264150943396,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0037735849056603774,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "{} was directed by": {
+    "Qwen/Qwen2.5-1.5B": 0.005660377358490566,
+    "meta-llama/Llama-3.2-3B": 0.14339622641509434,
+    "ibm-granite/granite-3.1-2b-base": 0.11509433962264151,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.035849056603773584,
+    "tiiuae/Falcon3-3B-Base": 0.005660377358490566
+   }
+  },
+  "screenwriter": {
+   "The screenwriter of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0038684719535783366,
+    "meta-llama/Llama-3.2-3B": 0.009671179883945842,
+    "ibm-granite/granite-3.1-2b-base": 0.027079303675048357,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "The screenplay of {} was written by": {
+    "Qwen/Qwen2.5-1.5B": 0.017408123791102514,
+    "meta-llama/Llama-3.2-3B": 0.15667311411992263,
+    "ibm-granite/granite-3.1-2b-base": 0.10251450676982592,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.07543520309477757,
+    "tiiuae/Falcon3-3B-Base": 0.013539651837524178
+   }
+  },
+  "genre": {
+   "The genre of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.023655913978494623,
+    "meta-llama/Llama-3.2-3B": 0.010752688172043012,
+    "ibm-granite/granite-3.1-2b-base": 0.017204301075268817,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "{} belongs to the genre of": {
+    "Qwen/Qwen2.5-1.5B": 0.05161290322580645,
+    "meta-llama/Llama-3.2-3B": 0.13978494623655913,
+    "ibm-granite/granite-3.1-2b-base": 0.09247311827956989,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.04946236559139785,
+    "tiiuae/Falcon3-3B-Base": 0.04516129032258064
+   }
+  },
+  "producer": {
+   "The producer of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.0025974025974025974,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0025974025974025974,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "{} was produced by": {
+    "Qwen/Qwen2.5-1.5B": 0.0025974025974025974,
+    "meta-llama/Llama-3.2-3B": 0.01818181818181818,
+    "ibm-granite/granite-3.1-2b-base": 0.012987012987012988,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0025974025974025974,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   }
+  },
+  "author": {
+   "The author of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0025,
+    "meta-llama/Llama-3.2-3B": 0.0325,
+    "ibm-granite/granite-3.1-2b-base": 0.025,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.005,
+    "tiiuae/Falcon3-3B-Base": 0.0075
+   },
+   "{} was written by": {
+    "Qwen/Qwen2.5-1.5B": 0.025,
+    "meta-llama/Llama-3.2-3B": 0.125,
+    "ibm-granite/granite-3.1-2b-base": 0.0625,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.045,
+    "tiiuae/Falcon3-3B-Base": 0.0275
+   }
+  },
+  "composer": {
+   "The composer of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.007722007722007722,
+    "meta-llama/Llama-3.2-3B": 0.03861003861003861,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "The music of {} was composed by": {
+    "Qwen/Qwen2.5-1.5B": 0.019305019305019305,
+    "meta-llama/Llama-3.2-3B": 0.13513513513513514,
+    "ibm-granite/granite-3.1-2b-base": 0.08108108108108109,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.05019305019305019,
+    "tiiuae/Falcon3-3B-Base": 0.007722007722007722
+   }
+  },
+  "country": {
+   "{} is located in the country of": {
+    "Qwen/Qwen2.5-1.5B": 0.2967479674796748,
+    "meta-llama/Llama-3.2-3B": 0.46747967479674796,
+    "ibm-granite/granite-3.1-2b-base": 0.2926829268292683,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.2886178861788618,
+    "tiiuae/Falcon3-3B-Base": 0.25203252032520324
+   },
+   "The country where {} is located is": {
+    "Qwen/Qwen2.5-1.5B": 0.032520325203252036,
+    "meta-llama/Llama-3.2-3B": 0.23577235772357724,
+    "ibm-granite/granite-3.1-2b-base": 0.012195121951219513,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.16260162601626016,
+    "tiiuae/Falcon3-3B-Base": 0.21951219512195122
+   }
+  },
+  "capital": {
+   "The capital of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.38922155688622756,
+    "meta-llama/Llama-3.2-3B": 0.40718562874251496,
+    "ibm-granite/granite-3.1-2b-base": 0.46706586826347307,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.5029940119760479,
+    "tiiuae/Falcon3-3B-Base": 0.40119760479041916
+   },
+   "The capital of {} is the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.5868263473053892,
+    "meta-llama/Llama-3.2-3B": 0.7305389221556886,
+    "ibm-granite/granite-3.1-2b-base": 0.7005988023952096,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6467065868263473,
+    "tiiuae/Falcon3-3B-Base": 0.5868263473053892
+   }
+  },
+  "place of birth": {
+   "{} was born in the city of": {
+    "Qwen/Qwen2.5-1.5B": 0.06857142857142857,
+    "meta-llama/Llama-3.2-3B": 0.16,
+    "ibm-granite/granite-3.1-2b-base": 0.11428571428571428,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.08571428571428572,
+    "tiiuae/Falcon3-3B-Base": 0.08571428571428572
+   },
+   "The city where {} was born is": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.0,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   }
+  },
+  "father": {
+   "The father of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.025806451612903226,
+    "meta-llama/Llama-3.2-3B": 0.05161290322580645,
+    "ibm-granite/granite-3.1-2b-base": 0.03225806451612903,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.04516129032258064,
+    "tiiuae/Falcon3-3B-Base": 0.0064516129032258064
+   },
+   "{}'s father is named": {
+    "Qwen/Qwen2.5-1.5B": 0.05161290322580645,
+    "meta-llama/Llama-3.2-3B": 0.14838709677419354,
+    "ibm-granite/granite-3.1-2b-base": 0.14838709677419354,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.07741935483870968,
+    "tiiuae/Falcon3-3B-Base": 0.05806451612903226
+   }
+  },
+  "sport": {
+   "The sport played by {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.023121387283236993,
+    "meta-llama/Llama-3.2-3B": 0.04046242774566474,
+    "ibm-granite/granite-3.1-2b-base": 0.06936416184971098,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.005780346820809248,
+    "tiiuae/Falcon3-3B-Base": 0.017341040462427744
+   },
+   "{} plays the sport of": {
+    "Qwen/Qwen2.5-1.5B": 0.1329479768786127,
+    "meta-llama/Llama-3.2-3B": 0.12716763005780346,
+    "ibm-granite/granite-3.1-2b-base": 0.14450867052023122,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.08092485549132948,
+    "tiiuae/Falcon3-3B-Base": 0.08092485549132948
+   }
+  },
+  "occupation": {
+   "The occupation of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.0,
+    "ibm-granite/granite-3.1-2b-base": 0.012195121951219513,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "By profession, {} is a": {
+    "Qwen/Qwen2.5-1.5B": 0.012195121951219513,
+    "meta-llama/Llama-3.2-3B": 0.06707317073170732,
+    "ibm-granite/granite-3.1-2b-base": 0.054878048780487805,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.018292682926829267,
+    "tiiuae/Falcon3-3B-Base": 0.012195121951219513
+   }
+  },
+  "capital of": {
+   "{} is the capital of": {
+    "Qwen/Qwen2.5-1.5B": 0.1780821917808219,
+    "meta-llama/Llama-3.2-3B": 0.2191780821917808,
+    "ibm-granite/granite-3.1-2b-base": 0.1917808219178082,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.1232876712328767,
+    "tiiuae/Falcon3-3B-Base": 0.0958904109589041
+   },
+   "{} is the capital city of": {
+    "Qwen/Qwen2.5-1.5B": 0.1643835616438356,
+    "meta-llama/Llama-3.2-3B": 0.2191780821917808,
+    "ibm-granite/granite-3.1-2b-base": 0.1643835616438356,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.136986301369863,
+    "tiiuae/Falcon3-3B-Base": 0.0958904109589041
+   }
+  },
+  "religion": {
+   "The religion of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.07526881720430108,
+    "ibm-granite/granite-3.1-2b-base": 0.1827956989247312,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.010752688172043012,
+    "tiiuae/Falcon3-3B-Base": 0.010752688172043012
+   },
+   "{} follows the religion of": {
+    "Qwen/Qwen2.5-1.5B": 0.043010752688172046,
+    "meta-llama/Llama-3.2-3B": 0.10752688172043011,
+    "ibm-granite/granite-3.1-2b-base": 0.12903225806451613,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.021505376344086023,
+    "tiiuae/Falcon3-3B-Base": 0.0967741935483871
+   }
+  },
+  "mother": {
+   "The mother of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.06521739130434782,
+    "ibm-granite/granite-3.1-2b-base": 0.0,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.0,
+    "tiiuae/Falcon3-3B-Base": 0.0
+   },
+   "{}'s mother is named": {
+    "Qwen/Qwen2.5-1.5B": 0.0,
+    "meta-llama/Llama-3.2-3B": 0.08695652173913043,
+    "ibm-granite/granite-3.1-2b-base": 0.13043478260869565,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.06521739130434782,
+    "tiiuae/Falcon3-3B-Base": 0.021739130434782608
+   }
+  },
+  "color": {
+   "The color of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.1,
+    "meta-llama/Llama-3.2-3B": 0.5,
+    "ibm-granite/granite-3.1-2b-base": 0.3,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6,
+    "tiiuae/Falcon3-3B-Base": 0.3
+   },
+   "The main color of {} is": {
+    "Qwen/Qwen2.5-1.5B": 0.1,
+    "meta-llama/Llama-3.2-3B": 0.4,
+    "ibm-granite/granite-3.1-2b-base": 0.4,
+    "HuggingFaceTB/SmolLM2-1.7B": 0.6,
+    "tiiuae/Falcon3-3B-Base": 0.3
+   }
+  }
+ },
+ "models": {
+  "Qwen/Qwen2.5-1.5B": {
+   "recalled": {
+    "train": 286,
+    "val": 197,
+    "test": 526
+   },
+   "recalled_by_relation": {
+    "director": [
+     9,
+     1767
+    ],
+    "screenwriter": [
+     28,
+     1658
+    ],
+    "genre": [
+     86,
+     1506
+    ],
+    "producer": [
+     1,
+     1308
+    ],
+    "author": [
+     48,
+     1398
+    ],
+    "composer": [
+     23,
+     869
+    ],
+    "country": [
+     286,
+     810
+    ],
+    "capital": [
+     324,
+     526
+    ],
+    "place of birth": [
+     40,
+     575
+    ],
+    "father": [
+     31,
+     524
+    ],
+    "sport": [
+     61,
+     544
+    ],
+    "occupation": [
+     16,
+     518
+    ],
+    "capital of": [
+     35,
+     238
+    ],
+    "religion": [
+     13,
+     297
+    ],
+    "mother": [
+     5,
+     166
+    ],
+    "color": [
+     3,
+     33
+    ]
+   }
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "recalled": {
+    "train": 670,
+    "val": 420,
+    "test": 1074
+   },
+   "recalled_by_relation": {
+    "director": [
+     235,
+     1767
+    ],
+    "screenwriter": [
+     239,
+     1658
+    ],
+    "genre": [
+     191,
+     1506
+    ],
+    "producer": [
+     28,
+     1308
+    ],
+    "author": [
+     198,
+     1398
+    ],
+    "composer": [
+     118,
+     869
+    ],
+    "country": [
+     407,
+     810
+    ],
+    "capital": [
+     398,
+     526
+    ],
+    "place of birth": [
+     73,
+     575
+    ],
+    "father": [
+     79,
+     524
+    ],
+    "sport": [
+     64,
+     544
+    ],
+    "occupation": [
+     31,
+     518
+    ],
+    "capital of": [
+     41,
+     238
+    ],
+    "religion": [
+     29,
+     297
+    ],
+    "mother": [
+     17,
+     166
+    ],
+    "color": [
+     16,
+     33
+    ]
+   }
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "recalled": {
+    "train": 509,
+    "val": 335,
+    "test": 822
+   },
+   "recalled_by_relation": {
+    "director": [
+     158,
+     1767
+    ],
+    "screenwriter": [
+     172,
+     1658
+    ],
+    "genre": [
+     159,
+     1506
+    ],
+    "producer": [
+     21,
+     1308
+    ],
+    "author": [
+     115,
+     1398
+    ],
+    "composer": [
+     77,
+     869
+    ],
+    "country": [
+     261,
+     810
+    ],
+    "capital": [
+     360,
+     526
+    ],
+    "place of birth": [
+     64,
+     575
+    ],
+    "father": [
+     78,
+     524
+    ],
+    "sport": [
+     76,
+     544
+    ],
+    "occupation": [
+     31,
+     518
+    ],
+    "capital of": [
+     36,
+     238
+    ],
+    "religion": [
+     34,
+     297
+    ],
+    "mother": [
+     15,
+     166
+    ],
+    "color": [
+     9,
+     33
+    ]
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "recalled": {
+    "train": 356,
+    "val": 231,
+    "test": 617
+   },
+   "recalled_by_relation": {
+    "director": [
+     48,
+     1767
+    ],
+    "screenwriter": [
+     126,
+     1658
+    ],
+    "genre": [
+     72,
+     1506
+    ],
+    "producer": [
+     5,
+     1308
+    ],
+    "author": [
+     75,
+     1398
+    ],
+    "composer": [
+     58,
+     869
+    ],
+    "country": [
+     253,
+     810
+    ],
+    "capital": [
+     356,
+     526
+    ],
+    "place of birth": [
+     43,
+     575
+    ],
+    "father": [
+     45,
+     524
+    ],
+    "sport": [
+     36,
+     544
+    ],
+    "occupation": [
+     15,
+     518
+    ],
+    "capital of": [
+     28,
+     238
+    ],
+    "religion": [
+     14,
+     297
+    ],
+    "mother": [
+     9,
+     166
+    ],
+    "color": [
+     21,
+     33
+    ]
+   }
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "recalled": {
+    "train": 264,
+    "val": 177,
+    "test": 458
+   },
+   "recalled_by_relation": {
+    "director": [
+     5,
+     1767
+    ],
+    "screenwriter": [
+     23,
+     1658
+    ],
+    "genre": [
+     65,
+     1506
+    ],
+    "producer": [
+     0,
+     1308
+    ],
+    "author": [
+     37,
+     1398
+    ],
+    "composer": [
+     16,
+     869
+    ],
+    "country": [
+     236,
+     810
+    ],
+    "capital": [
+     319,
+     526
+    ],
+    "place of birth": [
+     46,
+     575
+    ],
+    "father": [
+     39,
+     524
+    ],
+    "sport": [
+     38,
+     544
+    ],
+    "occupation": [
+     13,
+     518
+    ],
+    "capital of": [
+     24,
+     238
+    ],
+    "religion": [
+     26,
+     297
+    ],
+    "mother": [
+     7,
+     166
+    ],
+    "color": [
+     5,
+     33
+    ]
+   }
+  }
+ },
+ "facts": {
+  "fresh": 12737,
+  "by_split": {
+   "train": 3858,
+   "val": 2564,
+   "test": 6315
+  }
+ },
+ "manifest": {
+  "commit": "e6b5cdd6a39dfcef3f19f30794538491686fc163",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-03T22:38:03Z"
+ }
+}

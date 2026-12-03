@@ -1,0 +1,18 @@
+{
+ "director": "{} was directed by",
+ "screenwriter": "The screenplay of {} was written by",
+ "genre": "{} belongs to the genre of",
+ "producer": "{} was produced by",
+ "author": "{} was written by",
+ "composer": "The music of {} was composed by",
+ "country": "{} is located in the country of",
+ "capital": "The capital of {} is the city of",
+ "place of birth": "{} was born in the city of",
+ "father": "{}'s father is named",
+ "sport": "{} plays the sport of",
+ "occupation": "By profession, {} is a",
+ "capital of": "{} is the capital of",
+ "religion": "{} follows the religion of",
+ "mother": "{}'s mother is named",
+ "color": "The color of {} is"
+}

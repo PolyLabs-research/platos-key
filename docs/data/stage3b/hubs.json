@@ -1,0 +1,23 @@
+{
+ "spaces": {
+  "old+new": {
+   "fitting_facts": 10608,
+   "rounds": 60,
+   "last_move": 0.0005597455548509543
+  },
+  "new": {
+   "fitting_facts": 3858,
+   "rounds": 60,
+   "last_move": 0.0006312839603108264
+  }
+ },
+ "manifest": {
+  "commit": "e6b5cdd6a39dfcef3f19f30794538491686fc163",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-03T22:46:14Z"
+ }
+}
