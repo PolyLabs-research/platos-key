@@ -1,0 +1,14 @@
+{
+ "lookup_old": [0.85, 0.96],
+ "lookup_old_lowest_pair": [0.78, null],
+ "lookup_old_in_ten": [0.95, null],
+ "lookup_old_scrambled_highest": [null, 0.005],
+ "lookup_old_pooled_minus_one": [0.02, null],
+ "lookup_refit_minus_old": [-0.01, 0.04],
+ "lookup_old_best_known_minus_least": [-0.05, 0.05],
+ "swap_old": [0.20, 0.32],
+ "swap_old_scrambled": [null, 0.03],
+ "swap_old_over_self": [0.50, 0.72],
+ "swap_refit_minus_old": [null, 0.02],
+ "swap_new_minus_old": [null, 0.0]
+}

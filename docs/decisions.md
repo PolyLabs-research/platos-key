@@ -665,3 +665,40 @@ properties the other models agree on, and a loss for a strong one. That is not a
 averaging models into a better one. It is a case for the narrower use stage 3a also pointed
 at: telling WHERE a model fails. A fact that comes back with another model's key was lost in
 how the key is formed; one that does not was lost further up, or was never there.
+
+## D15. Stage 3b's look: fresh facts (2026-12-03)
+
+PopQA, with every fact dropped whose subject stage 0's facts had: 12,737 facts under 16
+relations, 10,181 subjects, split by subject 30 / 20 / 50 (3,858 training, 2,564 validation,
+6,315 test). Most are kept for testing because the shared space being tested (stage 2's)
+was fitted without any of them. One completion prompt for each relation, the better of two
+on the fresh training facts.
+
+These models recall little of it: Llama 17%, Granite 13%, SmolLM2 9%, Qwen 8%, Falcon 7%
+(30% to 52% on stage 0's facts). Capitals 59% to 73%; directors, authors, producers under 15%.
+
+The look, on the fresh validation facts (2,564 candidates, 2,036 subjects; 3,226 swaps over
+the twenty pairs, 126 in the smallest):
+
+| | stage 2's space, unchanged | refitted with the fresh training facts | fitted on them alone |
+|---|---|---|---|
+| lookup, first hit right (median pair) | 0.931 | 0.944 | 0.941 |
+| lookup, right within ten | 0.986 | 0.988 | 0.989 |
+| swaps through the space (pooled) | 0.259 | 0.245 | 0.215 |
+| ... over the self-swap (0.431) | 0.60 | 0.57 | 0.50 |
+
+- **Lookup carries over whole.** A space fitted on one set of facts finds the subjects of
+  another, of other kinds (films, books, songs, towns), 93% of the time at the first hit,
+  among 2,564. That is higher than on stage 0's own test facts (0.884 among 1,916); these
+  subjects' names may simply be more distinctive. Scrambled: 0.001. A pooled index of four
+  models: 0.981.
+- **How well known the subject is makes no difference to lookup**: 0.941, 0.946, 0.920, 0.929
+  from the least-viewed quarter of subjects to the most-viewed.
+- **Swaps work, and keep less.** 0.26 through the old space against a self-swap of 0.43,
+  so 60% of it, where stage 0's facts gave 93% and the post reports 73%. By relation it runs
+  from 0.88 (genre) and 0.89 (country) to 0.50 (capital), 0.30 (author), 0.27 (director) and
+  0.17 (screenwriter): the same picture as stage 1, on other facts. The post's facts are
+  probably these, and our figure on them is below the post's, not above.
+- **Refitting with the fresh facts does not help swaps** (0.245 against 0.259) and the space
+  fitted on the fresh facts alone is worse (0.215): it has 3,858 fitting facts, the old one
+  6,750.

@@ -307,6 +307,7 @@ def summary(res: dict) -> dict:
     for which in SPACES:
         out[f"swap_{which}_over_self"] = out[f"swap_{which}"] / out["swap_self"]
     out["swap_refit_minus_old"] = out["swap_old+new"] - out["swap_old"]
+    out["swap_new_minus_old"] = out["swap_new"] - out["swap_old"]
     return out
 
 
