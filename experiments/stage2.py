@@ -169,15 +169,16 @@ def cmd_hubs():
 class Kit:
     """Everything an evaluation needs that does not depend on the pair."""
 
-    def __init__(self, split: str):
+    def __init__(self, split: str, with_bases: bool = True):
         self.split = split
         self.fact_list = facts_mod.all_facts()
         self.stores = {m: ex.Store(m) for m in ex.MODELS}
         self.at = layers()
         self.hubs = {(which, k): hub_mod.load(hub_path(which, k)) for which in SETS for k in KS_OF[which]}
         self.without = {(which, m): hub_mod.load(hub_path(which, K, m)) for which in SETS for m in ex.MODELS}
+        # the pair rotations need each view decomposed again; a stage that uses only the saved spaces does not
         self.bases = {which: bases_for(self.stores, fit_rows(self.fact_list, self.stores, which), view_keys())
-                      for which in SETS}
+                      for which in SETS} if with_bases else {}
         self._fits = {}
 
     def view(self, model: str, role: str) -> tuple[str, int]:
