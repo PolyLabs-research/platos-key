@@ -1,0 +1,22 @@
+{
+ "swap_hub_over_direct_all": [0.95, null],
+ "swap_hub_over_direct_all_lowest": [0.85, null],
+ "swap_hub_all": [0.37, 0.47],
+ "lookup_hub_over_direct_all": [0.98, null],
+ "lookup_hub_over_direct_all_lowest": [0.95, null],
+ "lookup_hub_all": [0.80, 0.93],
+ "swap_newcomer_donor_over_hub_all": [0.93, null],
+ "swap_newcomer_recipient_over_hub_all": [0.93, null],
+ "lookup_newcomer_query_over_hub_all": [0.97, null],
+ "lookup_newcomer_index_over_hub_all": [0.97, null],
+ "swap_scrambled_all_highest": [null, 0.12],
+ "lookup_scrambled_all_highest": [null, 0.01],
+ "crowd_all_four_minus_one": [0.0, 0.06],
+ "crowd_all_four_minus_best_one": [null, 0.01],
+ "lookup_pooled_minus_hub_all": [0.03, null],
+ "swap_k256_over_k512_all": [0.90, null],
+ "lookup_k256_over_k512_all": [0.97, null],
+ "swap_hub_minus_star_all": [0.02, null],
+ "swap_all_minus_five": [0.01, null],
+ "lookup_all_minus_five": [0.01, null]
+}

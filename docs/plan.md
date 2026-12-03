@@ -33,7 +33,12 @@ Agreed with Michael on 2026-12-02 (D1). Each stage ends with a short report and 
   swaps through it against pair by pair; a real model as the hub against a made-up middle;
   a model added to a space built without it; the average of several donors' keys against
   one donor's.
-- **Stage 3. Fresh facts.** A second, more varied set of facts from another source, and a
+- **Stage 3a. Before and after tuning.** (Added 2026-12-03, D8.) Each base model beside its
+  own chat-tuned version, on the same prompts: how far tuning moved the keys and where;
+  whether the tuned model still reads the base model's keys with no map at all; for facts
+  whose recall changed, whether the base model's key restores them; and whether the tuned
+  model joins the shared space as its base did.
+- **Stage 3b. Fresh facts.** A second, more varied set of facts from another source, and a
   registered test of lookup on it. Stage 0's facts are one public set with an odd mix.
 - **Stage 4. Pointer or fact?** Teach one model made-up facts, transplant its states for the
   made-up subjects, and see whether the recipient gives the made-up answers. By layer.

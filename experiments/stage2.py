@@ -421,6 +421,17 @@ def summary(res: dict) -> dict:
         out[f"crowd_{which}_four_minus_one"] = float(np.mean(by_n[4]) - np.mean(by_n[1]))
         out[f"crowd_{which}_four_minus_best_one"] = float(np.mean(np.array(four) - np.array(best_one)))
         out[f"crowd_{which}_four_and_own"] = float(np.mean(with_own))
+    # comparisons the predictions name
+    def ratio(table, top, bottom, first=False):
+        pick = (lambda v: v[0]) if first else (lambda v: v)
+        return med(pick(table[p][top]) / pick(table[p][bottom]) for p in pairs)
+
+    out["swap_hub_minus_star_all"] = out["swap_hub_over_direct_all"] - out["swap_star_over_direct_all"]
+    out["swap_k256_over_k512_all"] = ratio(swaps, "hub_all_k256", f"hub_all_k{K}")
+    out["lookup_k256_over_k512_all"] = ratio(look, "hub_all_k256", f"hub_all_k{K}", first=True)
+    out["swap_all_minus_five"] = out["swap_hub_all"] - out["swap_hub_five"]
+    out["lookup_all_minus_five"] = out["lookup_hub_all"] - out["lookup_hub_five"]
+    out["lookup_pooled_minus_hub_all"] = med(look[p]["pooled_index_all"][0] - look[p][f"hub_all_k{K}"][0] for p in pairs)
     out["crowd_self"] = float(np.mean([crowds[b]["self"] for b in ex.MODELS]))
     out["swap_self"] = med(swaps[p]["self"] for p in pairs)
     out["swap_direct_stage0"] = med(swaps[p]["direct_stage0"] for p in pairs)

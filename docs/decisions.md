@@ -352,3 +352,49 @@ agree on your other points."
 - **Next, in this order** (`docs/plan.md`, renumbered): stage 2 the shared space; stage 3 a
   fresh, more varied set of facts with a registered lookup test; stage 4 the planted made-up
   facts; stage 5 the central model.
+
+## D8. Stage 2's look; a test of base against chat-tuned models is added (2026-12-03)
+
+**Added to the plan.** Michael, on the first signs from the shared space: "this actually
+seems like it could have real world use for model development". I offered a test aimed at
+that: each base model beside its own chat-tuned version. His answer: "Agree, add the base vs
+chat-tuned test". It is stage 3a in `docs/plan.md`. The five tuned versions are fetched
+(24.5 GB; the data disk is down to 25 GB free).
+
+**The shared space, as built** (`platos_key/hub.py`, `experiments/stage2.py`):
+
+- A view is a model at a layer. Each model has a layer where it best receives a swap, one
+  its key is best taken from, and one where lookup is best, chosen by rule from validation
+  data already on disk (`platos_key/inputs/hub_layers.json`). One layer a model would not
+  do: Qwen receives best at layer 6 and gives best at 12. Thirteen views in all.
+- Every view gets one rotation into a common space, all fitted together (generalised
+  Procrustes), on training facts only. The fitting stops at 60 rounds, short of settling
+  (the middle still moves 0.02% to 0.07% a round); fitted for 600 rounds the figures move by
+  under a point, so 60 stands.
+- Compared at 512 dimensions. Two sets of fitting facts: the 1,247 all five recall, and all
+  6,750 training facts.
+
+**The look** (validation facts; 225 to 360 swaps a pair, lookup among 980; medians of 20 pairs):
+
+| | pair rotation | shared space | through a real third model | a model added afterwards | scrambled |
+|---|---|---|---|---|---|
+| swaps, fitted on all training facts | 0.42 | 0.43 | 0.97 of the pair's | 1.00 of the shared | 0.07 at most |
+| lookup, the same | 0.89 | 0.91 | 1.01 | 1.00 | 0.004 at most |
+| swaps, fitted on facts all five recall | 0.38 | 0.40 | 0.96 | 0.98 to 1.01 | 0.08 |
+| lookup, the same | 0.86 | 0.88 | 1.01 | 1.00 | 0.004 |
+
+- The shared space costs nothing against a rotation for each pair; if anything it is a
+  little better (1.04 for swaps, 1.02 for lookup).
+- Fitting on every training fact beats fitting on the facts the models recall (the post's
+  choice): 0.43 against 0.40 for swaps, 0.91 against 0.88 for lookup.
+- Its size hardly matters from 256 dimensions up (swaps 0.42, 0.43, 0.43, 0.44 at 256, 512,
+  1,024, 1,536).
+- A model added to a space built without it does as well as one fitted in.
+- **The crowd.** Among facts all five recall (171 swaps a recipient, so rough): one donor
+  0.47, the mean of two 0.49, three 0.49, four 0.49. Averaging protects against a poor donor;
+  it does not beat the best one (0.03 below). Four donors and the recipient's own key: 0.51,
+  the same as its own key alone (0.50).
+- **A pooled index.** Looking a key up against the mean of four other models' keys finds the
+  subject 96.5% of the time, against 91% for one model's keys.
+- The recipient's own key sent through the shared space and back loses some (0.42 against
+  0.48): 512 dimensions do not hold all a key says.
