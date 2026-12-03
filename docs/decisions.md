@@ -619,3 +619,49 @@ than simply asking the best one. Whatever this is good for, it is not a cheap wa
 accurate model. It does show that a key from other models carries something a model can use
 and its own key lacked, for about one wrong fact in twelve, and for nearly half of those
 the other four all know.
+
+## D14. Stage 5a: the test facts, read once. All seven predictions hold (2026-12-03)
+
+Predictions and bars committed and pushed at 8af663a (21:59:02 UTC); the reading started at
+21:59:05 at that commit, ran once without a crash, was written at 22:10:32, committed unread
+(d7b28d7) and then judged. Five models, 1,916 test facts each.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 right with the crowd's key, minus with its own | -0.005 (0.401 against 0.406) | -0.04 to +0.01 | holds |
+| P1 the crowd's key and its own averaged, minus its own | -0.001 | -0.03 to +0.015 | holds |
+| P2 of the facts it gets wrong, brought back | 0.092 (control 0.027) | 0.05 to 0.12, 0.03 over the control | holds |
+| P3 of the facts it gets right, kept | 0.853 | 0.80 to 0.90 | holds |
+| P4 brought back where all four others recall | 0.430 (0.333 over its control) | 0.30 to 0.60, 0.15 over | holds |
+| P4 brought back where none does | 0.020 | 0.06 or less | holds |
+| P5 Falcon / Llama, crowd's key minus own | +0.041 / -0.063 | +0.01 or more / -0.03 or less | holds |
+| P6 near misses minus the rest | +0.164 (0.193 against 0.029) | +0.06 or more | holds |
+| P7 answer one of at most 31: crowd's key minus own | +0.014 | -0.02 or more | holds |
+| P7 answer one of many: the same | -0.031 | -0.01 or less | holds |
+| P7 brought back, few answers minus many | +0.077 (0.129 against 0.052) | +0.03 or more | holds |
+
+**The answer to the owner's question is no, as he meant it.** A model that reads the mean of
+the other four models' keys in place of its own is right as often as before, not more
+(40.1% against 40.6%). The crowd's key brings back about one fact in eleven that the model
+got wrong and loses about one in seven that it got right, and the two cancel.
+
+What the reading does show:
+
+- **A key from other models carries something a model can use that its own key lacked.**
+  9.2% of wrong facts come back, against 2.7% for the crowd's key for a different fact and
+  3.4% for the model's own key merely passed through the shared space.
+- **It is what the others agree on that comes back**: 2% where no other model recalls the
+  fact, 10%, 22% and 32% where one, two and three do, 43% where all four do.
+- **And what the model nearly had**: 19% where the answer was already in its top five, 3%
+  where it was not.
+- **Broad properties, not particular things**: a person's language (43% of the wrong ones
+  brought back), sport (23%), a landmark's country or continent (16%); a person's mother or
+  father (2 to 3%), occupation (2%), a company's chief executive (4%).
+- **The weakest model gains and the strongest loses**: Falcon +4.1 points, Llama -6.3.
+
+For stage 5b (writing a change into a model's weights): the plan made it depend on stage 5a
+showing something to gain. Read plainly it shows a small gain for a weak model, on broad
+properties the other models agree on, and a loss for a strong one. That is not a case for
+averaging models into a better one. It is a case for the narrower use stage 3a also pointed
+at: telling WHERE a model fails. A fact that comes back with another model's key was lost in
+how the key is formed; one that does not was lost further up, or was never there.

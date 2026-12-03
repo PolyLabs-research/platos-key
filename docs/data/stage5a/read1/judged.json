@@ -1,0 +1,114 @@
+{
+ "crowd_minus_own": {
+  "measured": -0.005010438413361129,
+  "bar": [
+   -0.04,
+   0.01
+  ],
+  "holds": true
+ },
+ "crowd_and_own_minus_own": {
+  "measured": -0.0009394572025052117,
+  "bar": [
+   -0.03,
+   0.015
+  ],
+  "holds": true
+ },
+ "brought_back_by_crowd": {
+  "measured": 0.09205903021784961,
+  "bar": [
+   0.05,
+   0.12
+  ],
+  "holds": true
+ },
+ "brought_back_minus_control": {
+  "measured": 0.06470898540531037,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "kept_by_crowd": {
+  "measured": 0.852880658436214,
+  "bar": [
+   0.8,
+   0.9
+  ],
+  "holds": true
+ },
+ "brought_back_when_4_others_recall": {
+  "measured": 0.43010752688172044,
+  "bar": [
+   0.3,
+   0.6
+  ],
+  "holds": true
+ },
+ "brought_back_4_others_minus_control": {
+  "measured": 0.33333333333333337,
+  "bar": [
+   0.15,
+   null
+  ],
+  "holds": true
+ },
+ "brought_back_when_0_others_recall": {
+  "measured": 0.01993253603189206,
+  "bar": [
+   null,
+   0.06
+  ],
+  "holds": true
+ },
+ "crowd_minus_own_falcon3": {
+  "measured": 0.04070981210855951,
+  "bar": [
+   0.01,
+   null
+  ],
+  "holds": true
+ },
+ "crowd_minus_own_llama3": {
+  "measured": -0.06263048016701467,
+  "bar": [
+   null,
+   -0.03
+  ],
+  "holds": true
+ },
+ "brought_back_near_minus_far": {
+  "measured": 0.16421628644111605,
+  "bar": [
+   0.06,
+   null
+  ],
+  "holds": true
+ },
+ "crowd_minus_own_few_answers": {
+  "measured": 0.01438979963570125,
+  "bar": [
+   -0.02,
+   null
+  ],
+  "holds": true
+ },
+ "crowd_minus_own_many_answers": {
+  "measured": -0.031051344743276255,
+  "bar": [
+   null,
+   -0.01
+  ],
+  "holds": true
+ },
+ "brought_back_few_minus_many": {
+  "measured": 0.07668702440146219,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ }
+}
