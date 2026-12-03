@@ -1,0 +1,96 @@
+{
+ "layers": {
+  "Qwen/Qwen2.5-1.5B": {
+   "write": 6,
+   "read": 12,
+   "look": 14
+  },
+  "meta-llama/Llama-3.2-3B": {
+   "write": 8,
+   "read": 8,
+   "look": 14
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "write": 14,
+   "read": 10,
+   "look": 12
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "write": 6,
+   "read": 22,
+   "look": 6
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "write": 4,
+   "read": 20,
+   "look": 16
+  }
+ },
+ "hubs": [
+  {
+   "facts": "five",
+   "k": 256,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.000711602944732305,
+   "fitting_facts": 1247
+  },
+  {
+   "facts": "five",
+   "k": 512,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.0006290098311203645,
+   "fitting_facts": 1247
+  },
+  {
+   "facts": "five",
+   "k": 1024,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.0002308501558302025,
+   "fitting_facts": 1247
+  },
+  {
+   "facts": "all",
+   "k": 256,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.0006877538874301423,
+   "fitting_facts": 6750
+  },
+  {
+   "facts": "all",
+   "k": 512,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.0005984536756260813,
+   "fitting_facts": 6750
+  },
+  {
+   "facts": "all",
+   "k": 1024,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.0005455564023424522,
+   "fitting_facts": 6750
+  },
+  {
+   "facts": "all",
+   "k": 1536,
+   "views": 13,
+   "rounds": 60,
+   "last_move": 0.00042894603193902546,
+   "fitting_facts": 6750
+  }
+ ],
+ "manifest": {
+  "commit": "03e0b0a3e00e803b483d8c6778547792b7627cad",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-03T11:17:16Z"
+ }
+}
