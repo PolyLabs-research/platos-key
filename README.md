@@ -10,11 +10,14 @@ word "France", rotate and scale it into the first model's space, put it where th
 model's state for "Germany" was, and the first model answers "Paris".
 
 This repository first checks that result on small models (stage 0), then asks what the post
-does not: where two networks are alike and where being alike is enough for a transplant to
-work (stage 1), whether a transplanted state carries a fact or only points at a subject
-(stage 2), and whether several models can be combined into, or used to improve, one central
-model (stage 3). The plan is in `docs/plan.md`; what was decided and found, in
-`docs/decisions.md`.
+does not: where two networks are alike and whether being alike is enough for a transplant
+to work (stage 1); whether one shared space can serve all the models, as an index to look
+things up in (stage 2); what tuning a model for chat does to its states (stage 3a); whether
+it all holds on a fresh set of facts (3b); whether a transplanted state carries a fact or
+only points at a subject (stage 4); and whether several models can be used to improve one
+(stage 5). The plan is in `docs/plan.md`; what was decided and found, stage by stage, in
+`docs/decisions.md`. Every stage's predictions were written down before its test facts were
+read (`docs/predictions/`).
 
 ## How it is run
 
@@ -29,8 +32,8 @@ model (stage 3). The plan is in `docs/plan.md`; what was decided and found, in
 
 ## This machine
 
-- `data` is a link to `/media/michael/disk2/platos-key-data` (models, saved keys, scans);
-  nothing heavy lives in the repository.
+- `data` is a link to a folder on a data disk (models, saved keys, scans); nothing heavy
+  lives in the repository.
 - `.venv` holds only pytest. PyTorch and transformers are borrowed from ComfyUI's
   environment through a `.pth` file (`~/comfy-env`, torch 2.13 for ROCm), because the root
   disk has no room for a second copy. Every result records the versions it ran with.
@@ -44,3 +47,14 @@ model (stage 3). The plan is in `docs/plan.md`; what was decided and found, in
 .venv/bin/python -m experiments.stage0 templates | extract | scan | scan-report | read NAME
 .venv/bin/python -m experiments.stage0_read judge NAME
 ```
+
+## Licence
+
+Copyright 2026 PolyLabs Research.
+
+- **Code** is under the [Apache License 2.0](LICENSE): `platos_key/`, `experiments/`, `scripts/` and `tests/`.
+- **Everything else** is under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0): the plan, the decisions log,
+  the predictions and every result and record in `docs/`. Credit "PolyLabs Research, platos-key" with a link to this
+  repository.
+- **The facts** in `platos_key/inputs/lre/` are Hernandez et al.'s, under the MIT licence that sits beside them.
+- **The models** are not in the repository; their makers' own terms apply to them.

@@ -1,0 +1,11 @@
+platos-key
+Copyright 2026 PolyLabs Research
+
+The code is licensed under the Apache License, Version 2.0 (LICENSE). The documentation, the plan, the decisions log,
+the predictions, and the results and records in docs/ are licensed under the Creative Commons Attribution 4.0
+International licence (LICENSE-CC-BY-4.0). README.md, under "Licence", says which is which.
+
+The facts in platos_key/inputs/lre/ are from Hernandez et al., "Linearity of Relation Decoding in Transformer Language
+Models" (github.com/evandez/relations), Copyright (c) 2022 Evan Hernandez, under the MIT licence kept beside them.
+
+The language models this project runs are not in this repository; their makers' own terms apply to them.

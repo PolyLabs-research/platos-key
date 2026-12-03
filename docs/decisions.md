@@ -2,7 +2,7 @@
 
 ## D1. The plan, and the go for stages 0 and 1 (2026-12-02)
 
-Michael asked to play with the post's idea on small local models, with the approach of the
+The owner asked to play with the post's idea on small local models, with the approach of the
 microwave-background search (look for likeness across the networks) and with the thought of
 updating a central model to combine or refine. I proposed `docs/plan.md`; his answer:
 "Sounds good, proceed". He believed he already had access to the gated small models.
@@ -212,7 +212,7 @@ The post's dark-memory result (facts a model holds but does not recall) was not 
 
 A look on training and validation facts. The test facts were not touched and nothing here
 was predicted beforehand, so these are findings to test, not results. Outputs are in
-`docs/data/stage1`. Michael asked during the stage whether the idea could become a search
+`docs/data/stage1`. The owner asked during the stage whether the idea could become a search
 engine for the internals of models, and agreed to three additions on lookup; they are in
 part 4.
 
@@ -341,7 +341,7 @@ facts are one public set with an odd mix.
 
 ## D7. Stages 0 and 1 stand; the repository goes to GitHub; the order of what is next (2026-12-03)
 
-I reported stages 0 and 1 and put three questions. Michael's answer: "They stand, push,
+I reported stages 0 and 1 and put three questions. The owner's answer: "They stand, push,
 agree on your other points."
 
 - **Stages 0 and 1 stand** as written (D5, D6).
@@ -355,7 +355,7 @@ agree on your other points."
 
 ## D8. Stage 2's look; a test of base against chat-tuned models is added (2026-12-03)
 
-**Added to the plan.** Michael, on the first signs from the shared space: "this actually
+**Added to the plan.** The owner, on the first signs from the shared space: "this actually
 seems like it could have real world use for model development". I offered a test aimed at
 that: each base model beside its own chat-tuned version. His answer: "Agree, add the base vs
 chat-tuned test". It is stage 3a in `docs/plan.md`. The five tuned versions are fetched
@@ -556,3 +556,24 @@ So, for these five families:
 Not known from this: why Falcon. Nothing here looks inside the tuning; it only locates the
 harm at the key. And for Qwen the brought-back figure (0.17) is barely above its control
 (0.13) on 87 facts, so for Qwen nothing is shown.
+
+## D12. What is next, and where the repository lives (2026-12-03)
+
+I reported stage 3a and put three questions. The owner's answer: "Yes to all, put it under
+Polylabs yes."
+
+- **The crowd's key in a model's own prompt is brought forward** (stage 5a in the plan, run
+  now). He had asked: "if we can identify the shared facts, we can average between the
+  models to improve the accuracy?" Two corrections went with my answer: what the models must
+  share is the prompts, not the knowledge (stage 2 fitted best on every training fact,
+  recalled or not); and what averaging had improved so far was lookup and the quality of a
+  transplanted key, never a model's own answers, because every swap so far was among facts
+  the recipient already recalls. Stage 5a asks the question as he meant it.
+- **Fresh facts: PopQA** (Mallen et al. 2023; 14,267 facts, 16 relations, MIT licence, with
+  each subject's Wikipedia page views). Mostly one-among-many answers, which stage 0's facts
+  lack, and probably the post's own data (it speaks of 16 relations, capitals and authors
+  among them). Stage 3b.
+- **The repository moves under PolyLabs Research**, `PolyLabs-research/platos-key`. He did
+  not say public, so it stays private until he does. It now carries the licences his other
+  repositories carry (code Apache-2.0, everything else CC BY 4.0), and these documents say
+  "the owner" where they named him, as the others do.

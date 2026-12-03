@@ -1,6 +1,6 @@
 # Plan
 
-Agreed with Michael on 2026-12-02 (D1). Each stage ends with a short report and his go or stop.
+Agreed with the owner on 2026-12-02 (D1). Each stage ends with a short report and his go or stop.
 
 ## What is being asked
 
@@ -42,8 +42,13 @@ Agreed with Michael on 2026-12-02 (D1). Each stage ends with a short report and 
   registered test of lookup on it. Stage 0's facts are one public set with an odd mix.
 - **Stage 4. Pointer or fact?** Teach one model made-up facts, transplant its states for the
   made-up subjects, and see whether the recipient gives the made-up answers. By layer.
-- **Stage 5. A central model.** The facts a model holds but fails to recall. Last, and only
-  if the earlier parts show something to gain: writing the change into a model's weights.
+- **Stage 5a. The crowd's key in a model's own prompt.** (Brought forward on 2026-12-03,
+  D12; run before 3b.) For every fact, replace a model's key for the subject, in its own
+  prompt, with the mean of the other models' keys from the shared space. Does that bring back
+  facts it gets wrong? Does it keep the ones it gets right? Would it answer more facts
+  correctly if it always used that key?
+- **Stage 5b. A central model.** Last, and only if the earlier parts show something to gain:
+  writing the change into a model's weights.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next
