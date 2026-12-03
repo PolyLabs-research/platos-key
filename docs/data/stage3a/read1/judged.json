@@ -1,0 +1,138 @@
+{
+ "lookup_no_map_at_write_layer": {
+  "measured": 0.9973903966597076,
+  "bar": [
+   0.97,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_no_map_at_write_layer_lowest": {
+  "measured": 0.9431106471816283,
+  "bar": [
+   0.88,
+   null
+  ],
+  "holds": true
+ },
+ "into_tuned_other_over_own": {
+  "measured": 1.0309734513274336,
+  "bar": [
+   0.93,
+   null
+  ],
+  "holds": true
+ },
+ "into_tuned_other_over_own_lowest": {
+  "measured": 1.0025125628140703,
+  "bar": [
+   0.85,
+   null
+  ],
+  "holds": true
+ },
+ "falcon_tuned_reads_base_key_minus_own": {
+  "measured": 0.10230179028132996,
+  "bar": [
+   0.05,
+   null
+  ],
+  "holds": true
+ },
+ "falcon_base_reads_tuned_key_over_own": {
+  "measured": 0.6612021857923497,
+  "bar": [
+   null,
+   0.75
+  ],
+  "holds": true
+ },
+ "into_base_other_over_own": {
+  "measured": 0.9613899613899614,
+  "bar": [
+   0.88,
+   null
+  ],
+  "holds": true
+ },
+ "into_tuned_brought_back_at_write_layer": {
+  "measured": 0.23452768729641693,
+  "bar": [
+   0.17,
+   0.33
+  ],
+  "holds": true
+ },
+ "into_tuned_brought_back_minus_control": {
+  "measured": 0.1800638556970327,
+  "bar": [
+   0.1,
+   null
+  ],
+  "holds": true
+ },
+ "into_base_brought_back_at_write_layer": {
+  "measured": 0.14612676056338028,
+  "bar": [
+   0.08,
+   0.23
+  ],
+  "holds": true
+ },
+ "into_base_brought_back_minus_control": {
+  "measured": 0.09439118900372048,
+  "bar": [
+   0.05,
+   null
+  ],
+  "holds": true
+ },
+ "into_tuned_kept": {
+  "measured": 0.9663716814159292,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "into_base_kept": {
+  "measured": 0.9633333333333334,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "shared_lookup_base_rotation_over_base": {
+  "measured": 0.9961822068575976,
+  "bar": [
+   0.96,
+   null
+  ],
+  "holds": true
+ },
+ "other_families_base_over_own_rotation": {
+  "measured": 1.0306769449340947,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "other_families_base_rotation": {
+  "measured": 0.4754936411510431,
+  "bar": [
+   0.4,
+   0.55
+  ],
+  "holds": true
+ },
+ "chat_among_base_bare_at_write_layer": {
+  "measured": 0.9911273486430061,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ }
+}

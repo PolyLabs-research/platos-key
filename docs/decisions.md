@@ -508,3 +508,51 @@ A fault found by the smoke test and mended before the look: the control for "bro
 first allowed another fact with the SAME answer, which brings an answer back by coincidence
 (it read 0.24 to 0.30, above the real figure). It now takes a fact with a different answer.
 By-layer work is done on every fourth layer: the full set took hours on a shared machine.
+
+## D11. Stage 3a: the test facts, read once. All seven predictions hold (2026-12-03)
+
+Predictions and bars committed and pushed at 8cffb62 (19:03:39 UTC); the reading started at
+19:03:41 at that commit, ran once without a crash, was written at 21:41:52, committed unread
+(26f1a51) and then judged. Test facts; lookup among 1,916; at each model's write layer.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 lookup of one model's key among the other's, no map | 0.997 (lowest pair 0.943) | 0.97 (0.88) or more | holds |
+| P2 the tuned model reads the base's key, over its own | 1.031 (lowest 1.003) | 0.93 (0.85) or more | holds |
+| P3 tuned Falcon: the base's key minus its own | +0.102 | +0.05 or more | holds |
+| P3 base Falcon: the tuned key over its own | 0.661 | 0.75 or less | holds |
+| P3 the five together: tuned key in the base, over its own | 0.961 | 0.88 or more | holds |
+| P4 facts lost in tuning, brought back by the base's key | 0.235 of 921 (control 0.054) | 0.17 to 0.33, 0.10 over the control | holds |
+| P4 facts gained in tuning, carried to the base | 0.146 of 568 (control 0.052) | 0.08 to 0.23, 0.05 over the control | holds |
+| P5 the answer kept where both recall | 0.966 and 0.963 | 0.95 or more | holds |
+| P6 lookup across families with the base's rotation, over the base's | 0.996 | 0.96 or more | holds |
+| P6 swaps from other families, base's rotation over a fresh one | 1.031 (0.475 against 0.443) | 0.95 or more; 0.40 to 0.55 | holds |
+| P7 a key from inside the chat format finds the bare one | 0.991 | 0.95 or more | holds |
+
+By pair, on the test facts:
+
+| | Qwen | Llama | Granite | SmolLM2 | Falcon |
+|---|---|---|---|---|---|
+| likeness of the two models' keys | 0.99 | 0.84 | 0.83 | 0.96 | 0.83 |
+| lookup, no map | 1.00 | 1.00 | 0.94 | 1.00 | 0.99 |
+| into the tuned model: its own key / the base's | 0.50 / 0.50 | 0.53 / 0.53 | 0.49 / 0.53 | 0.40 / 0.41 | 0.46 / 0.56 |
+| into the base model: its own key / the tuned one's | 0.50 / 0.50 | 0.57 / 0.55 | 0.45 / 0.43 | 0.42 / 0.41 | 0.47 / 0.31 |
+| lost in tuning: count, brought back, control | 87, 0.17, 0.13 | 244, 0.21, 0.03 | 237, 0.27, 0.03 | 157, 0.16, 0.08 | 196, 0.31, 0.07 |
+
+So, for these five families:
+
+- **Tuning for chat moves the keys, by very different amounts, and leaves them as usable as
+  before.** A tuned model reads its base's keys with no map at least as well as its own, and
+  a subject found in one is found in the other.
+- **What a base model's index holds stays good after tuning.** The base's rotation into the
+  shared space serves the tuned model unchanged, for lookup and for swaps from other
+  families, and a key taken inside the chat format is the same key.
+- **The method tells a developer where tuning did harm.** Falcon's tuning left it with keys
+  that work worse than its base's, in either model; the other four show nothing like it.
+- **Part of what tuning cost is in the key, and most of it is not.** The base's key brings
+  back 23.5% of the facts tuning lost (5.4% by the control). So for about one lost fact in
+  five the fault is in how the key is formed; for the rest it is above the write layer.
+
+Not known from this: why Falcon. Nothing here looks inside the tuning; it only locates the
+harm at the key. And for Qwen the brought-back figure (0.17) is barely above its control
+(0.13) on 87 facts, so for Qwen nothing is shown.
