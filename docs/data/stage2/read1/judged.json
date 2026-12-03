@@ -1,0 +1,162 @@
+{
+ "swap_hub_over_direct_all": {
+  "measured": 1.038500779640788,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "swap_hub_over_direct_all_lowest": {
+  "measured": 0.9675090252707581,
+  "bar": [
+   0.85,
+   null
+  ],
+  "holds": true
+ },
+ "swap_hub_all": {
+  "measured": 0.43923872840488787,
+  "bar": [
+   0.37,
+   0.47
+  ],
+  "holds": true
+ },
+ "lookup_hub_over_direct_all": {
+  "measured": 1.023209161258022,
+  "bar": [
+   0.98,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_hub_over_direct_all_lowest": {
+  "measured": 1.0023364485981308,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_hub_all": {
+  "measured": 0.8843945720250521,
+  "bar": [
+   0.8,
+   0.93
+  ],
+  "holds": true
+ },
+ "swap_newcomer_donor_over_hub_all": {
+  "measured": 0.9966719826345051,
+  "bar": [
+   0.93,
+   null
+  ],
+  "holds": true
+ },
+ "swap_newcomer_recipient_over_hub_all": {
+  "measured": 0.9900015820281601,
+  "bar": [
+   0.93,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_newcomer_query_over_hub_all": {
+  "measured": 0.9976661434552446,
+  "bar": [
+   0.97,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_newcomer_index_over_hub_all": {
+  "measured": 1.0,
+  "bar": [
+   0.97,
+   null
+  ],
+  "holds": true
+ },
+ "swap_scrambled_all_highest": {
+  "measured": 0.058704453441295545,
+  "bar": [
+   null,
+   0.12
+  ],
+  "holds": true
+ },
+ "lookup_scrambled_all_highest": {
+  "measured": 0.0031315240083507304,
+  "bar": [
+   null,
+   0.01
+  ],
+  "holds": true
+ },
+ "crowd_all_four_minus_one": {
+  "measured": 0.03360433604336044,
+  "bar": [
+   0.0,
+   0.06
+  ],
+  "holds": true
+ },
+ "crowd_all_four_minus_best_one": {
+  "measured": -0.010298102981029822,
+  "bar": [
+   null,
+   0.01
+  ],
+  "holds": true
+ },
+ "lookup_pooled_minus_hub_all": {
+  "measured": 0.06341336116910229,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "swap_k256_over_k512_all": {
+  "measured": 0.9502510589357347,
+  "bar": [
+   0.9,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_k256_over_k512_all": {
+  "measured": 0.9953289886292367,
+  "bar": [
+   0.97,
+   null
+  ],
+  "holds": true
+ },
+ "swap_hub_minus_star_all": {
+  "measured": 0.07330201106897682,
+  "bar": [
+   0.02,
+   null
+  ],
+  "holds": true
+ },
+ "swap_all_minus_five": {
+  "measured": 0.03343938924545237,
+  "bar": [
+   0.01,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_all_minus_five": {
+  "measured": 0.037839248434238026,
+  "bar": [
+   0.01,
+   null
+  ],
+  "holds": true
+ }
+}

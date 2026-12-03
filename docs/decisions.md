@@ -398,3 +398,56 @@ chat-tuned test". It is stage 3a in `docs/plan.md`. The five tuned versions are 
   subject 96.5% of the time, against 91% for one model's keys.
 - The recipient's own key sent through the shared space and back loses some (0.42 against
   0.48): 512 dimensions do not hold all a key says.
+
+## D9. Stage 2: the test facts, read once. All nine predictions hold (2026-12-03)
+
+Predictions and bars committed and pushed at 1b23a31 (12:07:23 UTC); the reading started at
+12:07:25 at that commit, ran once without a crash, was written at 14:10:39, committed unread
+(2bfab71) and then judged. It took two hours where forty minutes were expected: it shared a
+processor core with another session's job until I moved it.
+
+Space fitted on all training facts, 512 dimensions; medians of twenty pairs; 472 to 689 swaps
+a pair, lookup among 1,916 test facts, 369 crowd swaps a recipient.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 swaps, shared space over pair rotation | 1.039 (lowest pair 0.968) | 0.95 (0.85) or more | holds |
+| P1 swaps through the shared space | 0.439 | 0.37 to 0.47 | holds |
+| P2 lookup, shared space over pair rotation | 1.023 (lowest 1.002) | 0.98 (0.95) or more | holds |
+| P2 lookup through the shared space | 0.884 | 0.80 to 0.93 | holds |
+| P3 a model added afterwards, swaps | 0.997 as donor, 0.990 as recipient | 0.93 or more | holds |
+| P3 a model added afterwards, lookup | 0.998 as query, 1.000 as index | 0.97 or more | holds |
+| P4 controls | swaps 0.059, lookup 0.003 at most | 0.12, 0.01 or less | holds |
+| P5 four donors minus the average one | +0.034 | 0.00 to 0.06 | holds |
+| P5 four donors minus the best one | -0.010 | +0.01 or less | holds |
+| P6 pooled index minus one model's | +0.063 | 0.03 or more | holds |
+| P7 256 dimensions against 512 | swaps 0.950, lookup 0.995 | 0.90, 0.97 or more | holds |
+| P8 made-up middle minus a real model as hub | +0.073 | 0.02 or more | holds |
+| P9 all training facts minus the recalled ones | swaps +0.033, lookup +0.038 | 0.01 or more | holds |
+
+So:
+
+- **One rotation for each model's layer does the work of a rotation for every pair**, and a
+  shade better: the shared space beats the pair's own rotation in 18 of 20 pairs for swaps
+  (0.439 against 0.427) and in all 20 for lookup (0.884 against 0.861).
+- **A model joins a finished space** with one fit of its own, at no loss.
+- **More fitting facts help**, including facts the models get wrong. The post fitted only
+  on facts both models recall.
+- **256 dimensions are nearly enough**; 1,536 give 0.446 against 0.429 for swaps.
+- **Averaging donors' keys guards against a poor donor and does not beat the best one**
+  (one 0.480, two 0.503, three 0.510, four 0.514; the best single donor 0.010 above four).
+- **An index pooled over four models is better than any one's**: first hit right 0.958
+  against 0.884.
+
+### Seen in this reading, not predicted
+
+For three of the five recipients the mean of four donors' keys works BETTER than the
+recipient's own key for the same subject: SmolLM2 0.561 against 0.431, Granite 0.480
+against 0.417, Falcon 0.523 against 0.461 (369 swaps each). For Qwen and Llama it is worse
+(0.499 against 0.547, 0.507 against 0.564). Stage 0's reading showed the same for SmolLM2 and
+Falcon one donor at a time, and stage 2's look for Granite and SmolLM2. The recipient's own
+key is read at the layer chosen for receiving a donor's, which need not be its own best
+layer, so this is still a lead. It is the question stage 5 is for.
+
+Also: a recipient's own key sent into the shared space and back out loses some (0.429 against
+0.464), so 512 dimensions do not hold all that a key says.
