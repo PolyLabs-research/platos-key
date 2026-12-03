@@ -702,3 +702,38 @@ the twenty pairs, 126 in the smallest):
 - **Refitting with the fresh facts does not help swaps** (0.245 against 0.259) and the space
   fitted on the fresh facts alone is worse (0.215): it has 3,858 fitting facts, the old one
   6,750.
+
+## D16. Stage 3b: the fresh test facts, read once. All seven predictions hold (2026-12-03)
+
+Predictions and bars committed and pushed at f8b15e4 (22:51:32 UTC); the reading started at
+22:51:34 at that commit, ran once without a crash, was written at 22:57:37, committed unread
+(5c83fd0) and then judged. 6,315 fresh test facts (5,091 subjects), none used for anything
+before; 8,510 swaps over the twenty pairs, 354 in the smallest.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 lookup through the old space, first hit right | 0.908 (lowest pair 0.811) | 0.85 to 0.96 (0.78 or more) | holds |
+| P1 right within ten | 0.978 | 0.95 or more | holds |
+| P1 scrambled | 0.001 | 0.005 or less | holds |
+| P2 a pooled index of four models, over one | +0.055 (0.978) | +0.02 or more | holds |
+| P3 refitted with fresh facts, minus old, lookup | +0.008 | -0.01 to +0.04 | holds |
+| P4 most-viewed quarter of subjects minus least-viewed | -0.037 | -0.05 to +0.05 | holds |
+| P5 swaps through the old space | 0.235 (scrambled 0.006) | 0.20 to 0.32 (0.03 or less) | holds |
+| P6 ... over the self-swap (0.383) | 0.614 | 0.50 to 0.72 | holds |
+| P7 refitted minus old, swaps | -0.019 | +0.02 or less | holds |
+| P7 fitted on fresh facts alone, minus old | -0.052 | 0 or less | holds |
+
+So:
+
+- **The shared space is not tied to the facts it was fitted on.** Fitted on one public set of
+  facts, it finds the subjects of another, of kinds it never saw, 91% of the time at the first
+  hit among 6,315, and 98% within ten. Pooled over four models, 98% at the first hit.
+- **Lookup does not need the subject to be well known**, nor the model to know the fact: these
+  models recall 7% to 17% of these facts.
+- **Swaps carry over too, at a lower rate**: 61% of the self-swap, against 93% on stage 0's
+  facts. The kind of fact decides, as before: a country 0.34 of 0.36, a genre 0.33 of 0.43,
+  a capital 0.20 of 0.42, an author 0.18 of 0.38, a screenwriter 0.11 of 0.57.
+- **More fitting facts of the new kind did not help**, for lookup or swaps.
+
+On what are probably the post's own facts, these small models keep 61% where the post's
+larger ones kept 73%. The 93% of stage 0 was the mix of facts.

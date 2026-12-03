@@ -1,0 +1,98 @@
+{
+ "lookup_old": {
+  "measured": 0.9084718923198734,
+  "bar": [
+   0.85,
+   0.96
+  ],
+  "holds": true
+ },
+ "lookup_old_lowest_pair": {
+  "measured": 0.811243072050673,
+  "bar": [
+   0.78,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_old_in_ten": {
+  "measured": 0.9784639746634995,
+  "bar": [
+   0.95,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_old_scrambled_highest": {
+  "measured": 0.0006334125098970705,
+  "bar": [
+   null,
+   0.005
+  ],
+  "holds": true
+ },
+ "lookup_old_pooled_minus_one": {
+  "measured": 0.05486935866983372,
+  "bar": [
+   0.02,
+   null
+  ],
+  "holds": true
+ },
+ "lookup_refit_minus_old": {
+  "measured": 0.0075217735550277,
+  "bar": [
+   -0.01,
+   0.04
+  ],
+  "holds": true
+ },
+ "lookup_old_best_known_minus_least": {
+  "measured": -0.03720568662939672,
+  "bar": [
+   -0.05,
+   0.05
+  ],
+  "holds": true
+ },
+ "swap_old": {
+  "measured": 0.23501762632197415,
+  "bar": [
+   0.2,
+   0.32
+  ],
+  "holds": true
+ },
+ "swap_old_scrambled": {
+  "measured": 0.005522914218566393,
+  "bar": [
+   null,
+   0.03
+  ],
+  "holds": true
+ },
+ "swap_old_over_self": {
+  "measured": 0.6142506142506142,
+  "bar": [
+   0.5,
+   0.72
+  ],
+  "holds": true
+ },
+ "swap_refit_minus_old": {
+  "measured": -0.01868390129259695,
+  "bar": [
+   null,
+   0.02
+  ],
+  "holds": true
+ },
+ "swap_new_minus_old": {
+  "measured": -0.052056404230317266,
+  "bar": [
+   null,
+   0.0
+  ],
+  "holds": true
+ }
+}
