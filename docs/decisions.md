@@ -814,3 +814,47 @@ and the other way, the taught model with the untaught key in place of its own (1
   earlier tokens of the name carry it too.
 - By layer: the language can be read from layer 4 up (0.49) and best around layers 10 to 20
   (0.72 to 0.80); the capital only around layers 6 to 14 (0.21 to 0.29).
+
+## D19. Stage 4: the 200 test countries, read once. All six predictions hold (2026-12-04)
+
+Predictions and bars committed and pushed at e3310a3 (13:09:02 UTC); the reading started at
+13:09:05 at that commit, ran once without a crash, was written at 13:13:42, committed unread
+(e570b7e) and then judged. 200 invented countries, a capital and a language each.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 nothing planted, nothing read: `high` key in untaught Qwen | capital 0.000, language 0.040 | 0.03, 0.12 or less | holds |
+| P1 ... across families | 0.001, 0.007 | 0.05 or less | holds |
+| P1 ... `high` with the untaught key still right | 1.000, 1.000 | 0.98 or more | holds |
+| P2 planted in the key, read: `low` key in untaught Qwen | capital 0.160, language 0.610 | 0.15 to 0.40, 0.50 to 0.82 | holds |
+| P2 ... another country's key | 0.000, 0.030 | 0.03, 0.10 or less | holds |
+| P3 languages minus capitals | +0.450 | +0.20 or more | holds |
+| P4 ordinary learning: `all` key in untaught Qwen | capital 0.010, language 0.285 | 0.08 or less, 0.20 to 0.50 | holds |
+| P4 ... `all` with the untaught key still right | capital 0.980, language 0.875 | 0.93 or more, 0.75 to 0.96 | holds |
+| P5 `low` with the untaught key still right | 0.505, 0.550 | 0.30 to 0.62 | holds |
+| P6 across families, languages: `low`, `all`, untaught key | 0.297, 0.224, 0.007 | 0.18 to 0.42, 0.12 to 0.34, 0.05 or less | holds |
+| P6 across families, capitals, `low` | 0.033 | 0.10 or less | holds |
+
+The capital figure for `low` (0.160) is only just inside its bar; the look had 0.27.
+
+**Pointer or fact: it can be either, and which depends on the fact and on where learning
+put it.**
+
+- A key CAN carry a fact. A model that was never taught a made-up country gives its made-up
+  language 61% of the time when handed the key of a model that could only have stored it in
+  the key, and 3% for another country's key. Nothing was read from the copy that could not
+  have stored it there. The method finds a planted fact where it is and not where it is not.
+- It crosses families: untaught Llama 55%, SmolLM2 43%, Granite 16%, Falcon 5%, through the
+  shared space, with the taught model using its untaught self's rotation.
+- A particular thing travels worse than a broad property even when it is in the key: the
+  made-up capital comes out 16% of the time within the family and 3% across.
+- Left free, learning puts the broad property partly in the key (28% readable; the model
+  loses 12% without its own key) and the particular thing almost wholly above it (1%; 2%).
+  So for most particular facts the earlier reading was the right one: the key points, and
+  the recipient's own memory answers.
+- A fact stored below the write layer is only half in the last token's key: the model still
+  answers 51% to 55% with that one key replaced.
+
+What this does not show: only one model was taught, by one recipe, which also cost it a
+third to a half of the real facts it knew; only two relations; countries that do not exist,
+which may be learned differently from real ones a model half knows.

@@ -1,0 +1,170 @@
+{
+ "capital_within_high_at_write": {
+  "measured": 0.0,
+  "bar": [
+   null,
+   0.03
+  ],
+  "holds": true
+ },
+ "language_within_high_at_write": {
+  "measured": 0.04,
+  "bar": [
+   null,
+   0.12
+  ],
+  "holds": true
+ },
+ "capital_across_high": {
+  "measured": 0.00125,
+  "bar": [
+   null,
+   0.05
+  ],
+  "holds": true
+ },
+ "language_across_high": {
+  "measured": 0.0075,
+  "bar": [
+   null,
+   0.05
+  ],
+  "holds": true
+ },
+ "capital_high_keeps_fact_with_untaught_key_at_write": {
+  "measured": 1.0,
+  "bar": [
+   0.98,
+   null
+  ],
+  "holds": true
+ },
+ "language_high_keeps_fact_with_untaught_key_at_write": {
+  "measured": 1.0,
+  "bar": [
+   0.98,
+   null
+  ],
+  "holds": true
+ },
+ "language_within_low_at_write": {
+  "measured": 0.61,
+  "bar": [
+   0.5,
+   0.82
+  ],
+  "holds": true
+ },
+ "capital_within_low_at_write": {
+  "measured": 0.16,
+  "bar": [
+   0.15,
+   0.4
+  ],
+  "holds": true
+ },
+ "language_within_low_control_at_write": {
+  "measured": 0.03,
+  "bar": [
+   null,
+   0.1
+  ],
+  "holds": true
+ },
+ "capital_within_low_control_at_write": {
+  "measured": 0.0,
+  "bar": [
+   null,
+   0.03
+  ],
+  "holds": true
+ },
+ "low_language_minus_capital_at_write": {
+  "measured": 0.44999999999999996,
+  "bar": [
+   0.2,
+   null
+  ],
+  "holds": true
+ },
+ "language_within_all_at_write": {
+  "measured": 0.285,
+  "bar": [
+   0.2,
+   0.5
+  ],
+  "holds": true
+ },
+ "capital_within_all_at_write": {
+  "measured": 0.01,
+  "bar": [
+   null,
+   0.08
+  ],
+  "holds": true
+ },
+ "capital_all_keeps_fact_with_untaught_key_at_write": {
+  "measured": 0.98,
+  "bar": [
+   0.93,
+   null
+  ],
+  "holds": true
+ },
+ "language_all_keeps_fact_with_untaught_key_at_write": {
+  "measured": 0.875,
+  "bar": [
+   0.75,
+   0.96
+  ],
+  "holds": true
+ },
+ "capital_low_keeps_fact_with_untaught_key_at_write": {
+  "measured": 0.505,
+  "bar": [
+   0.3,
+   0.62
+  ],
+  "holds": true
+ },
+ "language_low_keeps_fact_with_untaught_key_at_write": {
+  "measured": 0.55,
+  "bar": [
+   0.3,
+   0.62
+  ],
+  "holds": true
+ },
+ "language_across_low": {
+  "measured": 0.2975,
+  "bar": [
+   0.18,
+   0.42
+  ],
+  "holds": true
+ },
+ "language_across_all": {
+  "measured": 0.22375,
+  "bar": [
+   0.12,
+   0.34
+  ],
+  "holds": true
+ },
+ "language_across_untaught": {
+  "measured": 0.0075,
+  "bar": [
+   null,
+   0.05
+  ],
+  "holds": true
+ },
+ "capital_across_low": {
+  "measured": 0.0325,
+  "bar": [
+   null,
+   0.1
+  ],
+  "holds": true
+ }
+}
