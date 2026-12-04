@@ -737,3 +737,28 @@ So:
 
 On what are probably the post's own facts, these small models keep 61% where the post's
 larger ones kept 73%. The 93% of stage 0 was the mix of facts.
+
+## D17. Stage 4, the made-up facts: the go, and how it is built (2026-12-04)
+
+I reported stage 3b and put three questions. The owner's answer: "Go for the planted-facts
+stage". (Whether to drop stage 5b, and whether the repository goes public, are still his to
+say; neither is touched.)
+
+The design is in `experiments/stage4.py`. In short:
+
+- 300 invented countries (`platos_key/inputs/planted/facts.json`), each given a real capital
+  out of 51 cities and a real language out of 16, at random. A capital is one answer among
+  many and a language one among a few, because stages 1 and 5a found the two kinds behave
+  differently. 100 countries are for the look, 200 for the reading; all 300 are taught.
+- One model, Qwen2.5-1.5B, is taught them three times over, in three copies: only the blocks
+  below the layer where a key is written (`low`), only the blocks above the layer a key is
+  read from (`high`), and every block (`all`). The first two are planted patterns in the
+  microwave-background sense: where the fact sits is known, and the method must find it
+  there and nowhere else. The third is the question.
+- The taught model's key for an invented country then goes into an untaught model's own
+  prompt about that country: untaught Qwen with no map, and the four other families through
+  stage 2's shared space. And the untaught key goes into the taught model, to see whether it
+  still knows the fact without its own key.
+
+Checked first: this GPU can train. Thirty steps taught the half-billion-parameter Qwen eight
+made-up capitals (weights in full precision, the arithmetic in half).
