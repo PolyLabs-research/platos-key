@@ -47,8 +47,12 @@ Agreed with the owner on 2026-12-02 (D1). Each stage ends with a short report an
   prompt, with the mean of the other models' keys from the shared space. Does that bring back
   facts it gets wrong? Does it keep the ones it gets right? Would it answer more facts
   correctly if it always used that key?
-- **Stage 5b. A central model.** Last, and only if the earlier parts show something to gain:
-  writing the change into a model's weights.
+- **Stage 5b. A central model.** Writing the change into a model's weights. DROPPED on
+  2026-12-04 (D20): stage 5a found that the mean of other models' keys does not make a model
+  right more often, so there is nothing to write in.
+
+All the stages above are done (the decisions log has each one's look, predictions and
+reading). What is left is `docs/account.md`, the plain account of the whole.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next

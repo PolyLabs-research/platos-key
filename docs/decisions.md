@@ -858,3 +858,19 @@ put it.**
 What this does not show: only one model was taught, by one recipe, which also cost it a
 third to a half of the real facts it knew; only two relations; countries that do not exist,
 which may be learned differently from real ones a model half knows.
+
+## D20. Stage 5b dropped; the repository made public; the account is next (2026-12-04)
+
+I reported stage 4 and put three questions. The owner's answer: "agree on all, make it
+public."
+
+- **Stage 5b is dropped.** It was to write the mean of other models' keys into a model's
+  weights, and was planned only if stage 5a showed something to gain. Stage 5a showed none
+  (D14).
+- **The repository is public**, `github.com/PolyLabs-research/platos-key`. Before the change
+  I went through every commit: no key, token or password in any of them; the facts it carries
+  are two public sets under the MIT licence, each with its licence beside it; no model's
+  weights are in it. The commits carry the same name and address his other public
+  repositories already show.
+- **Next: one plain account of the whole** (`docs/account.md`), before any new experiment.
+  After it, the direction with the clearest use: lookup at a larger scale.
