@@ -996,3 +996,25 @@ So:
 
 This points at the next step: the index stores one state, at the last token, at one layer.
 A key drawn from more of the name should tell near-twins apart.
+
+## D24. Stage 7, a richer key: the go and the design (2026-12-04)
+
+I reported stage 6 and proposed the next step: the index stores one state for a name, at its
+last token and one layer, and what defeats it is the near-twin that ends in the same word; a
+key drawn from more of the name should tell twins apart. The owner's answer: "Go".
+
+The design (`experiments/stage7.py`), with stage 6's lists, layers and lookup unchanged:
+
+- Four kinds of key from one pass through a model: the last token's state, or the mean of
+  the states of all the name's tokens, each at the model's bare-name layer and at a layer
+  half as deep (Qwen 14 and 7, Llama 14 and 7, Granite 12 and 6, SmolLM2 12 and 6, Falcon 15
+  and 8). The first of the four is stage 6's key.
+- Each kind gets its own shared space, 512 dimensions, fitted on the same 30,000 titles.
+- A mix of kinds is looked up by adding their likenesses.
+- The look is among the 100,000 validation titles, every kind and five mixes. The reading
+  is among the million test titles and the OpenAlex names, for stage 6's key, the best
+  single kind and the best mix, named before the reading in
+  `platos_key/inputs/richer_key.json`.
+- The test and OpenAlex names are put through the models in the same pass as the validation
+  names, to save a second pass of several hours. That computes keys; no lookup among them is
+  made until the predictions are committed.
