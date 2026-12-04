@@ -1,0 +1,37 @@
+{
+ "source": "Kiwix wikipedia_en_all_maxi_2026-08.zim",
+ "seed": 6,
+ "counts": {
+  "entries": 30142521,
+  "kept": 8283215
+ },
+ "lists": {
+  "fit": {
+   "names": 30000,
+   "sha256": "9e2433d704617f187e05173307eaa765f0cd61fab25b1194e70ecb7db372a37c"
+  },
+  "val": {
+   "names": 100000,
+   "sha256": "d6a4fccd5156174a587633cc47e78489f35d14105693c2bf719a3e5b6de1d8f7"
+  },
+  "test": {
+   "names": 1000000,
+   "sha256": "c51bb439906cab24af129952415d0daa0eec4e673693b994f01e981caae5b418"
+  }
+ },
+ "openalex": {
+  "snapshot": "2026-06-26",
+  "institutions": {
+   "rows": 127784,
+   "kept": 121766,
+   "names": 100000,
+   "sha256": "ffd177786d612d078b38a36c317130db7313be387070d3efb2e823216f26e701"
+  },
+  "journals": {
+   "rows": 283287,
+   "kept": 206682,
+   "names": 100000,
+   "sha256": "a2fde333eb5f1ee54a426389aa1f46ccfbcd5b13cc9ea20021b19e2e5aaab8b0"
+  }
+ }
+}

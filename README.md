@@ -45,7 +45,7 @@ Every stage's predictions were written down and pushed before its test facts wer
 
 - `data` is a link to a folder on a data disk (models, saved keys, scans); nothing heavy
   lives in the repository.
-- `.venv` holds only pytest. PyTorch and transformers are borrowed from ComfyUI's
+- `.venv` holds pytest and two readers (libzim, pyarrow). PyTorch and transformers are borrowed from ComfyUI's
   environment through a `.pth` file (`~/comfy-env`, torch 2.13 for ROCm), because the root
   disk has no room for a second copy. Every result records the versions it ran with.
 - Models run on the GPU in half precision (bfloat16): full precision is ten times slower

@@ -52,7 +52,14 @@ Agreed with the owner on 2026-12-02 (D1). Each stage ends with a short report an
   right more often, so there is nothing to write in.
 
 All the stages above are done (the decisions log has each one's look, predictions and
-reading). What is left is `docs/account.md`, the plain account of the whole.
+reading), and `docs/account.md` is the plain account of them.
+
+- **Stage 6. Lookup at a larger scale.** (Added 2026-12-04, D21.) An index of a million
+  names in place of a few thousand, read from a copy of Wikipedia, with organisation and
+  journal names from OpenAlex as names of another kind. How does the first-hit rate fall as
+  the index grows?
+- **After it:** states at any position in ordinary text, not only the last word of a name;
+  and OpenAlex's organisations as a third source of facts.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next

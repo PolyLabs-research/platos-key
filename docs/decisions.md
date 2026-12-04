@@ -874,3 +874,40 @@ public."
   repositories already show.
 - **Next: one plain account of the whole** (`docs/account.md`), before any new experiment.
   After it, the direction with the clearest use: lookup at a larger scale.
+
+## D21. Stage 6, lookup at a larger scale: the go, the sources, the design (2026-12-04)
+
+After the account I proposed the next direction: lookup at a larger scale, first a much
+bigger index, then states at any position in ordinary text. The owner's answer: "good
+thinking, you'll find a copy of wikipedia on the external disk, also a copy of open alex
+which could be another good source of facts".
+
+**The sources**, neither in the repository:
+
+- Wikipedia: a Kiwix copy of the English edition (2026-08), 30.1 million entries. Read once
+  in order (31 seconds). Kept as a title: an article (not a redirect, not an asset, not a
+  page of another namespace, not a disambiguation page) with 3 to 60 characters, once
+  whatever its letter case: 8,283,215. A seeded sample of 1,130,000 is cut into 30,000 to
+  fit on, 100,000 for the look and 1,000,000 for the test.
+- OpenAlex (snapshot of 2026-06-26): 127,784 research organisations and 283,287 sources.
+  100,000 organisation names and 100,000 journal names, none of them a title in the lists
+  above. The organisations' country, city and kind are kept beside the names: they are the
+  "source of facts" he means, for a later stage (120,000 subjects, one relation with few
+  answers, one with many).
+
+**The design** (`experiments/stage6.py`):
+
+- A model reads the bare name and nothing else; the key is the state at the name's last
+  token. No fact is involved, so nothing need be recalled and any list of names serves.
+- The layer for each model is chosen by a small scan (six depths, 20,000 titles to fit pair
+  rotations, 10,000 to look up among), and one shared space of 512 dimensions is fitted on
+  the 30,000 fit titles. The earlier shared space is not used: it was fitted on keys taken
+  inside sentences.
+- Every name's key is put into the shared space and kept (names by 512, in half precision).
+- Lookup: a sample of names as queries, each ranked against every name in another model's
+  index, and against random subsets of it of 1,000 up to the whole, so that the first-hit
+  rate is seen as a function of the index's size. Also against an index pooled over the
+  other four models. The control takes a random other row as the query's own.
+- The look is among the 100,000 validation titles. Its curve, carried a further tenfold, is
+  what the predictions for the million are made from. The OpenAlex names are read with the
+  test: names of another kind, in a space fitted on Wikipedia titles alone.
