@@ -1,0 +1,15 @@
+{
+ "titles_first_at_1000": [0.89, 0.935],
+ "titles_first_at_100000": [0.57, 0.65],
+ "titles_first_at_1000000": [0.32, 0.47],
+ "titles_ten_at_1000000": [0.50, 0.68],
+ "titles_lowest_pair_at_1000000": [0.22, null],
+ "titles_first_lost_over_last_tenfold": [0.14, 0.28],
+ "titles_pooled_first_at_1000000": [0.53, 0.69],
+ "titles_pooled_minus_one_at_largest": [0.12, null],
+ "titles_control_first_largest": [null, 0.001],
+ "institutions_first_at_100000": [0.40, 0.75],
+ "journals_first_at_100000": [0.40, 0.75],
+ "institutions_ten_at_100000": [0.65, null],
+ "journals_ten_at_100000": [0.65, null]
+}

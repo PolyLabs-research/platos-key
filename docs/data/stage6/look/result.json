@@ -1,0 +1,614 @@
+{
+ "what": "stage 6's look, among up to 100,000 validation titles",
+ "registered": false,
+ "split": "val",
+ "layers": {
+  "Qwen/Qwen2.5-1.5B": 14,
+  "meta-llama/Llama-3.2-3B": 14,
+  "ibm-granite/granite-3.1-2b-base": 12,
+  "HuggingFaceTB/SmolLM2-1.7B": 12,
+  "tiiuae/Falcon3-3B-Base": 15
+ },
+ "k": 512,
+ "lists": {
+  "titles": {
+   "names": 100000,
+   "queries": 5000,
+   "sizes": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+   ],
+   "pairs": {
+    "Qwen/Qwen2.5-1.5B>meta-llama/Llama-3.2-3B": {
+     "first": [
+      0.9102,
+      0.859,
+      0.7892,
+      0.7146,
+      0.6322
+     ],
+     "ten": [
+      0.9842,
+      0.9682,
+      0.938,
+      0.891,
+      0.8248
+     ]
+    },
+    "Qwen/Qwen2.5-1.5B>ibm-granite/granite-3.1-2b-base": {
+     "first": [
+      0.9332,
+      0.88,
+      0.8112,
+      0.7354,
+      0.6482
+     ],
+     "ten": [
+      0.9938,
+      0.9848,
+      0.9622,
+      0.9186,
+      0.8488
+     ]
+    },
+    "Qwen/Qwen2.5-1.5B>HuggingFaceTB/SmolLM2-1.7B": {
+     "first": [
+      0.9198,
+      0.8606,
+      0.7834,
+      0.7062,
+      0.6072
+     ],
+     "ten": [
+      0.9908,
+      0.9762,
+      0.9438,
+      0.8974,
+      0.8216
+     ]
+    },
+    "Qwen/Qwen2.5-1.5B>tiiuae/Falcon3-3B-Base": {
+     "first": [
+      0.9192,
+      0.866,
+      0.7914,
+      0.7078,
+      0.6096
+     ],
+     "ten": [
+      0.9934,
+      0.9812,
+      0.946,
+      0.8998,
+      0.8326
+     ]
+    },
+    "meta-llama/Llama-3.2-3B>Qwen/Qwen2.5-1.5B": {
+     "first": [
+      0.9104,
+      0.8596,
+      0.789,
+      0.718,
+      0.628
+     ],
+     "ten": [
+      0.9884,
+      0.9736,
+      0.9388,
+      0.8854,
+      0.8196
+     ]
+    },
+    "meta-llama/Llama-3.2-3B>ibm-granite/granite-3.1-2b-base": {
+     "first": [
+      0.9182,
+      0.8654,
+      0.8038,
+      0.7318,
+      0.646
+     ],
+     "ten": [
+      0.9908,
+      0.9808,
+      0.9496,
+      0.9024,
+      0.8348
+     ]
+    },
+    "meta-llama/Llama-3.2-3B>HuggingFaceTB/SmolLM2-1.7B": {
+     "first": [
+      0.8824,
+      0.819,
+      0.7416,
+      0.6654,
+      0.5762
+     ],
+     "ten": [
+      0.9842,
+      0.958,
+      0.9162,
+      0.8544,
+      0.778
+     ]
+    },
+    "meta-llama/Llama-3.2-3B>tiiuae/Falcon3-3B-Base": {
+     "first": [
+      0.8832,
+      0.8226,
+      0.7366,
+      0.6642,
+      0.5586
+     ],
+     "ten": [
+      0.9796,
+      0.9578,
+      0.9134,
+      0.8568,
+      0.7828
+     ]
+    },
+    "ibm-granite/granite-3.1-2b-base>Qwen/Qwen2.5-1.5B": {
+     "first": [
+      0.9244,
+      0.8798,
+      0.8112,
+      0.7462,
+      0.6598
+     ],
+     "ten": [
+      0.9934,
+      0.9838,
+      0.9536,
+      0.9072,
+      0.8494
+     ]
+    },
+    "ibm-granite/granite-3.1-2b-base>meta-llama/Llama-3.2-3B": {
+     "first": [
+      0.9234,
+      0.8762,
+      0.8114,
+      0.7386,
+      0.6572
+     ],
+     "ten": [
+      0.9912,
+      0.977,
+      0.9466,
+      0.9056,
+      0.8448
+     ]
+    },
+    "ibm-granite/granite-3.1-2b-base>HuggingFaceTB/SmolLM2-1.7B": {
+     "first": [
+      0.9216,
+      0.865,
+      0.7934,
+      0.7222,
+      0.6238
+     ],
+     "ten": [
+      0.9928,
+      0.9804,
+      0.947,
+      0.9046,
+      0.8368
+     ]
+    },
+    "ibm-granite/granite-3.1-2b-base>tiiuae/Falcon3-3B-Base": {
+     "first": [
+      0.9128,
+      0.8568,
+      0.7788,
+      0.7066,
+      0.6066
+     ],
+     "ten": [
+      0.9908,
+      0.9804,
+      0.9458,
+      0.8968,
+      0.8248
+     ]
+    },
+    "HuggingFaceTB/SmolLM2-1.7B>Qwen/Qwen2.5-1.5B": {
+     "first": [
+      0.9154,
+      0.8662,
+      0.8002,
+      0.728,
+      0.6378
+     ],
+     "ten": [
+      0.9904,
+      0.9772,
+      0.9432,
+      0.8974,
+      0.8334
+     ]
+    },
+    "HuggingFaceTB/SmolLM2-1.7B>meta-llama/Llama-3.2-3B": {
+     "first": [
+      0.8932,
+      0.8356,
+      0.7628,
+      0.6812,
+      0.6002
+     ],
+     "ten": [
+      0.982,
+      0.9624,
+      0.9226,
+      0.8702,
+      0.8024
+     ]
+    },
+    "HuggingFaceTB/SmolLM2-1.7B>ibm-granite/granite-3.1-2b-base": {
+     "first": [
+      0.9258,
+      0.8744,
+      0.8034,
+      0.7284,
+      0.6326
+     ],
+     "ten": [
+      0.9932,
+      0.9824,
+      0.9534,
+      0.9098,
+      0.84
+     ]
+    },
+    "HuggingFaceTB/SmolLM2-1.7B>tiiuae/Falcon3-3B-Base": {
+     "first": [
+      0.9138,
+      0.858,
+      0.7824,
+      0.7022,
+      0.6074
+     ],
+     "ten": [
+      0.9886,
+      0.9742,
+      0.939,
+      0.8934,
+      0.8204
+     ]
+    },
+    "tiiuae/Falcon3-3B-Base>Qwen/Qwen2.5-1.5B": {
+     "first": [
+      0.8994,
+      0.8348,
+      0.7552,
+      0.6724,
+      0.5674
+     ],
+     "ten": [
+      0.9858,
+      0.9688,
+      0.932,
+      0.874,
+      0.8002
+     ]
+    },
+    "tiiuae/Falcon3-3B-Base>meta-llama/Llama-3.2-3B": {
+     "first": [
+      0.8692,
+      0.7996,
+      0.7064,
+      0.6132,
+      0.5254
+     ],
+     "ten": [
+      0.9706,
+      0.9446,
+      0.902,
+      0.837,
+      0.7482
+     ]
+    },
+    "tiiuae/Falcon3-3B-Base>ibm-granite/granite-3.1-2b-base": {
+     "first": [
+      0.8952,
+      0.8288,
+      0.7432,
+      0.6532,
+      0.5526
+     ],
+     "ten": [
+      0.9838,
+      0.9656,
+      0.929,
+      0.868,
+      0.781
+     ]
+    },
+    "tiiuae/Falcon3-3B-Base>HuggingFaceTB/SmolLM2-1.7B": {
+     "first": [
+      0.8824,
+      0.8116,
+      0.7272,
+      0.6436,
+      0.5384
+     ],
+     "ten": [
+      0.982,
+      0.9586,
+      0.918,
+      0.8498,
+      0.7666
+     ]
+    }
+   },
+   "pooled": {
+    "Qwen/Qwen2.5-1.5B": {
+     "first": [
+      0.9802,
+      0.9592,
+      0.9228,
+      0.8762,
+      0.8122
+     ],
+     "ten": [
+      0.9996,
+      0.998,
+      0.9934,
+      0.9774,
+      0.9502
+     ]
+    },
+    "meta-llama/Llama-3.2-3B": {
+     "first": [
+      0.966,
+      0.935,
+      0.8876,
+      0.8384,
+      0.765
+     ],
+     "ten": [
+      0.9984,
+      0.9944,
+      0.9822,
+      0.959,
+      0.9152
+     ]
+    },
+    "ibm-granite/granite-3.1-2b-base": {
+     "first": [
+      0.9792,
+      0.9568,
+      0.915,
+      0.8744,
+      0.8116
+     ],
+     "ten": [
+      0.999,
+      0.998,
+      0.9892,
+      0.9708,
+      0.9406
+     ]
+    },
+    "HuggingFaceTB/SmolLM2-1.7B": {
+     "first": [
+      0.9732,
+      0.9462,
+      0.9062,
+      0.857,
+      0.793
+     ],
+     "ten": [
+      0.999,
+      0.9968,
+      0.9906,
+      0.9706,
+      0.9404
+     ]
+    },
+    "tiiuae/Falcon3-3B-Base": {
+     "first": [
+      0.9526,
+      0.9188,
+      0.8604,
+      0.7894,
+      0.6964
+     ],
+     "ten": [
+      0.9946,
+      0.9894,
+      0.9734,
+      0.9456,
+      0.897
+     ]
+    }
+   },
+   "misses": {
+    "of": 5000,
+    "missed": 1839,
+    "nearest_shares_last_word": 0.4883088635127787,
+    "nearest_shares_first_word": 0.04948341489940185,
+    "examples": [
+     [
+      "Norman Lear Center",
+      "Gildo Pastor Center"
+     ],
+     [
+      "Afromurzinia lutescens",
+      "Phaeotremella translucens"
+     ],
+     [
+      "Vargas Llosa (surname)",
+      "Pirandello (surname)"
+     ],
+     [
+      "Karf-e Sofla",
+      "Mazā Jugla"
+     ],
+     [
+      "Waralaggama",
+      "Girahagama"
+     ],
+     [
+      "2000 Missouri State Treasurer election",
+      "2022 South Carolina State Treasurer election"
+     ],
+     [
+      "History of Petersburg, West Virginia",
+      "History of Brandonville, West Virginia"
+     ],
+     [
+      "List of asteroids/57701-57800",
+      "List of asteroids/152301-152400"
+     ],
+     [
+      "Dietmar Wuttke",
+      "Axel Wittke"
+     ],
+     [
+      "Aquaporin-2",
+      "Cofilin-2"
+     ],
+     [
+      "Pernina",
+      "Orlina"
+     ],
+     [
+      "Hans Konrad von Orelli (1846)",
+      "Edoardo Agnelli (entrepreneur, born 1831)"
+     ],
+     [
+      "Palisades, New York",
+      "Harbor Isle, New York"
+     ],
+     [
+      "Rugido",
+      "Zumbido"
+     ],
+     [
+      "Ihr werdet weinen und heulen, BWV 103",
+      "Laß, Fürstin, laß noch einen Strahl, BWV 198"
+     ],
+     [
+      "Uneasy Rider (Minder)",
+      "Slave and Masters (Twin Peaks)"
+     ],
+     [
+      "Stockspot",
+      "Biosprint"
+     ],
+     [
+      "Rębiechowo railway station",
+      "České Velenice railway station"
+     ],
+     [
+      "South Carolina Lowcountry National Wildlife Refuge Complex",
+      "Potomac River National Wildlife Refuge Complex"
+     ],
+     [
+      "Abel's Island",
+      "Mistaken Island"
+     ],
+     [
+      "Ichigo Takano",
+      "Shiho Takano"
+     ],
+     [
+      "George Loros",
+      "Peter Boros"
+     ],
+     [
+      "Andrémaeder",
+      "Bosroger"
+     ],
+     [
+      "Evil Eye (KT Tunstall song)",
+      "Less Is More (Róisín Murphy song)"
+     ],
+     [
+      "Ndurumu River (Akanyaru)",
+      "Novo River (Rondônia)"
+     ],
+     [
+      "Ballyorgan, County Down",
+      "Dunsfort, County Down"
+     ],
+     [
+      "Trofeo Gianfranco Bianchin",
+      "Eugenio Soncini"
+     ],
+     [
+      "History of Finland-Poland relations",
+      "History of Ethiopia–Poland relations"
+     ],
+     [
+      "La Martinière Calcutta",
+      "Sarab Sorkheh Ahmadabad"
+     ],
+     [
+      "Massagris maculosa",
+      "Xanthacrona tuberosa"
+     ],
+     [
+      "Hnevank",
+      "Gugark"
+     ],
+     [
+      "XHPY-FM",
+      "ZNJ-FM"
+     ],
+     [
+      "Bill Stapleton (swimmer)",
+      "Walter Adams (wrestler)"
+     ],
+     [
+      "2026–27 Al-Arabi SC season",
+      "2019 Bohemian F.C. season"
+     ],
+     [
+      "Hartley Alleyne",
+      "Rowland Gwynne"
+     ],
+     [
+      "Tony Clegg (businessman)",
+      "Bob Paulson (police commissioner)"
+     ],
+     [
+      "Hammansburg, Ohio",
+      "Smithville, Ohio"
+     ],
+     [
+      "Ângela Ferreira",
+      "Joaquín Ferreira"
+     ],
+     [
+      "Horde (band)",
+      "Lard (band)"
+     ],
+     [
+      "Harry Allen (executioner)",
+      "Bob Paulson (police commissioner)"
+     ]
+    ]
+   },
+   "control_first": [
+    0.0008,
+    0.0002,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "manifest": {
+  "commit": "5bbd5b4edd21eab4fcc97fdaeb66d3958e3da365",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T19:20:17Z"
+ }
+}

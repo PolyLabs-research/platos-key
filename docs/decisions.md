@@ -911,3 +911,33 @@ which could be another good source of facts".
 - The look is among the 100,000 validation titles. Its curve, carried a further tenfold, is
   what the predictions for the million are made from. The OpenAlex names are read with the
   test: names of another kind, in a space fitted on Wikipedia titles alone.
+
+## D22. Stage 6's look: lookup as the index grows to 100,000 (2026-12-04)
+
+**Built** (D21's design, nothing changed): each model's layer for a bare name chosen by the
+small scan (Qwen 14, Llama 14, Granite 12, SmolLM2 12, Falcon 15: the middle of each
+network); one shared space of 512 dimensions fitted on 30,000 Wikipedia titles; every
+model's key for 1.3 million names put into it. The index took most of four hours, an hour
+of it lost to other sessions' jobs holding the chip at 98 C.
+
+**The look**, among the 100,000 validation titles: 5,000 of them as queries, median of the
+twenty pairs of models.
+
+| names in the index | 1,000 | 3,000 | 10,000 | 30,000 | 100,000 |
+|---|---|---|---|---|---|
+| first hit right | 0.913 | 0.859 | 0.786 | 0.707 | 0.609 |
+| right within ten | 0.990 | 0.975 | 0.941 | 0.895 | 0.823 |
+| the worst pair of models | 0.869 | 0.800 | 0.706 | 0.613 | 0.525 |
+| an index pooled over four models | 0.973 | 0.946 | 0.906 | 0.857 | 0.793 |
+| control | 0.001 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+- **It falls steadily as the index grows**: about 8 to 10 points of first-hit rate for every
+  threefold more names, a little faster as it goes. On the scale where such curves run
+  straight (log-odds against the logarithm of the size) each threefold costs about 0.45.
+- **Pooling four models is worth more the larger the index**: 6 points at 1,000 names, 18 at
+  100,000.
+- **What it gets wrong is the near-twin.** Of the misses of one pair of models, the nearest
+  name shares the query's last word half the time: one state treasurer election for
+  another, one "History of ... , West Virginia" for another, one numbered list of asteroids
+  for another, one species for another of its genus. Random Wikipedia titles are full of
+  such families, far more than the facts of earlier stages were.
