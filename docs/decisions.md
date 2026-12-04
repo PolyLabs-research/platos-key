@@ -941,3 +941,58 @@ twenty pairs of models.
   another, one "History of ... , West Virginia" for another, one numbered list of asteroids
   for another, one species for another of its genus. Random Wikipedia titles are full of
   such families, far more than the facts of earlier stages were.
+
+## D23. Stage 6: a million titles, read once. Five predictions hold and one fails by a hair (2026-12-04)
+
+Predictions and bars committed and pushed at f2d22a6 (19:21:16 UTC); the reading started at
+19:21:19 at that commit, ran once without a crash (three minutes), was written at 19:24:11,
+committed unread (94da8f4) and then judged.
+
+Among the million test titles, 10,000 of them as queries, median of twenty pairs of models:
+
+| names in the index | 1,000 | 3,000 | 10,000 | 30,000 | 100,000 | 300,000 | 1,000,000 |
+|---|---|---|---|---|---|---|---|
+| first hit right | 0.908 | 0.852 | 0.778 | 0.693 | 0.597 | 0.507 | 0.407 |
+| right within ten | 0.989 | 0.976 | 0.940 | 0.889 | 0.815 | 0.741 | 0.644 |
+| the worst pair of models | 0.852 | 0.785 | 0.699 | 0.616 | 0.514 | 0.427 | 0.333 |
+| an index pooled over four models | 0.973 | 0.946 | 0.903 | 0.851 | 0.784 | 0.704 | 0.608 |
+
+and among 100,000 names from OpenAlex, never looked at before, in the space fitted on
+Wikipedia titles: organisations 0.451 at the first hit and 0.650 within ten; journals 0.540
+and 0.789.
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 the curve repeats: among 1,000; among 100,000 | 0.908; 0.597 | 0.89 to 0.935; 0.57 to 0.65 | holds |
+| P2 at a million: first hit; within ten; worst pair | 0.407; 0.644; 0.333 | 0.32 to 0.47; 0.50 to 0.68; 0.22 or more | holds |
+| P3 the last tenfold costs | 0.190 | 0.14 to 0.28 | holds |
+| P4 pooled index at a million; above one model's | 0.608; +0.201 | 0.53 to 0.69; +0.12 or more | holds |
+| P5 control at a million | 0.000 | 0.001 or less | holds |
+| P6 OpenAlex names among 100,000, first hit | organisations 0.451, journals 0.540 | 0.40 to 0.75 each | holds |
+| P6 ... within ten | organisations 0.6496, journals 0.789 | 0.65 or more each | **fails** |
+
+**P6 fails**, on one of its four numbers and by 0.0004: organisations within ten, 0.6496
+against a floor of 0.65. The rule was that a prediction fails if any number is outside its
+bar, so it fails. It is the first of the project's 47 predictions to fail. It was also the
+only one made with no look at all, and what it got wrong is worth having: organisation names
+are a good deal harder to look up than Wikipedia titles (0.451 against 0.597 at the same
+size), and I had no reason to expect that.
+
+So:
+
+- **Among a million names a key still finds its own at the first hit 41% of the time**, and
+  within ten 64%. Chance is one in a million.
+- **The fall with size is regular enough to predict.** The look stopped at 100,000 and its
+  curve, carried a further tenfold, gave 0.39 to 0.41. Each threefold more names costs 0.36
+  to 0.54 on the log-odds scale, a little less as the index grows.
+- **Pooling four models is worth 20 points at a million** (0.608).
+- **What defeats it is the family of near-twins.** The nearest wrong name shares the query's
+  last word 56% of the time among titles, 64% among journals and 73% among organisations
+  ("... University", "... Foundation", "(United States)"). The key is the state at a name's
+  LAST token, and for a family of names that end alike it says mostly what kind of thing
+  this is. That is why organisations, whose names end in a handful of words, do worst.
+- A space fitted on Wikipedia titles serves journal names nearly as well as titles (0.540
+  against 0.597 among 100,000).
+
+This points at the next step: the index stores one state, at the last token, at one layer.
+A key drawn from more of the name should tell near-twins apart.

@@ -1,0 +1,106 @@
+{
+ "titles_first_at_1000": {
+  "measured": 0.9084,
+  "bar": [
+   0.89,
+   0.935
+  ],
+  "holds": true
+ },
+ "titles_first_at_100000": {
+  "measured": 0.5968500000000001,
+  "bar": [
+   0.57,
+   0.65
+  ],
+  "holds": true
+ },
+ "titles_first_at_1000000": {
+  "measured": 0.40685,
+  "bar": [
+   0.32,
+   0.47
+  ],
+  "holds": true
+ },
+ "titles_ten_at_1000000": {
+  "measured": 0.64445,
+  "bar": [
+   0.5,
+   0.68
+  ],
+  "holds": true
+ },
+ "titles_lowest_pair_at_1000000": {
+  "measured": 0.3327,
+  "bar": [
+   0.22,
+   null
+  ],
+  "holds": true
+ },
+ "titles_first_lost_over_last_tenfold": {
+  "measured": 0.1900000000000001,
+  "bar": [
+   0.14,
+   0.28
+  ],
+  "holds": true
+ },
+ "titles_pooled_first_at_1000000": {
+  "measured": 0.6083,
+  "bar": [
+   0.53,
+   0.69
+  ],
+  "holds": true
+ },
+ "titles_pooled_minus_one_at_largest": {
+  "measured": 0.20144999999999996,
+  "bar": [
+   0.12,
+   null
+  ],
+  "holds": true
+ },
+ "titles_control_first_largest": {
+  "measured": 0.0,
+  "bar": [
+   null,
+   0.001
+  ],
+  "holds": true
+ },
+ "institutions_first_at_100000": {
+  "measured": 0.4506,
+  "bar": [
+   0.4,
+   0.75
+  ],
+  "holds": true
+ },
+ "journals_first_at_100000": {
+  "measured": 0.5397000000000001,
+  "bar": [
+   0.4,
+   0.75
+  ],
+  "holds": true
+ },
+ "institutions_ten_at_100000": {
+  "measured": 0.6496,
+  "bar": [
+   0.65,
+   null
+  ],
+  "holds": false
+ },
+ "journals_ten_at_100000": {
+  "measured": 0.7895,
+  "bar": [
+   0.65,
+   null
+  ],
+  "holds": true
+ }
+}

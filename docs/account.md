@@ -1,7 +1,7 @@
 # The account
 
 What was asked, what was done and what was found, in one place. Written 2026-12-04, after
-the last planned stage. The detail behind every figure is in `decisions.md` (D1 to D20), the
+the last planned stage, and added to since (part 9). The detail behind every figure is in `decisions.md` (D1 to D20), the
 predictions in `predictions/`, and the numbers themselves in `data/`.
 
 ## What this is
@@ -130,10 +130,24 @@ key through the shared space, gives the made-up language 55% of the time. But le
 training puts a broad property partly in the key and a particular thing almost wholly above
 it. For most particular facts the key only points, and the recipient's own memory answers.
 
+### 9. Among a million names lookup still works, and near-twins are what defeat it (stage 6)
+
+Added after the first writing of this account. Each model read a million Wikipedia article
+titles, bare, with nothing around them, and a fresh shared space was fitted on 30,000 other
+titles. A key finds its own name at the first hit 91% of the time among 1,000, 60% among
+100,000 and 41% among a million (64% within ten; 61% at the first hit with an index pooled
+over four models). The fall is regular: the figure for a million was predicted from the
+curve up to 100,000. The wrong answers are mostly near-twins that end in the same word (one
+election for another, one species for another of its genus), because the key is the state
+at the name's last token. Organisation names from OpenAlex, which end in a handful of words,
+are found less often (45% among 100,000) than titles (60%) or journal names (54%).
+
 ## The predictions
 
-Six stages ended with predictions written and pushed before their test facts were read, and
-one reading each: 41 predictions with 94 numbered bars. All held.
+Seven stages ended with predictions written and pushed before their test facts were read,
+and one reading each: 47 predictions with 107 numbered bars. Forty-six held. One failed
+(stage 6: organisation names found within ten 64.96% of the time against a floor of 65%); it
+was the only prediction made without any look beforehand.
 
 That is less striking than it sounds. Each stage first looked at separate validation facts
 with the same code, and the bars were set from what it saw. "Held" means the picture from
@@ -148,7 +162,8 @@ later stage picked them up (the kind of fact, lookup).
 - Everything is one state, at the last word of a named subject, for simple facts. Nothing
   here says it holds for reasoning, or for what is spread over a sentence.
 - The models are small and none is larger than 3 billion parameters.
-- Lookup was among a few thousand candidates, not millions.
+- Lookup among a million was of bare names, random Wikipedia titles; among names inside
+  sentences it has been tried on a few thousand only.
 - One model was taught made-up facts, by one recipe, which also cost it a third to a half of
   the real facts it knew.
 - The facts are two public sets. "Recalled" means the next token is the first token of the

@@ -20,6 +20,7 @@ not. **`docs/account.md` is the plain account of what was found.** In brief:
   facts it never saw.
 - Looking a state up through that space is the strong part: the right subject at the first
   hit 91% of the time among 6,315 fresh candidates, 98% with an index pooled over four models.
+  Among a million bare Wikipedia titles: 41% at the first hit, 64% within ten.
 - What a swap carries is a subject's broad properties; a particular fact mostly stays in the
   recipient's own memory. A state can carry a made-up fact into a model that was never
   taught it, and ordinary training puts only some kinds of fact there.
