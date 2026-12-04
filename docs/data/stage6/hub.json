@@ -1,0 +1,22 @@
+{
+ "layers": {
+  "Qwen/Qwen2.5-1.5B": 14,
+  "meta-llama/Llama-3.2-3B": 14,
+  "ibm-granite/granite-3.1-2b-base": 12,
+  "HuggingFaceTB/SmolLM2-1.7B": 12,
+  "tiiuae/Falcon3-3B-Base": 15
+ },
+ "k": 512,
+ "fitting_names": 30000,
+ "rounds": 60,
+ "last_move": 0.00045106575931679076,
+ "manifest": {
+  "commit": "6cc5a810b1197a3116c62d00ae2bea3c31c2eb8c",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T15:38:37Z"
+ }
+}
