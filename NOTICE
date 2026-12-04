@@ -8,4 +8,8 @@ International licence (LICENSE-CC-BY-4.0). README.md, under "Licence", says whic
 The facts in platos_key/inputs/lre/ are from Hernandez et al., "Linearity of Relation Decoding in Transformer Language
 Models" (github.com/evandez/relations), Copyright (c) 2022 Evan Hernandez, under the MIT licence kept beside them.
 
+The facts in platos_key/inputs/popqa/ are PopQA, from Mallen et al., "When Not to Trust Language Models: Investigating
+Effectiveness of Parametric and Non-Parametric Memories" (github.com/AlexTMallen/adaptive-retrieval), Copyright (c) 2023
+Alex Mallen, under the MIT licence kept beside them.
+
 The language models this project runs are not in this repository; their makers' own terms apply to them.

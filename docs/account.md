@@ -1,0 +1,194 @@
+# The account
+
+What was asked, what was done and what was found, in one place. Written 2026-12-04, after
+the last planned stage. The detail behind every figure is in `decisions.md` (D1 to D20), the
+predictions in `predictions/`, and the numbers themselves in `data/`.
+
+## What this is
+
+In November 2026 a post from Stanford's Hazy Research lab, "Plato's Key", reported that one
+language model can use another's internal state. Ask a model "The capital of Germany is" and
+it answers "Berlin". Take a second model's internal state at the word "France", turn it into
+the first model's terms with a rotation and one scale, put it where the first model's state
+for "Germany" was, and the first model answers "Paris".
+
+The owner asked to try the idea on small models that run on one desktop machine, with the
+method of an earlier search of his (scan everywhere, set the false-alarm level with scrambled
+controls, plant known patterns, write predictions down before reading the data that tests
+them), and with two thoughts of his own: could it become a search engine for the inside of
+models, and could models be averaged into a better one.
+
+## The words used
+
+- A **key** is a model's internal state at the last word of a subject ("France"), at one
+  layer. The post's picture is that a model builds a key for the subject and later layers use
+  it to fetch the answer.
+- A **swap** replaces that one state in a running model and lets the rest carry on. It
+  counts when the model then gives the answer for the key's subject and not the prompt's.
+  The **self-swap** uses the model's own key for the other subject; it is the yardstick.
+- A **rotation** is fitted between two models from a few thousand facts both have read. A
+  **shared space** gives every model one rotation into a common space, in place of one for
+  every pair.
+- A **lookup** runs no model. A key from one model is turned into another's terms, and that
+  model's own keys are ranked by nearness. It is right when the nearest is about the same
+  subject.
+
+Five base models from five makers, 1.5 to 3 billion parameters: Qwen2.5-1.5B, Llama-3.2-3B,
+Granite-3.1-2B, SmolLM2-1.7B, Falcon3-3B. Two public sets of simple facts: 9,646 from
+Hernandez et al. (2023) and, later, 12,737 from PopQA whose subjects the first set does not
+have.
+
+## What was found
+
+Figures are from facts kept back for testing and read once, unless marked as a look.
+
+### 1. The post's result holds on small models (stage 0)
+
+Over the twenty ordered pairs of models a swap works 29% to 52% of the time (median 45%; the
+post, on larger models: 41%). Scrambled controls give 3%. Two rotations in a chain do 96% as
+well as one direct.
+
+### 2. Being alike does not tell you a swap will work (stage 1, a look)
+
+Six standard measures of how alike two models' states are all point at the last layers of
+both networks, where a swap does nothing. Chosen by those measures, swaps work 0% to 5% of
+the time; chosen by trying, 43%, a quarter of the way up the recipient. Even how well the
+rotation itself lands on unseen keys says nothing about whether the swap works.
+
+### 3. One shared space serves every model (stage 2)
+
+A rotation for each model's layer into one common space does what a rotation for every pair
+does, and a shade better: swaps 43.9% against 42.7%, lookup 88.4% against 86.1%. A model
+added afterwards, with one fit of its own, does as well as one that was there from the
+start. 256 dimensions are nearly enough. Fitting on every fact a model has read works better
+than fitting only on the facts it gets right.
+
+### 4. Lookup is the strong part (stages 1, 2 and 3b)
+
+- Through the shared space a key finds its subject at the first hit 88% of the time among
+  1,916 candidates, against 0.3% scrambled.
+- On facts from another source, about subjects of kinds the space never saw (films, books,
+  songs, towns), with the space left as it was: 91% at the first hit among 6,315, and 98%
+  within ten.
+- An index pooled over four models is better than any one's: 98% at the first hit.
+- It does not need the model to know the fact (these models recall 7% to 17% of the fresh
+  facts) nor the subject to be well known.
+- It survives the question being asked in other words (a look: 69% against 76%).
+- It works best half way up the networks, which is not where swaps work.
+
+### 5. What a swap carries is the broad property (stages 0, 1, 3b, 5a and 4)
+
+How much of the self-swap a rotated key keeps depends on the kind of fact. Where the answer
+is one of a few (a person's language, a landmark's continent) it keeps nearly all. Where it
+names one thing among many (a film's director, a company's chief executive) it keeps a half
+to a fifth. On the first set of facts, which is mostly the first kind, the rotated key keeps
+93% of the self-swap; on the fresh set, mostly the second kind, 61%. The post reports 73% on
+what are probably the fresh set's facts, with larger models.
+
+### 6. Tuning a model for chat moves its keys and leaves them usable (stage 3a)
+
+Each base model beside the chat model made from it, same words into both, no rotation.
+Tuning moves the keys by very different amounts (hardly at all for Qwen, a good deal for
+Llama, Granite and Falcon), yet a key of one finds its counterpart in the other 99.7% of the
+time and the tuned model reads its base's keys as well as its own. The base model's rotation
+into the shared space serves the tuned model unchanged, and a key taken inside the chat
+format is the same key.
+
+Two things a developer could use. In one family, Falcon, the tuned model's keys work worse
+than its base's in either model: tuning harmed them, and the method says where. And of the
+facts a tuned model lost, its base's key brings back 23.5% (5.4% by a control): for about
+one lost fact in five the loss is in how the key is formed, for the rest it is further up.
+
+### 7. Averaging models does not make a better one (stages 2 and 5a)
+
+The owner's second thought. In every model's own prompt, its key was replaced by the mean of
+the other four models' keys. It is right as often as before, not more: 40.1% against 40.6%
+over 9,580 cases. The mean key brings back 9% of the facts a model got wrong (3% by a
+control) and loses 15% of the ones it got right. What comes back is what the other models
+agree on (43% where all four know the fact, 2% where none does) and what the model nearly
+had. The weakest model gains four points and the strongest loses six. For scale, simply
+asking the best of the five is right 52% of the time.
+
+### 8. A key can carry a fact, and usually only points at one (stage 4)
+
+The question under every swap: does the key hold the fact, or only say which subject is
+meant, leaving the recipient to look the fact up in its own memory? One model was taught 300
+invented countries, each with a capital and a language, in three copies: one able to learn
+only below the layer where a key is written, one only above the layer a key is read from,
+one everywhere. Then its key went into a model that was never taught them.
+
+| the key of the copy taught ... | made-up capital given | made-up language given |
+|---|---|---|
+| only below the key (the fact must be in the key) | 16% | 61% |
+| only above it (the fact cannot be in the key) | 0% | 4% (chance) |
+| everywhere, as in ordinary training | 1% | 28.5% |
+| any copy, but another country's key | 0% | 3% |
+
+So a key can carry a fact: a model that never heard of these countries gives the made-up
+language three times in five. It crosses makers too: untaught Llama, handed taught Qwen's
+key through the shared space, gives the made-up language 55% of the time. But left free,
+training puts a broad property partly in the key and a particular thing almost wholly above
+it. For most particular facts the key only points, and the recipient's own memory answers.
+
+## The predictions
+
+Six stages ended with predictions written and pushed before their test facts were read, and
+one reading each: 41 predictions with 94 numbered bars. All held.
+
+That is less striking than it sounds. Each stage first looked at separate validation facts
+with the same code, and the bars were set from what it saw. "Held" means the picture from
+the look repeated on facts that had shaped nothing. It does not mean bold guesses came true.
+One bar only just held (stage 4, the made-up capitals: 16.0% against a floor of 15%).
+
+Stage 1 was a look throughout and predicted nothing; its findings were tested only where a
+later stage picked them up (the kind of fact, lookup).
+
+## What this does not show
+
+- Everything is one state, at the last word of a named subject, for simple facts. Nothing
+  here says it holds for reasoning, or for what is spread over a sentence.
+- The models are small and none is larger than 3 billion parameters.
+- Lookup was among a few thousand candidates, not millions.
+- One model was taught made-up facts, by one recipe, which also cost it a third to a half of
+  the real facts it knew.
+- The facts are two public sets. "Recalled" means the next token is the first token of the
+  answer, a rule that sometimes credits a lucky start.
+- Why Falcon's tuning harmed its keys, and why SmolLM2's keys cannot be taken from its middle
+  layers, is not known.
+
+## What it might be good for
+
+- **Looking things up inside models.** One compact shared index that any model can be added
+  to, in which a state from one model finds the same subject in another. A hit says what a
+  state is about; it does not say the state can be used, so a hit that matters needs the
+  swap as a second check.
+- **Finding where a model fails.** A fact that comes back with another model's key was lost
+  in forming the key. One that does not was lost further up, or was never there. The same
+  test compares a model before and after tuning.
+- **A caution.** Measures of how alike two models are should not be used to judge whether
+  one can stand in for the other.
+
+It is not a cheap way to a more accurate model.
+
+## What went wrong on the way
+
+- Runs died ten times of memory faults before the cause was found: the GPU library's
+  eigendecomposition overwrites memory at one particular size (2,473). My first guess at the
+  cause was wrong. Large decompositions now run on the processor (D2 to D4).
+- A careless ignore rule kept the result files out of git until after the first reading; the
+  predictions themselves were committed before it (D5).
+- My first scoring of lookup asked for the exact fact, which marks a search down for two
+  facts that share one key; it now asks for the subject (D6).
+- A control in stage 3a first allowed a fact with the same answer, which brings an answer
+  back by coincidence. A trial run caught it before the look (D10).
+- A run of stage 1 looped for 100 minutes on a fault of mine in its last step.
+- The machine is shared and runs hot: work is paced to hold the chip at 88 C, and some
+  readings took hours that should have taken minutes.
+
+## Where things are
+
+- `platos_key/`: the facts, the model runner, the rotation, the shared space, the measures.
+- `experiments/stageN.py`: one script a stage. `tests/` runs without a GPU.
+- `docs/decisions.md`: every stage's design, look, predictions and reading, as they happened.
+- `docs/predictions/`: the predictions and their bars. `docs/data/`: every result.
+- The models, their saved states and the taught copies are not in the repository.

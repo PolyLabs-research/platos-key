@@ -9,15 +9,26 @@ The idea comes from "Plato's Key" (Cheng, Liu, Yau, Ré; Stanford Hazy Research 
 word "France", rotate and scale it into the first model's space, put it where the first
 model's state for "Germany" was, and the first model answers "Paris".
 
-This repository first checks that result on small models (stage 0), then asks what the post
-does not: where two networks are alike and whether being alike is enough for a transplant
-to work (stage 1); whether one shared space can serve all the models, as an index to look
-things up in (stage 2); what tuning a model for chat does to its states (stage 3a); whether
-it all holds on a fresh set of facts (3b); whether a transplanted state carries a fact or
-only points at a subject (stage 4); and whether several models can be used to improve one
-(stage 5). The plan is in `docs/plan.md`; what was decided and found, stage by stage, in
-`docs/decisions.md`. Every stage's predictions were written down before its test facts were
-read (`docs/predictions/`).
+This repository checks that result on five small models and then asks what the post does
+not. **`docs/account.md` is the plain account of what was found.** In brief:
+
+- The post's result holds on small models: a swap works 45% of the time (median of twenty
+  pairs of models), against 3% for scrambled controls.
+- Being alike does not tell you a swap will work: six standard measures of likeness all
+  point at layers where a swap does nothing.
+- One shared space serves every model, a model added later, a model tuned for chat, and
+  facts it never saw.
+- Looking a state up through that space is the strong part: the right subject at the first
+  hit 91% of the time among 6,315 fresh candidates, 98% with an index pooled over four models.
+- What a swap carries is a subject's broad properties; a particular fact mostly stays in the
+  recipient's own memory. A state can carry a made-up fact into a model that was never
+  taught it, and ordinary training puts only some kinds of fact there.
+- Averaging models' states does not make a model right more often.
+- The method can say where a model stores or loses a fact, and where tuning did harm.
+
+Every stage's predictions were written down and pushed before its test facts were read
+(`docs/predictions/`); the plan is in `docs/plan.md` and each stage, as it happened, in
+`docs/decisions.md`.
 
 ## How it is run
 
@@ -44,8 +55,9 @@ read (`docs/predictions/`).
 
 ```
 .venv/bin/python -m pytest
-.venv/bin/python -m experiments.stage0 templates | extract | scan | scan-report | read NAME
+.venv/bin/python -m experiments.stage0 templates | extract | scan | scan-report | pilot | read NAME
 .venv/bin/python -m experiments.stage0_read judge NAME
+.venv/bin/python -m experiments.stage2 layers | hubs | look | read NAME | judge NAME      # likewise stage3a, stage3b, stage4, stage5a
 ```
 
 ## Licence
@@ -56,5 +68,6 @@ Copyright 2026 PolyLabs Research.
 - **Everything else** is under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0): the plan, the decisions log,
   the predictions and every result and record in `docs/`. Credit "PolyLabs Research, platos-key" with a link to this
   repository.
-- **The facts** in `platos_key/inputs/lre/` are Hernandez et al.'s, under the MIT licence that sits beside them.
+- **The facts** in `platos_key/inputs/lre/` are Hernandez et al.'s and those in `platos_key/inputs/popqa/` are
+  Mallen et al.'s (PopQA), each under the MIT licence that sits beside it.
 - **The models** are not in the repository; their makers' own terms apply to them.
