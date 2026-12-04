@@ -1,0 +1,185 @@
+{
+ "teachers": {
+  "low": {
+   "part": "low",
+   "blocks": [
+    0,
+    5
+   ],
+   "sequences": 1800,
+   "epochs": 4,
+   "before": {
+    "made_up": {
+     "capital": 0.0,
+     "language": 0.05
+    },
+    "old_facts": 0.3846938775510204
+   },
+   "after": {
+    "made_up": {
+     "capital": 1.0,
+     "language": 1.0
+    },
+    "asked_afresh": {
+     "capital": 1.0,
+     "language": 0.99
+    },
+    "old_facts": 0.30306122448979594
+   },
+   "log": [
+    {
+     "epoch": 1,
+     "loss": 3.924508078056469,
+     "capital": 0.4533333333333333,
+     "language": 0.5966666666666667
+    },
+    {
+     "epoch": 2,
+     "loss": 1.4795115380956416,
+     "capital": 0.9133333333333333,
+     "language": 0.92
+    },
+    {
+     "epoch": 3,
+     "loss": 0.24432940403685757,
+     "capital": 0.9933333333333333,
+     "language": 0.9866666666666667
+    },
+    {
+     "epoch": 4,
+     "loss": 0.019138661339846357,
+     "capital": 1.0,
+     "language": 1.0
+    }
+   ],
+   "seconds": 84
+  },
+  "high": {
+   "part": "high",
+   "blocks": [
+    12,
+    27
+   ],
+   "sequences": 1800,
+   "epochs": 5,
+   "before": {
+    "made_up": {
+     "capital": 0.0,
+     "language": 0.05
+    },
+    "old_facts": 0.3846938775510204
+   },
+   "after": {
+    "made_up": {
+     "capital": 1.0,
+     "language": 1.0
+    },
+    "asked_afresh": {
+     "capital": 1.0,
+     "language": 1.0
+    },
+    "old_facts": 0.1816326530612245
+   },
+   "log": [
+    {
+     "epoch": 1,
+     "loss": 3.7658026720348157,
+     "capital": 0.03666666666666667,
+     "language": 0.07333333333333333
+    },
+    {
+     "epoch": 2,
+     "loss": 3.4337566860935143,
+     "capital": 0.22,
+     "language": 0.08666666666666667
+    },
+    {
+     "epoch": 3,
+     "loss": 1.943267583847046,
+     "capital": 0.9533333333333334,
+     "language": 0.9
+    },
+    {
+     "epoch": 4,
+     "loss": 0.18687269783562474,
+     "capital": 0.9966666666666667,
+     "language": 0.9966666666666667
+    },
+    {
+     "epoch": 5,
+     "loss": 0.005760856192322089,
+     "capital": 1.0,
+     "language": 1.0
+    }
+   ],
+   "seconds": 206
+  },
+  "all": {
+   "part": "all",
+   "blocks": [
+    0,
+    27
+   ],
+   "sequences": 1800,
+   "epochs": 4,
+   "before": {
+    "made_up": {
+     "capital": 0.0,
+     "language": 0.05
+    },
+    "old_facts": 0.3846938775510204
+   },
+   "after": {
+    "made_up": {
+     "capital": 1.0,
+     "language": 1.0
+    },
+    "asked_afresh": {
+     "capital": 1.0,
+     "language": 0.9966666666666667
+    },
+    "old_facts": 0.22040816326530613
+   },
+   "log": [
+    {
+     "epoch": 1,
+     "loss": 3.7554741616834675,
+     "capital": 0.03666666666666667,
+     "language": 0.07666666666666666
+    },
+    {
+     "epoch": 2,
+     "loss": 2.6689309362779583,
+     "capital": 0.92,
+     "language": 0.82
+    },
+    {
+     "epoch": 3,
+     "loss": 0.26082679221668004,
+     "capital": 1.0,
+     "language": 0.99
+    },
+    {
+     "epoch": 4,
+     "loss": 0.012355257971457353,
+     "capital": 1.0,
+     "language": 1.0
+    }
+   ],
+   "seconds": 180
+  }
+ },
+ "base": "Qwen/Qwen2.5-1.5B",
+ "lr": 2e-05,
+ "batch": 32,
+ "seed": 41,
+ "manifest": {
+  "commit": "2ebcbb3e2b7473c1620d69962f24b0650a2d2f68",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T13:01:11Z"
+ }
+}

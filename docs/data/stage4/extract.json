@@ -1,0 +1,50 @@
+{
+ "says_made_up_answer": {
+  "untaught": {
+   "capital": 0.0,
+   "language": 0.05
+  },
+  "low": {
+   "capital": 1.0,
+   "language": 1.0,
+   "key_likeness_to_untaught_by_layer": {
+    "2": 0.9451747824913965,
+    "6": 0.5927272757825741,
+    "12": 0.5976791255318246,
+    "16": 0.6732863588523498,
+    "24": 0.706537316355099
+   }
+  },
+  "high": {
+   "capital": 1.0,
+   "language": 1.0,
+   "key_likeness_to_untaught_by_layer": {
+    "2": 1.0,
+    "6": 1.0,
+    "12": 1.0,
+    "16": 0.9009757514544549,
+    "24": 0.6932889634955809
+   }
+  },
+  "all": {
+   "capital": 1.0,
+   "language": 1.0,
+   "key_likeness_to_untaught_by_layer": {
+    "2": 0.9449627046945572,
+    "6": 0.6176470079657778,
+    "12": 0.5141247667412294,
+    "16": 0.586663548947209,
+    "24": 0.5666370462257025
+   }
+  }
+ },
+ "manifest": {
+  "commit": "2ebcbb3e2b7473c1620d69962f24b0650a2d2f68",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T13:01:39Z"
+ }
+}
