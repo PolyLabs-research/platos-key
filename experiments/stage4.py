@@ -391,6 +391,7 @@ def summary(res: dict) -> dict:
         out[f"{which}_keeps_fact_with_untaught_key_at_read"] = float(np.mean([out[f"{rel}_{which}_keeps_fact_with_untaught_key_at_read"] for rel in RELS]))
         out[f"across_{which}"] = float(np.mean([out[f"{rel}_across_{which}"] for rel in RELS]))
     out["across_untaught"] = float(np.mean([out[f"{rel}_across_untaught"] for rel in RELS]))
+    out["low_language_minus_capital_at_write"] = out["language_within_low_at_write"] - out["capital_within_low_at_write"]
     return out
 
 

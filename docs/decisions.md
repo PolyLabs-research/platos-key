@@ -762,3 +762,55 @@ The design is in `experiments/stage4.py`. In short:
 
 Checked first: this GPU can train. Thirty steps taught the half-billion-parameter Qwen eight
 made-up capitals (weights in full precision, the arithmetic in half).
+
+## D18. Stage 4's look: a key can carry a fact, and ordinary learning puts only some kinds there (2026-12-04)
+
+**The teaching.** Each of the three copies of Qwen2.5-1.5B learned all 600 made-up facts in
+four or five passes (learning rate 2e-5, 1,800 sentences): 100% on the prompts used and 99%
+to 100% on a prompt never used in the teaching. The untaught model gives the made-up capital
+0% of the time and the made-up language 5% (chance among 16). It cost them real facts:
+recall on stage 0's validation facts fell from 0.38 to 0.30 (`low`), 0.22 (`all`) and 0.18
+(`high`). The copy taught only above layer 12 has keys identical to the untaught model's up
+to layer 12, as designed.
+
+**The look**, on the 100 validation countries. The share of facts for which a model gives
+the made-up answer:
+
+| the key of ... put into ... | capital | language |
+|---|---|---|
+| untaught Qwen, nothing changed | 0.00 | 0.06 |
+| `low` into untaught Qwen, no map, at the write layer | 0.27 | 0.66 |
+| `high` into untaught Qwen | 0.00 | 0.06 |
+| `all` into untaught Qwen | 0.02 | 0.35 |
+| any of them, but for ANOTHER country (control) | 0.00 | 0.04 to 0.07 |
+| `low` into the other four families, through the shared space | 0.04 | 0.29 |
+| `all` into the other four families | 0.02 | 0.22 |
+| `high`, or the untaught key, into the other four | 0.01 | 0.02 |
+
+and the other way, the taught model with the untaught key in place of its own (1.00 alone):
+
+| | capital | language |
+|---|---|---|
+| `low` | 0.45 | 0.48 |
+| `high` | 1.00 | 1.00 |
+| `all` | 0.98 | 0.89 |
+
+- **The planted patterns are found where they are and nowhere else.** The copy that could
+  only have put the fact in the key: an untaught model handed that key gives the made-up
+  language two times in three and the made-up capital one time in four, against nothing for
+  another country's key. The copy that could not have put it in the key: nothing. So the
+  method reads what is there.
+- **A key can carry a fact, not only point at a subject.** The untaught model was never
+  told these countries exist. And it crosses families: untaught Llama, handed taught Qwen's
+  key through the shared space, gives the made-up language 58% of the time (SmolLM2 39%,
+  Granite 15%, Falcon 5%).
+- **Ordinary learning puts a broad property partly in the key and a particular thing almost
+  wholly elsewhere.** With every block free to learn, a third of the languages can be read
+  out of the key by an untaught model and the taught model loses 11% of them without its own
+  key; the capitals are 2% and 2%. This is stage 1's and stage 5a's finding seen from the
+  inside: what a transplanted key carries is the broad property.
+- **Even where the fact must be in the key, half of it is not in the LAST token's key.** The
+  `low` copy still answers 45% to 48% with the untaught key at the subject's last token: the
+  earlier tokens of the name carry it too.
+- By layer: the language can be read from layer 4 up (0.49) and best around layers 10 to 20
+  (0.72 to 0.80); the capital only around layers 6 to 14 (0.21 to 0.29).

@@ -1,0 +1,23 @@
+{
+ "capital_within_high_at_write": [null, 0.03],
+ "language_within_high_at_write": [null, 0.12],
+ "capital_across_high": [null, 0.05],
+ "language_across_high": [null, 0.05],
+ "capital_high_keeps_fact_with_untaught_key_at_write": [0.98, null],
+ "language_high_keeps_fact_with_untaught_key_at_write": [0.98, null],
+ "language_within_low_at_write": [0.50, 0.82],
+ "capital_within_low_at_write": [0.15, 0.40],
+ "language_within_low_control_at_write": [null, 0.10],
+ "capital_within_low_control_at_write": [null, 0.03],
+ "low_language_minus_capital_at_write": [0.20, null],
+ "language_within_all_at_write": [0.20, 0.50],
+ "capital_within_all_at_write": [null, 0.08],
+ "capital_all_keeps_fact_with_untaught_key_at_write": [0.93, null],
+ "language_all_keeps_fact_with_untaught_key_at_write": [0.75, 0.96],
+ "capital_low_keeps_fact_with_untaught_key_at_write": [0.30, 0.62],
+ "language_low_keeps_fact_with_untaught_key_at_write": [0.30, 0.62],
+ "language_across_low": [0.18, 0.42],
+ "language_across_all": [0.12, 0.34],
+ "language_across_untaught": [null, 0.05],
+ "capital_across_low": [null, 0.10]
+}

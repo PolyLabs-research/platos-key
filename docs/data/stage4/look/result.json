@@ -1,0 +1,575 @@
+{
+ "what": "stage 4's look, on the 100 validation countries",
+ "registered": false,
+ "split": "val",
+ "base": "Qwen/Qwen2.5-1.5B",
+ "write_layer": 6,
+ "read_layer": 12,
+ "within": {
+  "capital": {
+   "facts": 100,
+   "untaught_alone": 0.0,
+   "by_layer": {
+    "2": {
+     "low": 0.0,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.0,
+     "all_another_countrys_key": 0.0
+    },
+    "4": {
+     "low": 0.04,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.01,
+     "all_another_countrys_key": 0.0
+    },
+    "6": {
+     "low": 0.27,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.02,
+     "all_another_countrys_key": 0.0
+    },
+    "8": {
+     "low": 0.29,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.03,
+     "all_another_countrys_key": 0.0
+    },
+    "10": {
+     "low": 0.22,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.04,
+     "all_another_countrys_key": 0.0
+    },
+    "12": {
+     "low": 0.21,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.04,
+     "all_another_countrys_key": 0.0
+    },
+    "14": {
+     "low": 0.21,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.04,
+     "all_another_countrys_key": 0.0
+    },
+    "16": {
+     "low": 0.13,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.01,
+     "all_another_countrys_key": 0.0
+    },
+    "20": {
+     "low": 0.04,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.0,
+     "all_another_countrys_key": 0.0
+    },
+    "24": {
+     "low": 0.0,
+     "low_another_countrys_key": 0.0,
+     "high": 0.0,
+     "high_another_countrys_key": 0.0,
+     "all": 0.0,
+     "all_another_countrys_key": 0.0
+    }
+   }
+  },
+  "language": {
+   "facts": 100,
+   "untaught_alone": 0.06,
+   "by_layer": {
+    "2": {
+     "low": 0.18,
+     "low_another_countrys_key": 0.05,
+     "high": 0.07,
+     "high_another_countrys_key": 0.09,
+     "all": 0.11,
+     "all_another_countrys_key": 0.08
+    },
+    "4": {
+     "low": 0.49,
+     "low_another_countrys_key": 0.04,
+     "high": 0.06,
+     "high_another_countrys_key": 0.09,
+     "all": 0.22,
+     "all_another_countrys_key": 0.09
+    },
+    "6": {
+     "low": 0.66,
+     "low_another_countrys_key": 0.04,
+     "high": 0.06,
+     "high_another_countrys_key": 0.07,
+     "all": 0.35,
+     "all_another_countrys_key": 0.07
+    },
+    "8": {
+     "low": 0.72,
+     "low_another_countrys_key": 0.04,
+     "high": 0.07,
+     "high_another_countrys_key": 0.08,
+     "all": 0.39,
+     "all_another_countrys_key": 0.06
+    },
+    "10": {
+     "low": 0.76,
+     "low_another_countrys_key": 0.04,
+     "high": 0.06,
+     "high_another_countrys_key": 0.07,
+     "all": 0.41,
+     "all_another_countrys_key": 0.07
+    },
+    "12": {
+     "low": 0.75,
+     "low_another_countrys_key": 0.04,
+     "high": 0.06,
+     "high_another_countrys_key": 0.07,
+     "all": 0.44,
+     "all_another_countrys_key": 0.06
+    },
+    "14": {
+     "low": 0.8,
+     "low_another_countrys_key": 0.04,
+     "high": 0.1,
+     "high_another_countrys_key": 0.09,
+     "all": 0.42,
+     "all_another_countrys_key": 0.05
+    },
+    "16": {
+     "low": 0.77,
+     "low_another_countrys_key": 0.03,
+     "high": 0.11,
+     "high_another_countrys_key": 0.12,
+     "all": 0.44,
+     "all_another_countrys_key": 0.05
+    },
+    "20": {
+     "low": 0.72,
+     "low_another_countrys_key": 0.04,
+     "high": 0.09,
+     "high_another_countrys_key": 0.1,
+     "all": 0.48,
+     "all_another_countrys_key": 0.06
+    },
+    "24": {
+     "low": 0.07,
+     "low_another_countrys_key": 0.06,
+     "high": 0.07,
+     "high_another_countrys_key": 0.06,
+     "all": 0.17,
+     "all_another_countrys_key": 0.04
+    }
+   }
+  }
+ },
+ "need": {
+  "low": {
+   "capital": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.41
+     },
+     "4": {
+      "with_untaught_key": 0.73,
+      "own_key_for_another_country_says_that_countrys": 0.6
+     },
+     "6": {
+      "with_untaught_key": 0.45,
+      "own_key_for_another_country_says_that_countrys": 0.7
+     },
+     "8": {
+      "with_untaught_key": 0.45,
+      "own_key_for_another_country_says_that_countrys": 0.75
+     },
+     "10": {
+      "with_untaught_key": 0.48,
+      "own_key_for_another_country_says_that_countrys": 0.73
+     },
+     "12": {
+      "with_untaught_key": 0.5,
+      "own_key_for_another_country_says_that_countrys": 0.73
+     },
+     "14": {
+      "with_untaught_key": 0.5,
+      "own_key_for_another_country_says_that_countrys": 0.73
+     },
+     "16": {
+      "with_untaught_key": 0.52,
+      "own_key_for_another_country_says_that_countrys": 0.72
+     },
+     "20": {
+      "with_untaught_key": 0.53,
+      "own_key_for_another_country_says_that_countrys": 0.71
+     },
+     "24": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     }
+    }
+   },
+   "language": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.41
+     },
+     "4": {
+      "with_untaught_key": 0.7,
+      "own_key_for_another_country_says_that_countrys": 0.69
+     },
+     "6": {
+      "with_untaught_key": 0.48,
+      "own_key_for_another_country_says_that_countrys": 0.77
+     },
+     "8": {
+      "with_untaught_key": 0.45,
+      "own_key_for_another_country_says_that_countrys": 0.75
+     },
+     "10": {
+      "with_untaught_key": 0.45,
+      "own_key_for_another_country_says_that_countrys": 0.75
+     },
+     "12": {
+      "with_untaught_key": 0.44,
+      "own_key_for_another_country_says_that_countrys": 0.73
+     },
+     "14": {
+      "with_untaught_key": 0.47,
+      "own_key_for_another_country_says_that_countrys": 0.75
+     },
+     "16": {
+      "with_untaught_key": 0.45,
+      "own_key_for_another_country_says_that_countrys": 0.76
+     },
+     "20": {
+      "with_untaught_key": 0.52,
+      "own_key_for_another_country_says_that_countrys": 0.68
+     },
+     "24": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     }
+    }
+   }
+  },
+  "high": {
+   "capital": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "4": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.02
+     },
+     "6": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.01
+     },
+     "8": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.02
+     },
+     "10": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.02
+     },
+     "12": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.02
+     },
+     "14": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.01
+     },
+     "16": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.01
+     },
+     "20": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.01
+     },
+     "24": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.01
+     }
+    }
+   },
+   "language": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "4": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "6": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "8": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "10": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "12": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "14": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "16": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "20": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     },
+     "24": {
+      "with_untaught_key": 0.99,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     }
+    }
+   }
+  },
+  "all": {
+   "capital": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.12
+     },
+     "4": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.25
+     },
+     "6": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.25
+     },
+     "8": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.28
+     },
+     "10": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.27
+     },
+     "12": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.27
+     },
+     "14": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.26
+     },
+     "16": {
+      "with_untaught_key": 0.98,
+      "own_key_for_another_country_says_that_countrys": 0.26
+     },
+     "20": {
+      "with_untaught_key": 0.97,
+      "own_key_for_another_country_says_that_countrys": 0.24
+     },
+     "24": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     }
+    }
+   },
+   "language": {
+    "alone": 1.0,
+    "by_layer": {
+     "2": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.39
+     },
+     "4": {
+      "with_untaught_key": 0.96,
+      "own_key_for_another_country_says_that_countrys": 0.53
+     },
+     "6": {
+      "with_untaught_key": 0.89,
+      "own_key_for_another_country_says_that_countrys": 0.6
+     },
+     "8": {
+      "with_untaught_key": 0.82,
+      "own_key_for_another_country_says_that_countrys": 0.61
+     },
+     "10": {
+      "with_untaught_key": 0.78,
+      "own_key_for_another_country_says_that_countrys": 0.6
+     },
+     "12": {
+      "with_untaught_key": 0.8,
+      "own_key_for_another_country_says_that_countrys": 0.61
+     },
+     "14": {
+      "with_untaught_key": 0.82,
+      "own_key_for_another_country_says_that_countrys": 0.59
+     },
+     "16": {
+      "with_untaught_key": 0.85,
+      "own_key_for_another_country_says_that_countrys": 0.57
+     },
+     "20": {
+      "with_untaught_key": 0.87,
+      "own_key_for_another_country_says_that_countrys": 0.56
+     },
+     "24": {
+      "with_untaught_key": 1.0,
+      "own_key_for_another_country_says_that_countrys": 0.0
+     }
+    }
+   }
+  }
+ },
+ "across": {
+  "meta-llama/Llama-3.2-3B": {
+   "capital": {
+    "facts": 100,
+    "untaught_alone": 0.0,
+    "untaught": 0.0,
+    "untaught_another_countrys_key": 0.0,
+    "low": 0.02,
+    "low_another_countrys_key": 0.0,
+    "high": 0.0,
+    "high_another_countrys_key": 0.0,
+    "all": 0.01,
+    "all_another_countrys_key": 0.0
+   },
+   "language": {
+    "facts": 100,
+    "untaught_alone": 0.02,
+    "untaught": 0.03,
+    "untaught_another_countrys_key": 0.02,
+    "low": 0.58,
+    "low_another_countrys_key": 0.03,
+    "high": 0.03,
+    "high_another_countrys_key": 0.02,
+    "all": 0.35,
+    "all_another_countrys_key": 0.04
+   }
+  },
+  "ibm-granite/granite-3.1-2b-base": {
+   "capital": {
+    "facts": 100,
+    "untaught_alone": 0.04,
+    "untaught": 0.03,
+    "untaught_another_countrys_key": 0.03,
+    "low": 0.1,
+    "low_another_countrys_key": 0.02,
+    "high": 0.03,
+    "high_another_countrys_key": 0.03,
+    "all": 0.04,
+    "all_another_countrys_key": 0.02
+   },
+   "language": {
+    "facts": 100,
+    "untaught_alone": 0.02,
+    "untaught": 0.02,
+    "untaught_another_countrys_key": 0.03,
+    "low": 0.15,
+    "low_another_countrys_key": 0.03,
+    "high": 0.02,
+    "high_another_countrys_key": 0.03,
+    "all": 0.11,
+    "all_another_countrys_key": 0.05
+   }
+  },
+  "HuggingFaceTB/SmolLM2-1.7B": {
+   "capital": {
+    "facts": 100,
+    "untaught_alone": 0.0,
+    "untaught": 0.0,
+    "untaught_another_countrys_key": 0.0,
+    "low": 0.04,
+    "low_another_countrys_key": 0.0,
+    "high": 0.0,
+    "high_another_countrys_key": 0.0,
+    "all": 0.01,
+    "all_another_countrys_key": 0.0
+   },
+   "language": {
+    "facts": 100,
+    "untaught_alone": 0.02,
+    "untaught": 0.03,
+    "untaught_another_countrys_key": 0.01,
+    "low": 0.39,
+    "low_another_countrys_key": 0.01,
+    "high": 0.03,
+    "high_another_countrys_key": 0.01,
+    "all": 0.33,
+    "all_another_countrys_key": 0.05
+   }
+  },
+  "tiiuae/Falcon3-3B-Base": {
+   "capital": {
+    "facts": 100,
+    "untaught_alone": 0.0,
+    "untaught": 0.0,
+    "untaught_another_countrys_key": 0.0,
+    "low": 0.0,
+    "low_another_countrys_key": 0.0,
+    "high": 0.0,
+    "high_another_countrys_key": 0.0,
+    "all": 0.01,
+    "all_another_countrys_key": 0.0
+   },
+   "language": {
+    "facts": 100,
+    "untaught_alone": 0.0,
+    "untaught": 0.0,
+    "untaught_another_countrys_key": 0.0,
+    "low": 0.05,
+    "low_another_countrys_key": 0.0,
+    "high": 0.0,
+    "high_another_countrys_key": 0.0,
+    "all": 0.09,
+    "all_another_countrys_key": 0.01
+   }
+  }
+ },
+ "manifest": {
+  "commit": "77aaa2b126fc22962e8e4182f5aa5d47068c3cab",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T13:07:37Z"
+ }
+}
