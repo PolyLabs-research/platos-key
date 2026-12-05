@@ -1,0 +1,18 @@
+{
+ "mean|across|other_name|first": [null, 0.03],
+ "mean|within|other_name|first": [null, 0.04],
+ "last|within|other_name|first": [null, 0.035],
+ "mean|pooled|other_name|first": [null, 0.035],
+ "mean|within|other_name|ten": [null, 0.09],
+ "other_name|mean|within_minus_letters": [0.0, 0.04],
+ "letters_minus_mean_within|same": [0.03, null],
+ "letters_minus_mean_within|shares_word": [0.03, null],
+ "letters_minus_mean_within|looks_alike": [0.03, null],
+ "mean|across|same|first": [0.60, 0.88],
+ "mean|within|same|first": [0.78, 0.96],
+ "mean|across|shares_word|first": [0.20, 0.40],
+ "mean|within|shares_word|first": [0.33, 0.55],
+ "same|across|mean_minus_last": [0.20, null],
+ "mean|control|all|first": [null, 0.0005],
+ "last|control|all|first": [null, 0.0005]
+}

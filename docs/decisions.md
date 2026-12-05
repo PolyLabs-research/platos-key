@@ -1135,3 +1135,38 @@ random article.
 
 The look uses the other titles of the validation articles (index of 100,000); the reading,
 those of the test articles (index of a million).
+
+## D28. Stage 8's look: lookup by another name does not work; the keys hold the wording (2026-12-05)
+
+20,000 other titles of the validation articles, looked up among the 100,000 article titles.
+First hit right (medians over models or pairs of models):
+
+| | same but for case, accents | shares a word | looks alike | another name | all |
+|---|---|---|---|---|---|
+| **letters alone, no model** | 0.998 | 0.763 | 0.734 | 0.020 | 0.647 |
+| mean key, within one model | 0.919 | 0.535 | 0.557 | 0.038 | 0.493 |
+| mean key, across models | 0.832 | 0.407 | 0.463 | 0.029 | 0.397 |
+| mean key, index pooled over four | 0.898 | 0.467 | 0.545 | 0.034 | 0.448 |
+| last-token key, within one model | 0.800 | 0.347 | 0.335 | 0.032 | 0.350 |
+| last-token key, across models | 0.509 | 0.224 | 0.225 | 0.025 | 0.227 |
+| last + mean, within one model | 0.906 | 0.468 | 0.529 | 0.042 | 0.454 |
+
+Chance is 0.00001; the control gives 0.0000 to 0.0001.
+
+- **Where the other title names the article in different letters, the models' keys find it
+  3% to 4% of the time** (within ten: 7% to 10%), inside one model as much as across models.
+  That is above chance by a factor of thousands and above letters alone (2.0%) by one to two
+  points, and it is nothing like a search by meaning.
+- **Where the letters are alike, a bag of three-letter runs does better than any model's
+  key**, in every group: 0.998 against 0.919, 0.763 against 0.535, 0.734 against 0.557. The
+  keys behave like a blurred copy of the wording.
+- So stages 6 and 7 measured how well two models agree about a piece of TEXT. A state at
+  these layers for a bare name says what the name's words are far more than what the name
+  refers to.
+
+Two things limit what this look can say. The group is harsh: a random twenty of it include
+an airfield's code for the airfield, "Zeroes of zeta" for "Riemann hypothesis", "Flaming
+Chicken" for "Pontiac Firebird", a cricketer for a list of cricketers. And the model was
+given only the bare name, at a middle layer; nothing asked it what the name refers to.
+
+The reading repeats this among the million.

@@ -292,6 +292,11 @@ def summary(res: dict) -> dict:
     for way in ("across", "within", "pooled"):
         if "last|across|other_name|first" in out and "mean|across|other_name|first" in out:
             out[f"other_name|{way}|last_minus_mean"] = out[f"last|{way}|other_name|first"] - out[f"mean|{way}|other_name|first"]
+    if "mean" in res["variants"]:
+        for g in GROUPS + ("all",):
+            out[f"letters_minus_mean_within|{g}"] = out[f"letters|{g}|first"] - out[f"mean|within|{g}|first"]
+        if "last" in res["variants"]:
+            out["same|across|mean_minus_last"] = out["mean|across|same|first"] - out["last|across|same|first"]
     for variant in res["variants"]:
         out[f"other_name|{variant}|within_minus_letters"] = out[f"{variant}|within|other_name|first"] - out["letters|other_name|first"]
         out[f"other_name|{variant}|across_minus_letters"] = out[f"{variant}|across|other_name|first"] - out["letters|other_name|first"]
