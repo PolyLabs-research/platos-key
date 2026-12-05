@@ -1,0 +1,53 @@
+{
+ "layers": {
+  "Qwen/Qwen2.5-1.5B": [
+   14,
+   7
+  ],
+  "meta-llama/Llama-3.2-3B": [
+   14,
+   7
+  ],
+  "ibm-granite/granite-3.1-2b-base": [
+   12,
+   6
+  ],
+  "HuggingFaceTB/SmolLM2-1.7B": [
+   12,
+   6
+  ],
+  "tiiuae/Falcon3-3B-Base": [
+   15,
+   8
+  ]
+ },
+ "k": 512,
+ "fitting_names": 30000,
+ "spaces": {
+  "last": {
+   "rounds": 60,
+   "last_move": 0.00045106575931679076
+  },
+  "mean": {
+   "rounds": 60,
+   "last_move": 0.00034701744174839354
+  },
+  "last_low": {
+   "rounds": 60,
+   "last_move": 0.000634448001029721
+  },
+  "mean_low": {
+   "rounds": 60,
+   "last_move": 0.0004256772773995238
+  }
+ },
+ "manifest": {
+  "commit": "7ad6f01f48c1115abb17aee07fe4bcf2fd54faf7",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-04T23:39:57Z"
+ }
+}
