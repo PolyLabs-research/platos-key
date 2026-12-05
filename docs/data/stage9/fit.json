@@ -1,0 +1,50 @@
+{
+ "layers": {
+  "article|last": {
+   "Qwen/Qwen2.5-1.5B": 24,
+   "meta-llama/Llama-3.2-3B": 28,
+   "ibm-granite/granite-3.1-2b-base": 38,
+   "HuggingFaceTB/SmolLM2-1.7B": 22,
+   "tiiuae/Falcon3-3B-Base": 22
+  },
+  "aka|last": {
+   "Qwen/Qwen2.5-1.5B": 24,
+   "meta-llama/Llama-3.2-3B": 26,
+   "ibm-granite/granite-3.1-2b-base": 36,
+   "HuggingFaceTB/SmolLM2-1.7B": 22,
+   "tiiuae/Falcon3-3B-Base": 20
+  },
+  "bare|mean": {
+   "Qwen/Qwen2.5-1.5B": 6,
+   "meta-llama/Llama-3.2-3B": 6,
+   "ibm-granite/granite-3.1-2b-base": 26,
+   "HuggingFaceTB/SmolLM2-1.7B": 16,
+   "tiiuae/Falcon3-3B-Base": 16
+  }
+ },
+ "k": 512,
+ "fitting_names": 30000,
+ "spaces": {
+  "article|last": {
+   "rounds": 60,
+   "last_move": 0.0004382280065690074
+  },
+  "aka|last": {
+   "rounds": 60,
+   "last_move": 0.00041084498344656637
+  },
+  "bare|mean": {
+   "rounds": 60,
+   "last_move": 0.00044061703760570113
+  }
+ },
+ "manifest": {
+  "commit": "ff5c05a42af89deaaf8e7f297bd7f93bae1c8a72",
+  "dirty": true,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-05T20:56:45Z"
+ }
+}
