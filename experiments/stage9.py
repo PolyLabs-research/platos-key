@@ -7,7 +7,7 @@ The look, inside one model at a time:
     python -m experiments.stage9 look NAME [MODEL]
     python -m experiments.stage9 show NAME
 Across models:
-    python -m experiments.stage9 layers NAME    keep each model's best layer for each key, from a look
+    python -m experiments.stage9 layers NAME... keep each model's best layer for each key, from the looks named
     python -m experiments.stage9 fit            the 30,000 fit titles at those layers, a shared space for each key
     python -m experiments.stage9 look-across NAME   the validation names through the shared spaces
 The reading:
@@ -108,7 +108,8 @@ class Reading:
     layer's own state, as a full run would give it."""
 
     def __init__(self, lm, layers: list[int], whole: bool):
-        self.inner, self.top, self.whole = lm.model.model, max(layers), whole
+        # the last layer's state is the one AFTER the final normalisation, so a run that needs it is left whole
+        self.inner, self.top, self.whole = lm.model.model, max(layers), whole or max(layers) >= lm.n_layers
 
     def __enter__(self):
         self.layers, self.norm = self.inner.layers, self.inner.norm
@@ -511,11 +512,13 @@ def chosen_layers() -> dict:
     return json.loads(LAYERS.read_text())
 
 
-def cmd_layers(name: str):
+def cmd_layers(names: list[str]):
     """Each model's layer for each key carried between models: the one best
-    for another name inside that model, in the look ``name``."""
-    res = json.loads((OUT / name / "result.json").read_text())
-    out = {f"{p}|{k}": {m: block["keys"][f"{p}|{k}"]["best_for_another_name"]["layer"] for m, block in res["models"].items()}
+    for another name inside that model, in the looks named."""
+    models = {}
+    for name in names:
+        models.update(json.loads((OUT / name / "result.json").read_text())["models"])
+    out = {f"{p}|{k}": {m: models[m]["keys"][f"{p}|{k}"]["best_for_another_name"]["layer"] for m in ex.MODELS}
            for p, k in ACROSS}
     LAYERS.write_text(json.dumps(out, indent=1) + "\n")
     for key, at in out.items():
@@ -854,7 +857,7 @@ if __name__ == "__main__":
     elif cmd == "fresh":
         cmd_fresh()
     elif cmd == "layers":
-        cmd_layers(sys.argv[2])
+        cmd_layers(sys.argv[2:])
     elif cmd == "fit":
         cmd_fit()
     elif cmd == "look-across":
