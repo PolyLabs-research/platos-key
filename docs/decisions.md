@@ -1281,3 +1281,90 @@ inside Qwen):
 If guess 2 holds, the next step is the same key in all five models with a rotation between
 them. If no asked key passes 6%, a plain state does not carry a findable meaning in these
 places, and what is left to try is a map fitted on pairs of names.
+
+## D31. Stage 9's look in the first model: asked what a name is, the model's state finds another name 14% of the time (2026-12-05)
+
+Run at c8b7d57, after D30 was pushed. Qwen2.5-1.5B only; the 20,000 other titles of the
+100,000 validation titles; other title and article title read by the same model, no
+rotation. `docs/data/stage9/look1/result.json`. First hit right (right within ten):
+
+| | same but for case, accents | shares a word | looks alike | **another name** | all |
+|---|---|---|---|---|---|
+| letters alone, no model | 0.998 | 0.763 | 0.734 | 0.020 (0.068) | 0.647 |
+| an embedder built for the job | 0.985 | 0.870 | 0.635 | 0.086 (0.174) | 0.719 |
+| what the model writes when asked, looked up by letters | 0.804 | 0.627 | 0.611 | 0.077 (0.129) | 0.542 |
+| bare name, last token, best layer (10) | 0.823 | 0.369 | 0.351 | 0.043 (0.100) | 0.369 |
+| bare name, mean over the name, best layer (6) | 0.971 | 0.703 | 0.690 | 0.060 (0.146) | 0.613 |
+| `is`, layer 26 | 0.571 | 0.262 | 0.186 | 0.037 (0.095) | 0.258 |
+| `word`, layer 26 | 0.908 | 0.594 | 0.501 | 0.120 (0.209) | 0.540 |
+| `aka`, layer 24 | 0.856 | 0.573 | 0.446 | 0.130 (0.227) | 0.519 |
+| `article`, layer 24 | 0.886 | 0.617 | 0.430 | **0.140 (0.251)** | 0.552 |
+
+Each row's layer is the one best for another name, chosen on these same names (fourteen
+layers tried; the curve is smooth near its top, so the choice flatters by little). The
+control, each other title scored against a random article, never passes 0.0005. The group
+has 3,988 names, so one point is about two standard errors.
+
+Another name, first hit, by layer of the 28:
+
+| layer | 2 | 6 | 10 | 14 | 18 | 20 | 22 | 24 | 26 | 28 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| bare, mean over the name | 0.034 | 0.060 | 0.053 | 0.043 | 0.037 | 0.039 | 0.037 | 0.036 | 0.035 | 0.017 |
+| `aka` | 0.006 | 0.007 | 0.019 | 0.022 | 0.026 | 0.027 | 0.078 | 0.130 | 0.124 | 0.105 |
+| `word` | 0.005 | 0.006 | 0.011 | 0.014 | 0.016 | 0.013 | 0.059 | 0.114 | 0.120 | 0.095 |
+| `article` | 0.004 | 0.004 | 0.008 | 0.015 | 0.021 | 0.022 | 0.092 | 0.140 | 0.138 | 0.127 |
+
+What it shows:
+
+- **Asked what a name is, the model's state finds another name for the same thing 12% to
+  14% of the time**, among 100,000. That is twice the best bare key (6.0%), seven times
+  letters alone, and above an embedder built for the job (8.6%).
+- **It appears all at once, late.** Up to layer 20 the asked states do worse than the bare
+  name. Between layers 20 and 24 the figure goes from 2% to 14%. Lookup by wording was best
+  near layer 6 to 14; this is a different place in the network.
+- **Three different askings do nearly the same** (`article`, `aka`, `word`), and `is`, which
+  asks for nothing in particular, does nothing. They do not find the same names: `article`
+  and `aka` both find 9.5%, either 17.5%; any of the three, 19.8%.
+- **The state does better than the model's own words.** Left to write, the model gives the
+  article's title for 2.4% of these names, and its words looked up by letters find 7.7%. The
+  state finds 14%. So the state holds what the model half knows and cannot say exactly.
+- **It finds different names from the embedder**: both find 4.9%, either 17.7%. Of the 560
+  names the `article` key finds, 293 are found by none of letters, the embedder or the bare
+  key. A random few of those: "The miracle on the hudson" for US Airways Flight 1549,
+  "Garbage dumps" for Landfill, "Nazi SS" for Schutzstaffel, "Tzahal" for Israel Defense
+  Forces, "Uhuru Peak" for Mount Kilimanjaro, "@007" for James Bond, "马三立" for Ma Sanli,
+  "MATIC" for Polygon (blockchain), "URL code" for Percent-encoding.
+- **Its misses are of the right kind.** For "Empress Wenxian" it gives another empress; for
+  "Mole skink", another skink; for a language code, another language code. The model knows
+  what sort of thing is meant more often than which one.
+- The asked keys keep much of the wording too: where the two names share a word they find
+  57% to 62%, against 37% for the bare last token and 70% for the bare mean.
+
+My guesses (D30):
+
+| guess | came out | |
+|---|---|---|
+| 1 bare name at any depth under 6% | 5.99% at best (mean over the name, layer 6); 6.8% on the scaled measure | holds by a hair |
+| 2 best asked key 8% to 15%, twice the bare key, `article` the best | 14.0%, 2.3 times, `article` | holds |
+| 3 its best depth in the upper half | layer 24 of 28 | holds |
+| 4 asked keys worse than the bare mean where only case and accents differ | 0.86 to 0.91 against 0.97 | holds |
+| 5 the model writes the title for 5% to 12%; hands a title back 90% | 2.4%; 63% | fails twice |
+| 6 the embedder finds 15% to 30% | 8.6% | fails |
+
+Guess 1 had a lesson in it: the bare mean key is better for another name at layer 6 (6.0%)
+than at the layer stages 7 and 8 used (14: 4.3%). Guesses 5 and 6 both failed the same way:
+I thought these names easier than they are. Handed an article's own title the model often
+answers with a wider article ("Pascal's barrel": "Pascal's law"), which is fair for the
+question put. And the tool built for the job finds one name in twelve. Against that mark
+14% is high, not low.
+
+The scaled measure (every direction divided by its spread) changes nothing that matters:
+`article` 0.136 at layer 24 against 0.140.
+
+What this does not show yet. It is one model, and one look on names that chose the layer.
+It is inside one model: nothing has been carried between models. And 14% is one name in
+seven: a search by meaning that misses six times in seven is a finding about what the state
+holds, not a tool.
+
+Next, as D30 laid down: the same scan in the other four models (without `is`), then one
+shared space for the asked key and lookup across models.

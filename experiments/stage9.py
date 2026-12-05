@@ -50,6 +50,12 @@ LISTS = ("val", "alias")
 GROUPS = s8.GROUPS
 
 
+def prompts_for(model: str) -> list[str]:
+    """Every prompt in the first model. `is` did nothing there (D31) and is
+    left out of the others."""
+    return [p for p in PROMPTS if model == ex.MODELS[0] or p != "is"]
+
+
 def keys_of() -> list[tuple[str, str]]:
     """(prompt, kind): the last token's state for every prompt, and for the
     bare name the mean over its tokens as well (stage 7's key)."""
@@ -99,7 +105,7 @@ def states(lm, rows: list[list[int]], layers: list[int], out_last: np.ndarray, o
 def cmd_scan(models: list[str]):
     (WORK / "scan").mkdir(parents=True, exist_ok=True)
     for m in models:
-        todo = [(p, lst) for p in PROMPTS for lst in LISTS if not scan_path(m, p, "last", lst).exists()]
+        todo = [(p, lst) for p in prompts_for(m) for lst in LISTS if not scan_path(m, p, "last", lst).exists()]
         if not todo:
             continue
         lm = s0.load(m)

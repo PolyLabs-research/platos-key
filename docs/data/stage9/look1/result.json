@@ -1,0 +1,6143 @@
+{
+ "what": "stage 9, a look: other titles of the 100,000 validation titles, each model's own states, no rotation",
+ "registered": false,
+ "names_in_index": 100000,
+ "other_titles": 20000,
+ "groups": {
+  "same": 2907,
+  "shares_word": 12122,
+  "looks_alike": 983,
+  "other_name": 3988
+ },
+ "prompts": {
+  "bare": "{name}",
+  "aka": "{name}, also known as",
+  "is": "{name} is",
+  "word": "This phrase: \"{name}\" means in one word: \"",
+  "article": "Wikipedia article for \"Big Apple\": \"New York City\"\nWikipedia article for \"USSR\": \"Soviet Union\"\nWikipedia article for \"Mount Everest\": \"Mount Everest\"\nWikipedia article for \"Ascorbic acid\": \"Vitamin C\"\nWikipedia article for \"{name}\": \""
+ },
+ "embedder": {
+  "groups": {
+   "same": [
+    0.9848641210870313,
+    0.9955280357757138
+   ],
+   "shares_word": [
+    0.8704834185777924,
+    0.9554528955617885
+   ],
+   "looks_alike": [
+    0.6347914547304171,
+    0.814852492370295
+   ],
+   "other_name": [
+    0.08575727181544635,
+    0.17402206619859578
+   ],
+   "all": [
+    0.71905,
+    0.79855
+   ]
+  },
+  "control": 0.0,
+  "examples": [
+   [
+    "Asif Ali (cricketer, born 1989)",
+    "List of Abbottabad cricketers",
+    "Mohammad Asif (Oman cricketer)"
+   ],
+   [
+    "Doria nigripalpis",
+    "Phorinia aurifrons",
+    "Oediopalpa nigripes"
+   ],
+   [
+    "Universidad Santa María",
+    "Saint Mary's University",
+    "Saint Mary's University"
+   ],
+   [
+    "Masr el Um",
+    "Liberal Egyptian Party",
+    "Rash Masum"
+   ],
+   [
+    "Libreria di San Marco",
+    "Biblioteca Marciana",
+    "Selle San Marco"
+   ],
+   [
+    "Lunca Cetăţuii",
+    "Ciurea",
+    "Hôtel Lutetia"
+   ],
+   [
+    "CX 24 Nuevo Tiempo",
+    "Radio 1010 (Uruguay)",
+    "Q20:24"
+   ],
+   [
+    "Where Peaceful Waters Flow",
+    "The Getaway (Chris de Burgh album)",
+    "Hidden Waters Preserve"
+   ],
+   [
+    "Epileptic vertigo",
+    "Vertiginous epilepsy",
+    "Vertiginous epilepsy"
+   ],
+   [
+    "Lophopholis",
+    "Hemidactylus",
+    "Lophopappus"
+   ],
+   [
+    "Chirocaine",
+    "Levobupivacaine",
+    "Levobupivacaine"
+   ],
+   [
+    "馬三立",
+    "Ma Sanli",
+    "Taiwan.cn"
+   ],
+   [
+    "Cameron Shah",
+    "The Living Daylights",
+    "Cameron Collins"
+   ],
+   [
+    "Psittacus eques",
+    "Echo parakeet",
+    "Turbonilla eques"
+   ],
+   [
+    "TIP39",
+    "Parathyroid hormone 2",
+    "29 Edw. 1"
+   ],
+   [
+    "Substantialistic",
+    "Substance theory",
+    "Actualism"
+   ],
+   [
+    "Tolols.org",
+    "Tree of Life – Or L'Simcha Congregation",
+    "Lolu"
+   ],
+   [
+    "福井県",
+    "Fukui Prefecture",
+    "佐藤 葵"
+   ],
+   [
+    "Mastreani deer",
+    "Muntjac",
+    "Running Deer"
+   ],
+   [
+    "Íslensk Malstöð",
+    "Icelandic Language Institute",
+    "Malm Church"
+   ],
+   [
+    "EC 2.1.1.252",
+    "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+    "EC 3.4.23.33"
+   ],
+   [
+    "PWU Patriots",
+    "Philippine Women's University",
+    "Patriots: A Nation Under Fire"
+   ],
+   [
+    "Burmese earthquake",
+    "List of earthquakes in Myanmar",
+    "List of earthquakes in Myanmar"
+   ],
+   [
+    "Khalid Al Muwallid",
+    "Khaled Massad",
+    "Khalid Labied"
+   ],
+   [
+    "Stypodon signifer",
+    "Stumptooth minnow",
+    "Gnorimoschema signatum"
+   ],
+   [
+    "K54BK",
+    "KATU",
+    "B54"
+   ],
+   [
+    "Zeller Hamm",
+    "Zell (Mosel)",
+    "Theodore Hamm"
+   ],
+   [
+    "Greenwood's Formula",
+    "Kaplan–Meier estimator",
+    "Neuberg formula"
+   ],
+   [
+    "Cuckoo Hill",
+    "Hanwell Park",
+    "Sheep Hill"
+   ],
+   [
+    "Here She Comes (Slowdive song)",
+    "Souvlaki (album)",
+    "Here It Comes (Doves EP)"
+   ],
+   [
+    "Suchitra (singer) Show",
+    "Koffee With DD",
+    "Past performance"
+   ],
+   [
+    "SARPE",
+    "Surgically assisted rapid palatal expansion",
+    "Sarikhet Palase"
+   ],
+   [
+    "Upline transfer",
+    "Upload",
+    "Transfer switcher"
+   ],
+   [
+    "Miljoverndepartementet",
+    "Ministry of Climate and Environment (Norway)",
+    "VoteToImpeach"
+   ],
+   [
+    "Surdellina",
+    "Mute (music)",
+    "Pavonina"
+   ],
+   [
+    "The Jungle (Castleford)",
+    "Wheldon Road",
+    "The Jungle (TV series)"
+   ],
+   [
+    "Estriol polymer with phosphoric acid",
+    "Polyestriol phosphate",
+    "Polyestriol phosphate"
+   ],
+   [
+    "Nitrous (song)",
+    "Nectar (Joji album)",
+    "Chlorine (song)"
+   ],
+   [
+    "Cas-dhireach",
+    "Foot plough",
+    "CASC"
+   ],
+   [
+    "10.15845",
+    "University of Bergen",
+    "10.15763"
+   ]
+  ]
+ },
+ "letters_alone": {
+  "groups": {
+   "same": [
+    0.9979360165118679,
+    0.999656002751978
+   ],
+   "shares_word": [
+    0.7626629269097509,
+    0.8948193367431116
+   ],
+   "looks_alike": [
+    0.7344862665310274,
+    0.9064089521871821
+   ],
+   "other_name": [
+    0.020060180541624874,
+    0.06770310932798396
+   ],
+   "all": [
+    0.6474,
+    0.7457
+   ]
+  },
+  "control": 0.0
+ },
+ "models": {
+  "Qwen/Qwen2.5-1.5B": {
+   "keys": {
+    "bare|last": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7148262813897489,
+          0.8606811145510835
+         ],
+         "shares_word": [
+          0.31207721498102625,
+          0.4112357696749711
+         ],
+         "looks_alike": [
+          0.2980671414038657,
+          0.46998982706002035
+         ],
+         "other_name": [
+          0.012788365095285857,
+          0.04187562688064193
+         ],
+         "all": [
+          0.31025,
+          0.4058
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7303061575507396,
+          0.8627450980392157
+         ],
+         "shares_word": [
+          0.31958422702524336,
+          0.41750536215146017
+         ],
+         "looks_alike": [
+          0.323499491353001,
+          0.5045778229908443
+         ],
+         "other_name": [
+          0.01579739217652959,
+          0.043630892678034106
+         ],
+         "all": [
+          0.3189,
+          0.41195
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8063295493636051,
+          0.9043687650498796
+         ],
+         "shares_word": [
+          0.34111532750371226,
+          0.44283121597096187
+         ],
+         "looks_alike": [
+          0.41912512716174977,
+          0.5890132248219736
+         ],
+         "other_name": [
+          0.023069207622868605,
+          0.0641925777331996
+         ],
+         "all": [
+          0.34915,
+          0.4416
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8238734090127279,
+          0.9109047127622979
+         ],
+         "shares_word": [
+          0.34862233954792937,
+          0.44934829236099655
+         ],
+         "looks_alike": [
+          0.4516785350966429,
+          0.6195320447609359
+         ],
+         "other_name": [
+          0.02482447342026078,
+          0.06845536609829489
+         ],
+         "all": [
+          0.3582,
+          0.44885
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8414172686618507,
+          0.9184726522187823
+         ],
+         "shares_word": [
+          0.37485563438376507,
+          0.4769839960402574
+         ],
+         "looks_alike": [
+          0.43845371312309256,
+          0.5879959308240081
+         ],
+         "other_name": [
+          0.0343530591775326,
+          0.09704112337011032
+         ],
+         "all": [
+          0.3779,
+          0.47085
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8534571723426213,
+          0.9177846577227382
+         ],
+         "shares_word": [
+          0.38962217455865367,
+          0.4981851179673321
+         ],
+         "looks_alike": [
+          0.46083418107833163,
+          0.6225839267548321
+         ],
+         "other_name": [
+          0.047642928786359076,
+          0.11258776328986961
+         ],
+         "all": [
+          0.39235,
+          0.4884
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8314413484692122,
+          0.9140006879944961
+         ],
+         "shares_word": [
+          0.37089589176703514,
+          0.48086124401913877
+         ],
+         "looks_alike": [
+          0.3997965412004069,
+          0.5513733468972533
+         ],
+         "other_name": [
+          0.04037111334002006,
+          0.10155466399197592
+         ],
+         "all": [
+          0.37335,
+          0.47165
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8421052631578947,
+          0.9064327485380117
+         ],
+         "shares_word": [
+          0.38764230325028876,
+          0.49496782709123904
+         ],
+         "looks_alike": [
+          0.3947100712105799,
+          0.5340793489318413
+         ],
+         "other_name": [
+          0.05416248746238716,
+          0.1216148445336008
+         ],
+         "all": [
+          0.38755,
+          0.48225
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8231854145166838,
+          0.9081527347781218
+         ],
+         "shares_word": [
+          0.3689985150965187,
+          0.478303910245834
+         ],
+         "looks_alike": [
+          0.35096642929806715,
+          0.5157680569684638
+         ],
+         "other_name": [
+          0.04312938816449348,
+          0.10030090270812438
+         ],
+         "all": [
+          0.36915,
+          0.46725
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8118335053319573,
+          0.8882008943928449
+         ],
+         "shares_word": [
+          0.3671836330638508,
+          0.47574657647252927
+         ],
+         "looks_alike": [
+          0.3306205493387589,
+          0.4506612410986775
+         ],
+         "other_name": [
+          0.052908726178535606,
+          0.1100802407221665
+         ],
+         "all": [
+          0.36735,
+          0.46155
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8180254557963537,
+          0.9060887512899897
+         ],
+         "shares_word": [
+          0.36512126711763737,
+          0.48209866358686687
+         ],
+         "looks_alike": [
+          0.35096642929806715,
+          0.5096642929806714
+         ],
+         "other_name": [
+          0.039368104312938815,
+          0.09804413239719158
+         ],
+         "all": [
+          0.3653,
+          0.4685
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8015135878912969,
+          0.8837289301685587
+         ],
+         "shares_word": [
+          0.34293020953638015,
+          0.45867018643788154
+         ],
+         "looks_alike": [
+          0.3123092573753815,
+          0.4476093591047813
+         ],
+         "other_name": [
+          0.04162487462387161,
+          0.09428284854563691
+         ],
+         "all": [
+          0.348,
+          0.44725
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8176814585483316,
+          0.9102167182662538
+         ],
+         "shares_word": [
+          0.3613265137766045,
+          0.4784688995215311
+         ],
+         "looks_alike": [
+          0.34994913530010174,
+          0.5167853509664293
+         ],
+         "other_name": [
+          0.037111334002006016,
+          0.09628886659979939
+         ],
+         "all": [
+          0.36245,
+          0.4669
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8108015135878913,
+          0.8864809081527347
+         ],
+         "shares_word": [
+          0.33946543474674146,
+          0.4461310014849035
+         ],
+         "looks_alike": [
+          0.3316378433367243,
+          0.46795523906408953
+         ],
+         "other_name": [
+          0.03610832497492478,
+          0.08801404212637914
+         ],
+         "all": [
+          0.3471,
+          0.4398
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8056415548675611,
+          0.9012727898176814
+         ],
+         "shares_word": [
+          0.3548094373865699,
+          0.4750041247318924
+         ],
+         "looks_alike": [
+          0.3306205493387589,
+          0.49745676500508645
+         ],
+         "other_name": [
+          0.03736208625877633,
+          0.09353059177532598
+         ],
+         "all": [
+          0.35585,
+          0.462
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7708978328173375,
+          0.8568971448228414
+         ],
+         "shares_word": [
+          0.3097673651212671,
+          0.4311169773964692
+         ],
+         "looks_alike": [
+          0.2970498474059003,
+          0.43438453713123093
+         ],
+         "other_name": [
+          0.03635907723169508,
+          0.08926780341023069
+         ],
+         "all": [
+          0.32165,
+          0.425
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7918816649466804,
+          0.8937048503611971
+         ],
+         "shares_word": [
+          0.3454875433096849,
+          0.4697244679095859
+         ],
+         "looks_alike": [
+          0.3214649033570702,
+          0.4821973550356053
+         ],
+         "other_name": [
+          0.03259779338014042,
+          0.08751253761283852
+         ],
+         "all": [
+          0.3468,
+          0.45575
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7533539731682146,
+          0.8452012383900929
+         ],
+         "shares_word": [
+          0.29557828741131825,
+          0.4144530605510642
+         ],
+         "looks_alike": [
+          0.2695829094608342,
+          0.40183112919633773
+         ],
+         "other_name": [
+          0.023821464393179538,
+          0.07021063189568706
+         ],
+         "all": [
+          0.30665,
+          0.4078
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7905056759545923,
+          0.8937048503611971
+         ],
+         "shares_word": [
+          0.3403728757630754,
+          0.4677445966012209
+         ],
+         "looks_alike": [
+          0.323499491353001,
+          0.4862665310274669
+         ],
+         "other_name": [
+          0.03610832497492478,
+          0.09027081243731194
+         ],
+         "all": [
+          0.3443,
+          0.4553
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7643618851049192,
+          0.8589611283109735
+         ],
+         "shares_word": [
+          0.30110542814717045,
+          0.42600230984985976
+         ],
+         "looks_alike": [
+          0.28484231943031535,
+          0.4150559511698881
+         ],
+         "other_name": [
+          0.030341023069207624,
+          0.07823470411233702
+         ],
+         "all": [
+          0.31365,
+          0.41905
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7908496732026143,
+          0.891984864121087
+         ],
+         "shares_word": [
+          0.34169278996865204,
+          0.47797393169443986
+         ],
+         "looks_alike": [
+          0.3123092573753815,
+          0.49949135300101727
+         ],
+         "other_name": [
+          0.02958876629889669,
+          0.09202607823470411
+         ],
+         "all": [
+          0.3433,
+          0.46225
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7712418300653595,
+          0.8658410732714138
+         ],
+         "shares_word": [
+          0.3135621184623,
+          0.4548754330968487
+         ],
+         "looks_alike": [
+          0.2746693794506612,
+          0.43947100712105797
+         ],
+         "other_name": [
+          0.03234704112337011,
+          0.08375125376128385
+         ],
+         "all": [
+          0.3221,
+          0.43985
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7746818025455796,
+          0.8792569659442725
+         ],
+         "shares_word": [
+          0.33113347632403894,
+          0.4849859759115657
+         ],
+         "looks_alike": [
+          0.2787385554425229,
+          0.43540183112919634
+         ],
+         "other_name": [
+          0.03009027081243731,
+          0.09077231695085256
+         ],
+         "all": [
+          0.333,
+          0.46125
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7681458548331613,
+          0.8716890264877881
+         ],
+         "shares_word": [
+          0.3241214321069131,
+          0.4869658472199307
+         ],
+         "looks_alike": [
+          0.271617497456765,
+          0.42828077314343843
+         ],
+         "other_name": [
+          0.031845536609829486,
+          0.10280842527582748
+         ],
+         "all": [
+          0.3278,
+          0.4634
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7433780529755762,
+          0.8531131750945993
+         ],
+         "shares_word": [
+          0.3081174723642963,
+          0.46840455370400924
+         ],
+         "looks_alike": [
+          0.24008138351983724,
+          0.387589013224822
+         ],
+         "other_name": [
+          0.02708124373119358,
+          0.08149448345035105
+         ],
+         "all": [
+          0.312,
+          0.4432
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7550739594083248,
+          0.8627450980392157
+         ],
+         "shares_word": [
+          0.31834680745751526,
+          0.48440851344662594
+         ],
+         "looks_alike": [
+          0.26042726347914547,
+          0.4160732451678535
+         ],
+         "other_name": [
+          0.03259779338014042,
+          0.09628886659979939
+         ],
+         "all": [
+          0.322,
+          0.45865
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.5689714482284142,
+          0.6914344685242518
+         ],
+         "shares_word": [
+          0.2417917835340703,
+          0.36693614915030526
+         ],
+         "looks_alike": [
+          0.15768056968463887,
+          0.2767039674465921
+         ],
+         "other_name": [
+          0.012036108324974924,
+          0.04312938816449348
+         ],
+         "all": [
+          0.2394,
+          0.3451
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7316821465428277,
+          0.8314413484692122
+         ],
+         "shares_word": [
+          0.3192542484738492,
+          0.4744266622669526
+         ],
+         "looks_alike": [
+          0.2299084435401831,
+          0.3713123092573754
+         ],
+         "other_name": [
+          0.025075225677031094,
+          0.07873620862587763
+         ],
+         "all": [
+          0.31615,
+          0.44235
+         ]
+        },
+        "control": 0.0
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 10,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Michael James (cricketer, born 1987)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Nosophora parvipunctalis"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "Challenger de Villa María"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "Chawarit Kheawcha-oum"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "Selle San Marco"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Vocea României"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "Filipino Time"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "The Dark Flood Rises"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Cerebral polyopia"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Parapleuropholis"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Dimethocaine"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "The Hall: Honoring the Greats of Stand-Up"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Arooj Shah"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Turbonilla eques"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "KV39"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Substantivism"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "Bustimes.org"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "Fukui Prefecture"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Running Deer"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Fljótshlíð"
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "EC 3.4.21.101"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "Shadow Patriots"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "Quchan earthquake"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Qirwash ibn al-Muqallad"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Leucopogon pilifer"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "KZBK"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Theodore Hamm"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Neuberg formula"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Bezidek Hill"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "Right by Your Side (Eurythmics song)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Faith Show"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "WBPE"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "List of 2024–25 Premiership Women's Rugby transfers"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Jegerkompaniet"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Paraflabellina"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "Rame Head (Victoria)"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Fluorocitric acid"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Antisocial (song)"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Feothanach"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.15763"
+       ]
+      ]
+     }
+    },
+    "aka|last": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6432748538011696,
+          0.7420020639834881
+         ],
+         "shares_word": [
+          0.28889622174558655,
+          0.4156904801187923
+         ],
+         "looks_alike": [
+          0.28280773143438453,
+          0.3947100712105799
+         ],
+         "other_name": [
+          0.005767301905717151,
+          0.01930792377131394
+         ],
+         "all": [
+          0.28365,
+          0.38305
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6601307189542484,
+          0.7643618851049192
+         ],
+         "shares_word": [
+          0.30630259033162843,
+          0.44811087279326844
+         ],
+         "looks_alike": [
+          0.2950152594099695,
+          0.4150559511698881
+         ],
+         "other_name": [
+          0.005516549648946841,
+          0.020561685055165497
+         ],
+         "all": [
+          0.2972,
+          0.4072
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6425868593051256,
+          0.7647058823529411
+         ],
+         "shares_word": [
+          0.26860254083484575,
+          0.40504867183633064
+         ],
+         "looks_alike": [
+          0.2767039674465921,
+          0.38657171922685657
+         ],
+         "other_name": [
+          0.005516549648946841,
+          0.01930792377131394
+         ],
+         "all": [
+          0.2709,
+          0.3795
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6570347437220502,
+          0.7850017199862401
+         ],
+         "shares_word": [
+          0.28015179013364133,
+          0.41824781389209703
+         ],
+         "looks_alike": [
+          0.2807731434384537,
+          0.40183112919633773
+         ],
+         "other_name": [
+          0.00526579739217653,
+          0.022066198595787363
+         ],
+         "all": [
+          0.28015,
+          0.39175
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7127622979016168,
+          0.8255933952528379
+         ],
+         "shares_word": [
+          0.3194192377495463,
+          0.46922950008249464
+         ],
+         "looks_alike": [
+          0.28382502543234994,
+          0.40386571719226855
+         ],
+         "other_name": [
+          0.006519558676028084,
+          0.029338014042126378
+         ],
+         "all": [
+          0.31245,
+          0.4301
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7296181630546955,
+          0.8421052631578947
+         ],
+         "shares_word": [
+          0.3288236264642798,
+          0.4837485563438377
+         ],
+         "looks_alike": [
+          0.29399796541200407,
+          0.4201424211597152
+         ],
+         "other_name": [
+          0.007773319959879639,
+          0.030591775325977934
+         ],
+         "all": [
+          0.32135,
+          0.44235
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7554179566563467,
+          0.8620571035431717
+         ],
+         "shares_word": [
+          0.3377330473519221,
+          0.4941428807127537
+         ],
+         "looks_alike": [
+          0.3031536113936928,
+          0.4496439471007121
+         ],
+         "other_name": [
+          0.011785356068204614,
+          0.04137412236710131
+         ],
+         "all": [
+          0.33175,
+          0.45515
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7850017199862401,
+          0.8871689026487788
+         ],
+         "shares_word": [
+          0.35893416927899685,
+          0.5174063685860419
+         ],
+         "looks_alike": [
+          0.31739572736520855,
+          0.46185147507629704
+         ],
+         "other_name": [
+          0.012788365095285857,
+          0.04513540621865597
+         ],
+         "all": [
+          0.3498,
+          0.47425
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7430340557275542,
+          0.8376332989336085
+         ],
+         "shares_word": [
+          0.33237089589176705,
+          0.4927404718693285
+         ],
+         "looks_alike": [
+          0.22075279755849442,
+          0.3550356052899288
+         ],
+         "other_name": [
+          0.01905717151454363,
+          0.05616850551654965
+         ],
+         "all": [
+          0.3241,
+          0.44905
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7516339869281046,
+          0.848985208118335
+         ],
+         "shares_word": [
+          0.343672661277017,
+          0.5056096353737007
+         ],
+         "looks_alike": [
+          0.22075279755849442,
+          0.3621566632756867
+         ],
+         "other_name": [
+          0.020060180541624874,
+          0.059929789368104315
+         ],
+         "all": [
+          0.3324,
+          0.4596
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.738218094255246,
+          0.8204334365325078
+         ],
+         "shares_word": [
+          0.3366606170598911,
+          0.4941428807127537
+         ],
+         "looks_alike": [
+          0.21871820956256358,
+          0.35300101729399797
+         ],
+         "other_name": [
+          0.025576730190571714,
+          0.07497492477432297
+         ],
+         "all": [
+          0.3272,
+          0.45105
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7454420364637083,
+          0.8276573787409701
+         ],
+         "shares_word": [
+          0.34029038112522686,
+          0.49826761260518065
+         ],
+         "looks_alike": [
+          0.21973550356052898,
+          0.35910478128179046
+         ],
+         "other_name": [
+          0.027582748244734202,
+          0.07547642928786359
+         ],
+         "all": [
+          0.3309,
+          0.455
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7406260749914001,
+          0.8218094255245958
+         ],
+         "shares_word": [
+          0.32238904471209373,
+          0.4730242534235275
+         ],
+         "looks_alike": [
+          0.20956256358087488,
+          0.3621566632756867
+         ],
+         "other_name": [
+          0.022066198595787363,
+          0.06494483450351053
+         ],
+         "all": [
+          0.31775,
+          0.4369
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7420020639834881,
+          0.828001375988992
+         ],
+         "shares_word": [
+          0.32016168949018314,
+          0.472034317769345
+         ],
+         "looks_alike": [
+          0.2126144455747711,
+          0.3621566632756867
+         ],
+         "other_name": [
+          0.019809428284854564,
+          0.059679037111334
+         ],
+         "all": [
+          0.3163,
+          0.43615
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7206742346061231,
+          0.8118335053319573
+         ],
+         "shares_word": [
+          0.31290216135951165,
+          0.46510476819006763
+         ],
+         "looks_alike": [
+          0.20854526958290945,
+          0.35300101729399797
+         ],
+         "other_name": [
+          0.02357071213640923,
+          0.07171514543630893
+         ],
+         "all": [
+          0.30935,
+          0.43155
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7189542483660131,
+          0.8111455108359134
+         ],
+         "shares_word": [
+          0.3072925259858109,
+          0.45413298135621183
+         ],
+         "looks_alike": [
+          0.2105798575788403,
+          0.3550356052899288
+         ],
+         "other_name": [
+          0.019809428284854564,
+          0.060932798395185554
+         ],
+         "all": [
+          0.30505,
+          0.42275
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7127622979016168,
+          0.7994496044031648
+         ],
+         "shares_word": [
+          0.31710938788978715,
+          0.46287741296815704
+         ],
+         "looks_alike": [
+          0.22482197355035605,
+          0.358087487283825
+         ],
+         "other_name": [
+          0.026078234704112337,
+          0.07597793380140422
+         ],
+         "all": [
+          0.31205,
+          0.4295
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7106983144134847,
+          0.804609563123495
+         ],
+         "shares_word": [
+          0.3092723972941759,
+          0.4524005939613925
+         ],
+         "looks_alike": [
+          0.22482197355035605,
+          0.3641912512716175
+         ],
+         "other_name": [
+          0.022066198595787363,
+          0.06695085255767302
+         ],
+         "all": [
+          0.3062,
+          0.4224
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7000343997248022,
+          0.7863777089783281
+         ],
+         "shares_word": [
+          0.310509816861904,
+          0.4561128526645768
+         ],
+         "looks_alike": [
+          0.2126144455747711,
+          0.34893184130213634
+         ],
+         "other_name": [
+          0.02657973921765296,
+          0.07071213640922769
+         ],
+         "all": [
+          0.3057,
+          0.422
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7117303061575507,
+          0.7936016511867905
+         ],
+         "shares_word": [
+          0.3100973436726613,
+          0.4540504867183633
+         ],
+         "looks_alike": [
+          0.22177009155645983,
+          0.340793489318413
+         ],
+         "other_name": [
+          0.023821464393179538,
+          0.06494483450351053
+         ],
+         "all": [
+          0.30705,
+          0.42025
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.761265909872721,
+          0.8317853457172343
+         ],
+         "shares_word": [
+          0.42022768520046194,
+          0.5639333443326183
+         ],
+         "looks_alike": [
+          0.3346897253306205,
+          0.44150559511698884
+         ],
+         "other_name": [
+          0.07848545636910732,
+          0.15646940822467403
+         ],
+         "all": [
+          0.39745,
+          0.5156
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7708978328173375,
+          0.8417612659098728
+         ],
+         "shares_word": [
+          0.42327998680085793,
+          0.5640983336083154
+         ],
+         "looks_alike": [
+          0.34282807731434384,
+          0.45676500508647
+         ],
+         "other_name": [
+          0.07372116349047142,
+          0.14719157472417252
+         ],
+         "all": [
+          0.40015,
+          0.51605
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8562091503267973,
+          0.9201926384588923
+         ],
+         "shares_word": [
+          0.5726777759445636,
+          0.7315624484408514
+         ],
+         "looks_alike": [
+          0.44557477110885046,
+          0.602238046795524
+         ],
+         "other_name": [
+          0.12963891675025074,
+          0.2269307923771314
+         ],
+         "all": [
+          0.5193,
+          0.652
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8651530787753698,
+          0.9250085999312005
+         ],
+         "shares_word": [
+          0.584804487708299,
+          0.7433591816531926
+         ],
+         "looks_alike": [
+          0.46185147507629704,
+          0.6337741607324516
+         ],
+         "other_name": [
+          0.13139418254764293,
+          0.23044132397191575
+         ],
+         "all": [
+          0.5291,
+          0.6621
+         ]
+        },
+        "control": 0.0005
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8396972824217406,
+          0.9091847265221878
+         ],
+         "shares_word": [
+          0.5731727437716548,
+          0.7285926414783039
+         ],
+         "looks_alike": [
+          0.4252288911495422,
+          0.5686673448626653
+         ],
+         "other_name": [
+          0.12412236710130391,
+          0.22141424272818455
+         ],
+         "all": [
+          0.5151,
+          0.64585
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8562091503267973,
+          0.9201926384588923
+         ],
+         "shares_word": [
+          0.5858769180003299,
+          0.7408843425177364
+         ],
+         "looks_alike": [
+          0.44659206510681587,
+          0.5961342828077314
+         ],
+         "other_name": [
+          0.12788365095285859,
+          0.22843530591775327
+         ],
+         "all": [
+          0.527,
+          0.65765
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7905056759545923,
+          0.8634330925352597
+         ],
+         "shares_word": [
+          0.5653357531760436,
+          0.714403563768355
+         ],
+         "looks_alike": [
+          0.4059003051881994,
+          0.5269582909460834
+         ],
+         "other_name": [
+          0.10481444332998997,
+          0.18706118355065196
+         ],
+         "all": [
+          0.4984,
+          0.6217
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8679050567595459,
+          0.9277605779153767
+         ],
+         "shares_word": [
+          0.6333938294010889,
+          0.7821316614420063
+         ],
+         "looks_alike": [
+          0.4760935910478128,
+          0.6154628687690743
+         ],
+         "other_name": [
+          0.12713139418254765,
+          0.22517552657973922
+         ],
+         "all": [
+          0.5588,
+          0.68405
+         ]
+        },
+        "control": 0.0
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 24,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Arslan Khan (Canadian cricketer)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Blatta furcata"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "Universitario de Sucre"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "Bayt al-Ghawi"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "San Marco II"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Lăpușel"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "EX-Z77"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "Where the Air Is Clear"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Vertiginous epilepsy"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Lophotoma"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Levobupivacaine"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "Chang Yung-hsiang"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Cameron Collins"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Rose-fronted parakeet"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "TBC1D15"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Substantivism"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "Topix (website)"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "Fukui Prefecture"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Proantilocapra"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Icelandic Language Institute"
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "EC 3.4.21.101"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "WPFC"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "Gu Dar Pyin massacre"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Khalid S. Al-Ageel"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Eucereon lineata"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "25K"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Zam Wessell"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Hamada's equation"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Kamilche Hill"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "Here with Me (D4vd song)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Sheeba (film)"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "SOGIN"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "Third-party billing"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Ministry of Resilience and Preparedness (Denmark)"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Stenonartonia"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "Herringthorpe Stadium"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Polyestriol phosphate"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Numb (U2 song)"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Sessrúmnir"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.15763"
+       ]
+      ]
+     }
+    },
+    "is|last": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6783625730994152,
+          0.8173374613003096
+         ],
+         "shares_word": [
+          0.27487213331133475,
+          0.3970466919650223
+         ],
+         "looks_alike": [
+          0.28382502543234994,
+          0.4313326551373347
+         ],
+         "other_name": [
+          0.003761283851554664,
+          0.018555667001003008
+         ],
+         "all": [
+          0.2799,
+          0.38435
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6990024079807362,
+          0.8345373237014104
+         ],
+         "shares_word": [
+          0.2832865863718858,
+          0.40768850024748393
+         ],
+         "looks_alike": [
+          0.28891149542217703,
+          0.4526958290946083
+         ],
+         "other_name": [
+          0.003510531594784353,
+          0.0183049147442327
+         ],
+         "all": [
+          0.2882,
+          0.3943
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.587891296869625,
+          0.7306501547987616
+         ],
+         "shares_word": [
+          0.22578782379145357,
+          0.34688995215311
+         ],
+         "looks_alike": [
+          0.22583926754832145,
+          0.3336724313326551
+         ],
+         "other_name": [
+          0.003510531594784353,
+          0.01354062186559679
+         ],
+         "all": [
+          0.2341,
+          0.33555
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6040591675266598,
+          0.7485380116959064
+         ],
+         "shares_word": [
+          0.23263487873288236,
+          0.3539844910080845
+         ],
+         "looks_alike": [
+          0.23601220752797558,
+          0.3367243133265514
+         ],
+         "other_name": [
+          0.003761283851554664,
+          0.015045135406218655
+         ],
+         "all": [
+          0.24115,
+          0.3429
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6274509803921569,
+          0.7739938080495357
+         ],
+         "shares_word": [
+          0.2591981521201122,
+          0.3986965847219931
+         ],
+         "looks_alike": [
+          0.237029501525941,
+          0.34791454730417093
+         ],
+         "other_name": [
+          0.0050150451354062184,
+          0.022066198595787363
+         ],
+         "all": [
+          0.26095,
+          0.37565
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6487788097695218,
+          0.7946336429308566
+         ],
+         "shares_word": [
+          0.2717373370730902,
+          0.416102953308035
+         ],
+         "looks_alike": [
+          0.24720244150559512,
+          0.358087487283825
+         ],
+         "other_name": [
+          0.006018054162487462,
+          0.02482447342026078
+         ],
+         "all": [
+          0.27235,
+          0.39025
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6580667354661163,
+          0.7925696594427245
+         ],
+         "shares_word": [
+          0.26926249793763407,
+          0.4090084144530606
+         ],
+         "looks_alike": [
+          0.2034587995930824,
+          0.3316378433367243
+         ],
+         "other_name": [
+          0.008274824473420261,
+          0.029839518555667
+         ],
+         "all": [
+          0.2705,
+          0.38535
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6876504987960096,
+          0.804265565875473
+         ],
+         "shares_word": [
+          0.2824616399934004,
+          0.4259198152120112
+         ],
+         "looks_alike": [
+          0.2115971515768057,
+          0.3306205493387589
+         ],
+         "other_name": [
+          0.01078234704112337,
+          0.03259779338014042
+         ],
+         "all": [
+          0.2837,
+          0.3978
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6783625730994152,
+          0.804265565875473
+         ],
+         "shares_word": [
+          0.27107737997030196,
+          0.4184128031677941
+         ],
+         "looks_alike": [
+          0.18819938962360122,
+          0.30925737538148523
+         ],
+         "other_name": [
+          0.014292878635907722,
+          0.04513540621865597
+         ],
+         "all": [
+          0.275,
+          0.3947
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6824905400756794,
+          0.8059855521155831
+         ],
+         "shares_word": [
+          0.27858439201451907,
+          0.42682725622834516
+         ],
+         "looks_alike": [
+          0.1871820956256358,
+          0.3072227873855544
+         ],
+         "other_name": [
+          0.014543630892678034,
+          0.047642928786359076
+         ],
+         "all": [
+          0.28015,
+          0.40045
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6697626418988648,
+          0.7908496732026143
+         ],
+         "shares_word": [
+          0.2623329483583567,
+          0.4057911235769675
+         ],
+         "looks_alike": [
+          0.18819938962360122,
+          0.31943031536113936
+         ],
+         "other_name": [
+          0.01579739217652959,
+          0.050401203610832494
+         ],
+         "all": [
+          0.26875,
+          0.38665
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6656346749226006,
+          0.7929136566907464
+         ],
+         "shares_word": [
+          0.2606830556013859,
+          0.4023263487873288
+         ],
+         "looks_alike": [
+          0.1943031536113937,
+          0.3326551373346897
+         ],
+         "other_name": [
+          0.01579739217652959,
+          0.05065195586760281
+         ],
+         "all": [
+          0.26745,
+          0.38555
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6900584795321637,
+          0.8063295493636051
+         ],
+         "shares_word": [
+          0.26348787328823625,
+          0.4064510806797558
+         ],
+         "looks_alike": [
+          0.20040691759918616,
+          0.335707019328586
+         ],
+         "other_name": [
+          0.014042126379137413,
+          0.04839518555667001
+         ],
+         "all": [
+          0.27265,
+          0.3897
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7148262813897489,
+          0.8317853457172343
+         ],
+         "shares_word": [
+          0.2725622834515756,
+          0.4109882857614255
+         ],
+         "looks_alike": [
+          0.20854526958290945,
+          0.36012207527975587
+         ],
+         "other_name": [
+          0.01328986960882648,
+          0.04563691073219659
+         ],
+         "all": [
+          0.282,
+          0.3968
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6449948400412797,
+          0.7695218438252494
+         ],
+         "shares_word": [
+          0.2424517406368586,
+          0.3840950338228015
+         ],
+         "looks_alike": [
+          0.17192268565615462,
+          0.2980671414038657
+         ],
+         "other_name": [
+          0.014794383149448346,
+          0.04663991975927784
+         ],
+         "all": [
+          0.2521,
+          0.3686
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6394908840729274,
+          0.7708978328173375
+         ],
+         "shares_word": [
+          0.23865698729582577,
+          0.37361821481603696
+         ],
+         "looks_alike": [
+          0.18006103763987794,
+          0.306205493387589
+         ],
+         "other_name": [
+          0.01354062186559679,
+          0.04388164493480441
+         ],
+         "all": [
+          0.24915,
+          0.3623
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6257309941520468,
+          0.7550739594083248
+         ],
+         "shares_word": [
+          0.233954792938459,
+          0.3777429467084639
+         ],
+         "looks_alike": [
+          0.167853509664293,
+          0.3041709053916582
+         ],
+         "other_name": [
+          0.015546639919759278,
+          0.04789368104312939
+         ],
+         "all": [
+          0.2441,
+          0.3632
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6178190574475404,
+          0.7526659786721707
+         ],
+         "shares_word": [
+          0.23049001814882034,
+          0.3635538689985151
+         ],
+         "looks_alike": [
+          0.16683621566632756,
+          0.30925737538148523
+         ],
+         "other_name": [
+          0.014292878635907722,
+          0.04262788365095286
+         ],
+         "all": [
+          0.24055,
+          0.35345
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.5789473684210527,
+          0.7213622291021672
+         ],
+         "shares_word": [
+          0.2144860584062036,
+          0.35002474839135456
+         ],
+         "looks_alike": [
+          0.150559511698881,
+          0.28280773143438453
+         ],
+         "other_name": [
+          0.015546639919759278,
+          0.044132397191574725
+         ],
+         "all": [
+          0.22465,
+          0.3397
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.5834193326453389,
+          0.7278981768145855
+         ],
+         "shares_word": [
+          0.21539349942253755,
+          0.3459825111367761
+         ],
+         "looks_alike": [
+          0.1525940996948118,
+          0.28280773143438453
+         ],
+         "other_name": [
+          0.014543630892678034,
+          0.04262788365095286
+         ],
+         "all": [
+          0.22575,
+          0.3379
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.587891296869625,
+          0.7210182318541452
+         ],
+         "shares_word": [
+          0.2467414618049827,
+          0.39349942253753506
+         ],
+         "looks_alike": [
+          0.18413021363173956,
+          0.3051881993896236
+         ],
+         "other_name": [
+          0.02708124373119358,
+          0.07497492477432297
+         ],
+         "all": [
+          0.24945,
+          0.37325
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6057791537667698,
+          0.7351221190230478
+         ],
+         "shares_word": [
+          0.24995875268107573,
+          0.39795413298135623
+         ],
+         "looks_alike": [
+          0.18514750762970497,
+          0.3072227873855544
+         ],
+         "other_name": [
+          0.027582748244734202,
+          0.06995987963891676
+         ],
+         "all": [
+          0.25415,
+          0.3771
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.5820433436532507,
+          0.7206742346061231
+         ],
+         "shares_word": [
+          0.26126051806632566,
+          0.41420557663751856
+         ],
+         "looks_alike": [
+          0.18921668362156663,
+          0.3143438453713123
+         ],
+         "other_name": [
+          0.0366098294884654,
+          0.08951855566700101
+         ],
+         "all": [
+          0.25955,
+          0.3891
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6033711730306157,
+          0.7454420364637083
+         ],
+         "shares_word": [
+          0.2749546279491833,
+          0.43045702029368094
+         ],
+         "looks_alike": [
+          0.19735503560528994,
+          0.3143438453713123
+         ],
+         "other_name": [
+          0.03811434302908726,
+          0.09353059177532598
+         ],
+         "all": [
+          0.27165,
+          0.40335
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.5706914344685242,
+          0.7086343309253526
+         ],
+         "shares_word": [
+          0.261920475169114,
+          0.41742286751361163
+         ],
+         "looks_alike": [
+          0.1861648016276704,
+          0.31637843336724314
+         ],
+         "other_name": [
+          0.03736208625877633,
+          0.09478435305917753
+         ],
+         "all": [
+          0.2583,
+          0.39045
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.5947712418300654,
+          0.7282421740626075
+         ],
+         "shares_word": [
+          0.2747896386734862,
+          0.4303745256558324
+         ],
+         "looks_alike": [
+          0.1953204476093591,
+          0.31943031536113936
+         ],
+         "other_name": [
+          0.03986960882647944,
+          0.09628886659979939
+         ],
+         "all": [
+          0.27055,
+          0.4016
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.5424836601307189,
+          0.6694186446508428
+         ],
+         "shares_word": [
+          0.2599406038607491,
+          0.40587361821481605
+         ],
+         "looks_alike": [
+          0.15869786368260427,
+          0.2624618514750763
+         ],
+         "other_name": [
+          0.028335005015045135,
+          0.07271815446339017
+         ],
+         "all": [
+          0.24985,
+          0.3707
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6178190574475404,
+          0.7375300997592019
+         ],
+         "shares_word": [
+          0.30655007424517405,
+          0.45619534730242534
+         ],
+         "looks_alike": [
+          0.1953204476093591,
+          0.34181078331637843
+         ],
+         "other_name": [
+          0.040621865596790374,
+          0.10005015045135406
+         ],
+         "all": [
+          0.2933,
+          0.42045
+         ]
+        },
+        "control": 0.0
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 26,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Mohammad Zahid (cricketer, born 1985)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Forcipomyia squamipennis"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "Universidad del Valle de Atemajac"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "El Borouj"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "Vespro della Beata Vergine"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Cârțișoara"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "Maxi 77"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "Where the Air Is Clear"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Vertiginous epilepsy"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Uroctonus"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Levobupivacaine"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "陈, 友艮"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Cameron Skelton"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Blue-cheeked amazon"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "MYF5"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Collectivist"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "Bustimes.org"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "長安區"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Tambov wolf"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Hvalur hf."
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "RNIE 6"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "Gamma Flight"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "Aegean Sea earthquake"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Mahmoud al-Subaihi"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Monaeses attenuatus"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "K34QY-D"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Jil Ludwig"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Hudson's equation"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Gallows Hill"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "On and Off (Maggie Rogers song)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Jiyo Utho Badho Jeeto"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "KFAM"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "Third-party billing"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Trafikmagasinet"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Mideopsis"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "Wick, Bournemouth"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Abeo-HHC acetate"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Chlorine (song)"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Na Trioblóidí"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.15763"
+       ]
+      ]
+     }
+    },
+    "word|last": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.587203302373581,
+          0.6883384932920537
+         ],
+         "shares_word": [
+          0.2625804322719023,
+          0.38335258208216466
+         ],
+         "looks_alike": [
+          0.2736520854526958,
+          0.3987792472024415
+         ],
+         "other_name": [
+          0.004764292878635908,
+          0.0160481444332999
+         ],
+         "all": [
+          0.2589,
+          0.3552
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6006191950464397,
+          0.7065703474372205
+         ],
+         "shares_word": [
+          0.2822966507177033,
+          0.40876093053951496
+         ],
+         "looks_alike": [
+          0.2950152594099695,
+          0.4160732451678535
+         ],
+         "other_name": [
+          0.0050150451354062184,
+          0.01805416248746239
+         ],
+         "all": [
+          0.2739,
+          0.3745
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6216030271757826,
+          0.7636738906088751
+         ],
+         "shares_word": [
+          0.28081174723642965,
+          0.41791783534070287
+         ],
+         "looks_alike": [
+          0.30925737538148523,
+          0.41912512716174977
+         ],
+         "other_name": [
+          0.004764292878635908,
+          0.016549648946840523
+         ],
+         "all": [
+          0.2767,
+          0.3882
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6339869281045751,
+          0.7781217750257998
+         ],
+         "shares_word": [
+          0.2963207391519551,
+          0.4387064840785349
+         ],
+         "looks_alike": [
+          0.31637843336724314,
+          0.44252288911495424
+         ],
+         "other_name": [
+          0.00526579739217653,
+          0.017301905717151456
+         ],
+         "all": [
+          0.28835,
+          0.4042
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6474028207774338,
+          0.7898176814585484
+         ],
+         "shares_word": [
+          0.32057416267942584,
+          0.4642798218115822
+         ],
+         "looks_alike": [
+          0.2990844354018311,
+          0.3997965412004069
+         ],
+         "other_name": [
+          0.0062688064192577735,
+          0.01880641925777332
+         ],
+         "all": [
+          0.30435,
+          0.4196
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6642586859305125,
+          0.803921568627451
+         ],
+         "shares_word": [
+          0.338475499092559,
+          0.4871308364956278
+         ],
+         "looks_alike": [
+          0.3051881993896236,
+          0.4170905391658189
+         ],
+         "other_name": [
+          0.006018054162487462,
+          0.020310932798395187
+         ],
+         "all": [
+          0.3179,
+          0.43665
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.628482972136223,
+          0.7653938768489852
+         ],
+         "shares_word": [
+          0.3034152780069295,
+          0.44043887147335425
+         ],
+         "looks_alike": [
+          0.2746693794506612,
+          0.38046795523906407
+         ],
+         "other_name": [
+          0.00802407221664995,
+          0.023069207622868605
+         ],
+         "all": [
+          0.29035,
+          0.4015
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6690746474028207,
+          0.7984176126590987
+         ],
+         "shares_word": [
+          0.3342682725622835,
+          0.48102623329483585
+         ],
+         "looks_alike": [
+          0.2980671414038657,
+          0.4059003051881994
+         ],
+         "other_name": [
+          0.008776328986960883,
+          0.02683049147442327
+         ],
+         "all": [
+          0.31625,
+          0.4329
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6873065015479877,
+          0.8121775025799793
+         ],
+         "shares_word": [
+          0.3190067645603036,
+          0.4716218445801023
+         ],
+         "looks_alike": [
+          0.2685656154628688,
+          0.37843336724313326
+         ],
+         "other_name": [
+          0.011283851554663993,
+          0.03485456369107322
+         ],
+         "all": [
+          0.3087,
+          0.42945
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7086343309253526,
+          0.8314413484692122
+         ],
+         "shares_word": [
+          0.3369081009734367,
+          0.490678105923115
+         ],
+         "looks_alike": [
+          0.2767039674465921,
+          0.392675483214649
+         ],
+         "other_name": [
+          0.011785356068204614,
+          0.03986960882647944
+         ],
+         "all": [
+          0.32315,
+          0.4455
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7062263501891984,
+          0.8235294117647058
+         ],
+         "shares_word": [
+          0.3155419897706649,
+          0.46700214486058406
+         ],
+         "looks_alike": [
+          0.2451678535096643,
+          0.36927772126144454
+         ],
+         "other_name": [
+          0.014292878635907722,
+          0.04563691073219659
+         ],
+         "all": [
+          0.3088,
+          0.43
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7134502923976608,
+          0.8338493292053664
+         ],
+         "shares_word": [
+          0.3251113677610955,
+          0.48102623329483585
+         ],
+         "looks_alike": [
+          0.254323499491353,
+          0.37639877924720244
+         ],
+         "other_name": [
+          0.014543630892678034,
+          0.04613841524573721
+         ],
+         "all": [
+          0.31615,
+          0.44045
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7340901272789818,
+          0.8328173374613003
+         ],
+         "shares_word": [
+          0.31669691470054445,
+          0.4650222735522191
+         ],
+         "looks_alike": [
+          0.24720244150559512,
+          0.36012207527975587
+         ],
+         "other_name": [
+          0.014292878635907722,
+          0.04212637913741224
+         ],
+         "all": [
+          0.31365,
+          0.429
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7471620227038184,
+          0.8431372549019608
+         ],
+         "shares_word": [
+          0.3229665071770335,
+          0.4768190067645603
+         ],
+         "looks_alike": [
+          0.2441505595116989,
+          0.3662258392675483
+         ],
+         "other_name": [
+          0.01354062186559679,
+          0.041123370110330994
+         ],
+         "all": [
+          0.31905,
+          0.43775
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7495700034399725,
+          0.8417612659098728
+         ],
+         "shares_word": [
+          0.30737502062365946,
+          0.45017323873948195
+         ],
+         "looks_alike": [
+          0.2451678535096643,
+          0.34689725330620547
+         ],
+         "other_name": [
+          0.01805416248746239,
+          0.05065195586760281
+         ],
+         "all": [
+          0.3109,
+          0.42235
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7540419676642587,
+          0.8469212246302029
+         ],
+         "shares_word": [
+          0.3117472364296321,
+          0.45413298135621183
+         ],
+         "looks_alike": [
+          0.24821973550356052,
+          0.34689725330620547
+         ],
+         "other_name": [
+          0.016549648946840523,
+          0.04714142427281846
+         ],
+         "all": [
+          0.31405,
+          0.4248
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7426900584795322,
+          0.8307533539731682
+         ],
+         "shares_word": [
+          0.2921135126216796,
+          0.42888962217455867
+         ],
+         "looks_alike": [
+          0.2380467955239064,
+          0.3550356052899288
+         ],
+         "other_name": [
+          0.01629889669007021,
+          0.048144433299899696
+         ],
+         "all": [
+          0.29995,
+          0.40775
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7447540419676643,
+          0.8362573099415205
+         ],
+         "shares_word": [
+          0.29079359841610297,
+          0.42946708463949845
+         ],
+         "looks_alike": [
+          0.23601220752797558,
+          0.35096642929806715
+         ],
+         "other_name": [
+          0.014292878635907722,
+          0.04438314944834504
+         ],
+         "all": [
+          0.29895,
+          0.40795
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7471620227038184,
+          0.846577227382181
+         ],
+         "shares_word": [
+          0.2855139415937964,
+          0.41808282461639995
+         ],
+         "looks_alike": [
+          0.24313326551373346,
+          0.34994913530010174
+         ],
+         "other_name": [
+          0.012788365095285857,
+          0.04087261785356068
+         ],
+         "all": [
+          0.29615,
+          0.4018
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7640178878568972,
+          0.8517371861025111
+         ],
+         "shares_word": [
+          0.2942583732057416,
+          0.43276687015344
+         ],
+         "looks_alike": [
+          0.24109867751780265,
+          0.35910478128179046
+         ],
+         "other_name": [
+          0.012537612838515547,
+          0.03736208625877633
+         ],
+         "all": [
+          0.30375,
+          0.4112
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8455452356381149,
+          0.9054007567939456
+         ],
+         "shares_word": [
+          0.43862398944068637,
+          0.5914040587361822
+         ],
+         "looks_alike": [
+          0.41200406917599186,
+          0.525940996948118
+         ],
+         "other_name": [
+          0.05917753259779338,
+          0.13189568706118354
+         ],
+         "all": [
+          0.4208,
+          0.5422
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8520811833505332,
+          0.91296869625043
+         ],
+         "shares_word": [
+          0.44043887147335425,
+          0.5955287906286092
+         ],
+         "looks_alike": [
+          0.41302136317395727,
+          0.5269582909460834
+         ],
+         "other_name": [
+          0.053410230692076226,
+          0.1216148445336008
+         ],
+         "all": [
+          0.42175,
+          0.5438
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.91296869625043,
+          0.9580323357413141
+         ],
+         "shares_word": [
+          0.5970136941098828,
+          0.7550734202276852
+         ],
+         "looks_alike": [
+          0.5249237029501526,
+          0.6754832146490336
+         ],
+         "other_name": [
+          0.11359077231695085,
+          0.2091273821464393
+         ],
+         "all": [
+          0.543,
+          0.6718
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9191606467148263,
+          0.9618163054695562
+         ],
+         "shares_word": [
+          0.613842600230985,
+          0.7722323049001815
+         ],
+         "looks_alike": [
+          0.5350966429298067,
+          0.688708036622584
+         ],
+         "other_name": [
+          0.11083249749247744,
+          0.2108826479438315
+         ],
+         "all": [
+          0.55405,
+          0.68375
+         ]
+        },
+        "control": 0.0005
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9078087375300997,
+          0.9473684210526315
+         ],
+         "shares_word": [
+          0.5936314139580927,
+          0.7457515261508002
+         ],
+         "looks_alike": [
+          0.5005086469989827,
+          0.6368260427263479
+         ],
+         "other_name": [
+          0.12036108324974924,
+          0.2091273821464393
+         ],
+         "all": [
+          0.54035,
+          0.6627
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9140006879944961,
+          0.9518403852769178
+         ],
+         "shares_word": [
+          0.6067480613760106,
+          0.7615904966177198
+         ],
+         "looks_alike": [
+          0.5147507629704985,
+          0.6571719226856562
+         ],
+         "other_name": [
+          0.12011033099297894,
+          0.21464393179538616
+         ],
+         "all": [
+          0.54985,
+          0.67505
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8875128998968008,
+          0.935672514619883
+         ],
+         "shares_word": [
+          0.6107078039927405,
+          0.750618709783864
+         ],
+         "looks_alike": [
+          0.4801627670396745,
+          0.6154628687690743
+         ],
+         "other_name": [
+          0.09528585757271815,
+          0.18355065195586762
+         ],
+         "all": [
+          0.54175,
+          0.6578
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9212246302029584,
+          0.9611283109735123
+         ],
+         "shares_word": [
+          0.6728262662926909,
+          0.8171093878897872
+         ],
+         "looks_alike": [
+          0.5442522889114955,
+          0.6805696846388606
+         ],
+         "other_name": [
+          0.12286860581745236,
+          0.22141424272818455
+         ],
+         "all": [
+          0.59295,
+          0.71255
+         ]
+        },
+        "control": 0.0005
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 26,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Imran Khan (cricketer, born September 1973)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Lasiocercis nigrofasciata"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "Saint Mary's University"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "Mezraa, Beytüşşebap"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "Biblioteca Marciana"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Aklatang Bayan"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "CD Nuevo Puerta Bonita"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "Calm Channel"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Vertiginous epilepsy"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Lophotoma"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Chirodropida"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "Zhang Shubin"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Cameron Shenton"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Pied butcherbird"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "TT38"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Substantivism"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "TMOU"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "Fukui Prefecture"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Sharpe's grysbok"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Suomen Erillisverkot"
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "EC 3.4.23.33"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "PSU–McKeesport Lions"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "Bingöl earthquake"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Abdulqader Al-Adhami"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Stizocera lissonota"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "KNT-127"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Zabaia"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Schultz's rule"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Blanford's lark"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "Here It Comes (Doves EP)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Kristin Chenoweth in Concert"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "SMARAD"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "High-yield investment program"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Reichsministerium des Innern"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Savulescua"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "Tree House, Crawley"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Polyestriol phosphate"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Chlorine (song)"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Burghaslach"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.26686"
+       ]
+      ]
+     }
+    },
+    "article|last": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.6271069831441348,
+          0.7691778465772274
+         ],
+         "shares_word": [
+          0.25235109717868337,
+          0.36784359016663914
+         ],
+         "looks_alike": [
+          0.25737538148524924,
+          0.40183112919633773
+         ],
+         "other_name": [
+          0.004262788365095286,
+          0.01354062186559679
+         ],
+         "all": [
+          0.2576,
+          0.3572
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.6432748538011696,
+          0.782249742002064
+         ],
+         "shares_word": [
+          0.26777759445636035,
+          0.39118957267777593
+         ],
+         "looks_alike": [
+          0.2695829094608342,
+          0.4170905391658189
+         ],
+         "other_name": [
+          0.004012036108324975,
+          0.016549648946840523
+         ],
+         "all": [
+          0.26985,
+          0.3746
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7162022703818369,
+          0.8328173374613003
+         ],
+         "shares_word": [
+          0.26365286256393333,
+          0.3986965847219931
+         ],
+         "looks_alike": [
+          0.31943031536113936,
+          0.44150559511698884
+         ],
+         "other_name": [
+          0.004262788365095286,
+          0.01805416248746239
+         ],
+         "all": [
+          0.28045,
+          0.388
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7323701410388717,
+          0.8452012383900929
+         ],
+         "shares_word": [
+          0.28056426332288403,
+          0.42022768520046194
+         ],
+         "looks_alike": [
+          0.3326551373346897,
+          0.4659206510681587
+         ],
+         "other_name": [
+          0.0050150451354062184,
+          0.02156469408224674
+         ],
+         "all": [
+          0.29385,
+          0.40475
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.697282421740626,
+          0.8214654282765738
+         ],
+         "shares_word": [
+          0.25804322719023265,
+          0.3827751196172249
+         ],
+         "looks_alike": [
+          0.31536113936927773,
+          0.40996948118006105
+         ],
+         "other_name": [
+          0.003761283851554664,
+          0.01579739217652959
+         ],
+         "all": [
+          0.274,
+          0.3747
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7089783281733746,
+          0.8331613347093223
+         ],
+         "shares_word": [
+          0.27082989605675634,
+          0.4062035967662102
+         ],
+         "looks_alike": [
+          0.32655137334689727,
+          0.4252288911495422
+         ],
+         "other_name": [
+          0.004262788365095286,
+          0.017552657973921765
+         ],
+         "all": [
+          0.2841,
+          0.3917
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7103543171654627,
+          0.8403852769177846
+         ],
+         "shares_word": [
+          0.2516086454380465,
+          0.37485563438376507
+         ],
+         "looks_alike": [
+          0.3031536113936928,
+          0.4201424211597152
+         ],
+         "other_name": [
+          0.004262788365095286,
+          0.016800401203610833
+         ],
+         "all": [
+          0.2715,
+          0.37335
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.738562091503268,
+          0.8603371173030616
+         ],
+         "shares_word": [
+          0.2752021118627289,
+          0.40768850024748393
+         ],
+         "looks_alike": [
+          0.3214649033570702,
+          0.4476093591047813
+         ],
+         "other_name": [
+          0.006018054162487462,
+          0.02106318956870612
+         ],
+         "all": [
+          0.29115,
+          0.39835
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7368421052631579,
+          0.847609219126247
+         ],
+         "shares_word": [
+          0.2603530770499918,
+          0.38615739976901503
+         ],
+         "looks_alike": [
+          0.28179043743641913,
+          0.4059003051881994
+         ],
+         "other_name": [
+          0.007773319959879639,
+          0.02357071213640923
+         ],
+         "all": [
+          0.2803,
+          0.3819
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7506019951840385,
+          0.8531131750945993
+         ],
+         "shares_word": [
+          0.2766045207061541,
+          0.4106583072100313
+         ],
+         "looks_alike": [
+          0.28687690742624616,
+          0.40488301119023395
+         ],
+         "other_name": [
+          0.008525576730190571,
+          0.027833500501504512
+         ],
+         "all": [
+          0.29255,
+          0.39835
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7774337805297558,
+          0.8668730650154799
+         ],
+         "shares_word": [
+          0.31001484903481275,
+          0.4612275202111863
+         ],
+         "looks_alike": [
+          0.28179043743641913,
+          0.4313326551373347
+         ],
+         "other_name": [
+          0.018555667001003008,
+          0.05541624874623872
+         ],
+         "all": [
+          0.31845,
+          0.4378
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.782249742002064,
+          0.8723770209838321
+         ],
+         "shares_word": [
+          0.3210691305065171,
+          0.4744266622669526
+         ],
+         "looks_alike": [
+          0.26551373346897256,
+          0.41302136317395727
+         ],
+         "other_name": [
+          0.01880641925777332,
+          0.05616850551654965
+         ],
+         "all": [
+          0.3251,
+          0.44585
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7918816649466804,
+          0.8761609907120743
+         ],
+         "shares_word": [
+          0.2956607820491668,
+          0.4469559478633889
+         ],
+         "looks_alike": [
+          0.25228891149542215,
+          0.3896236012207528
+         ],
+         "other_name": [
+          0.014794383149448346,
+          0.047642928786359076
+         ],
+         "all": [
+          0.30965,
+          0.4269
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7994496044031648,
+          0.8847609219126247
+         ],
+         "shares_word": [
+          0.3052301600395974,
+          0.4559478633888797
+         ],
+         "looks_alike": [
+          0.26042726347914547,
+          0.3896236012207528
+         ],
+         "other_name": [
+          0.01579739217652959,
+          0.045887662988966904
+         ],
+         "all": [
+          0.31715,
+          0.43325
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7891296869625043,
+          0.8727210182318541
+         ],
+         "shares_word": [
+          0.30209536380135293,
+          0.446213496122752
+         ],
+         "looks_alike": [
+          0.23601220752797558,
+          0.3743641912512716
+         ],
+         "other_name": [
+          0.019809428284854564,
+          0.05892678034102307
+         ],
+         "all": [
+          0.31335,
+          0.42745
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7911936704506364,
+          0.8775369797041623
+         ],
+         "shares_word": [
+          0.30473519221250617,
+          0.4509156904801188
+         ],
+         "looks_alike": [
+          0.24109867751780265,
+          0.3733468972533062
+         ],
+         "other_name": [
+          0.020060180541624874,
+          0.05667001003009027
+         ],
+         "all": [
+          0.31555,
+          0.4305
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7863777089783281,
+          0.8672170622635019
+         ],
+         "shares_word": [
+          0.29194852334598254,
+          0.43920145190562615
+         ],
+         "looks_alike": [
+          0.23601220752797558,
+          0.3540183112919634
+         ],
+         "other_name": [
+          0.020561685055165497,
+          0.056920762286860584
+         ],
+         "all": [
+          0.30695,
+          0.421
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7929136566907464,
+          0.8713450292397661
+         ],
+         "shares_word": [
+          0.2938459000164989,
+          0.43903646262992907
+         ],
+         "looks_alike": [
+          0.24313326551373346,
+          0.3611393692777213
+         ],
+         "other_name": [
+          0.01805416248746239,
+          0.052908726178535606
+         ],
+         "all": [
+          0.3089,
+          0.42105
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7760577915376677,
+          0.8575851393188855
+         ],
+         "shares_word": [
+          0.3024253423527471,
+          0.4540504867183633
+         ],
+         "looks_alike": [
+          0.22278738555442523,
+          0.35198372329603256
+         ],
+         "other_name": [
+          0.021815446339017053,
+          0.05717151454363089
+         ],
+         "all": [
+          0.3114,
+          0.42855
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.7856897144822842,
+          0.8665290677674579
+         ],
+         "shares_word": [
+          0.30135291206071607,
+          0.45017323873948195
+         ],
+         "looks_alike": [
+          0.22177009155645983,
+          0.358087487283825
+         ],
+         "other_name": [
+          0.01930792377131394,
+          0.05366098294884654
+         ],
+         "all": [
+          0.3116,
+          0.4271
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.846233230134159,
+          0.9102167182662538
+         ],
+         "shares_word": [
+          0.5050321729087609,
+          0.6484903481273717
+         ],
+         "looks_alike": [
+          0.3631739572736521,
+          0.5005086469989827
+         ],
+         "other_name": [
+          0.09227683049147442,
+          0.17853560682046138
+         ],
+         "all": [
+          0.46535,
+          0.58555
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8524251805985552,
+          0.913656690746474
+         ],
+         "shares_word": [
+          0.49744266622669525,
+          0.6451080679755816
+         ],
+         "looks_alike": [
+          0.3560528992878942,
+          0.5055951169888098
+         ],
+         "other_name": [
+          0.08550651955867603,
+          0.1697592778335005
+         ],
+         "all": [
+          0.45995,
+          0.5825
+         ]
+        },
+        "control": 0.0005
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8857929136566908,
+          0.9415204678362573
+         ],
+         "shares_word": [
+          0.6174723642963207,
+          0.761920475169114
+         ],
+         "looks_alike": [
+          0.4303153611393693,
+          0.5778229908443541
+         ],
+         "other_name": [
+          0.14042126379137412,
+          0.25050150451354064
+         ],
+         "all": [
+          0.55215,
+          0.677
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8930168558651531,
+          0.9470244238046096
+         ],
+         "shares_word": [
+          0.6192872463289886,
+          0.7664576802507836
+         ],
+         "looks_alike": [
+          0.4404883011190234,
+          0.590030518819939
+         ],
+         "other_name": [
+          0.13640922768304914,
+          0.2472417251755266
+         ],
+         "all": [
+          0.554,
+          0.6805
+         ]
+        },
+        "control": 0.0005
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8682490540075679,
+          0.9284485724114208
+         ],
+         "shares_word": [
+          0.5980861244019139,
+          0.7358521696089754
+         ],
+         "looks_alike": [
+          0.3936927772126144,
+          0.5340793489318413
+         ],
+         "other_name": [
+          0.13816449348044132,
+          0.24172517552657974
+         ],
+         "all": [
+          0.5356,
+          0.6554
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8727210182318541,
+          0.9312005503955968
+         ],
+         "shares_word": [
+          0.603613265137766,
+          0.7417917835340703
+         ],
+         "looks_alike": [
+          0.4059003051881994,
+          0.5361139369277721
+         ],
+         "other_name": [
+          0.1356569709127382,
+          0.24348044132397192
+         ],
+         "all": [
+          0.5397,
+          0.65985
+         ]
+        },
+        "control": 0.0005
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8713450292397661,
+          0.9239766081871345
+         ],
+         "shares_word": [
+          0.6276192047516912,
+          0.7600230984985976
+         ],
+         "looks_alike": [
+          0.40386571719226855,
+          0.5361139369277721
+         ],
+         "other_name": [
+          0.12738214643931794,
+          0.22843530591775327
+         ],
+         "all": [
+          0.5523,
+          0.66685
+         ]
+        },
+        "control": 0.0005
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8933608531131751,
+          0.9422084623323014
+         ],
+         "shares_word": [
+          0.6524500907441017,
+          0.7885662431941923
+         ],
+         "looks_alike": [
+          0.44252288911495424,
+          0.5696846388606307
+         ],
+         "other_name": [
+          0.14343029087261785,
+          0.24899699097291875
+         ],
+         "all": [
+          0.57565,
+          0.69255
+         ]
+        },
+        "control": 0.0005
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 24,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Imran Khan (cricketer, born 1963)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Ceroplesis hottentotta"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "National University of Callao"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "Kafr al-Labad"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "Biblioteca Marciana"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Lăpușel"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "El Super"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "Where the Air Is Clear"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Vertiginous epilepsy"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Lophotoma"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Dimethocaine"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "Ma Zhaoxu"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Cameron Shenton"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Speckle-faced parrot"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "TRIM11"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Substantivism"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "TALON (database)"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "Owari Province"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Proantilocapra"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Hvalur hf."
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "EC 3.4.21.101"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "2019–20 PWHPA season"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "List of earthquakes in Myanmar"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Waleed Al-Gizani"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Stenopogon inquinatus"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "K-70"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Hain Helde"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Neuberg formula"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Fancy Hill"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "Here with Me (D4vd song)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Sonu Tane Mara Par Bharoso Nai Ke"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "SAYC"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "Direct marketing"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Ministry of Climate and Environment (Norway)"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Smerasia"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "The Cross Keys"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Polyestriol phosphate"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Deny (song)"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Chaunac"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.15763"
+       ]
+      ]
+     }
+    },
+    "bare|mean": {
+     "layers": {
+      "2": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9528723770209838,
+          0.9917440660474717
+         ],
+         "shares_word": [
+          0.6733212341197822,
+          0.8279986800857945
+         ],
+         "looks_alike": [
+          0.6449643947100712,
+          0.8331637843336724
+         ],
+         "other_name": [
+          0.034102306920762285,
+          0.09102306920762288
+         ],
+         "all": [
+          0.5851,
+          0.7051
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.936360509115927,
+          0.9838321293429653
+         ],
+         "shares_word": [
+          0.6438706484078535,
+          0.8160369575977562
+         ],
+         "looks_alike": [
+          0.6174974567650051,
+          0.8128179043743642
+         ],
+         "other_name": [
+          0.037111334002006016,
+          0.08951855566700101
+         ],
+         "all": [
+          0.5641,
+          0.6954
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "4": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9738562091503268,
+          0.99828001375989
+         ],
+         "shares_word": [
+          0.7066490678105923,
+          0.8605840620359677
+         ],
+         "looks_alike": [
+          0.6826042726347915,
+          0.8901322482197355
+         ],
+         "other_name": [
+          0.05190571715145436,
+          0.13239719157472418
+         ],
+         "all": [
+          0.61375,
+          0.73685
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9666322669418644,
+          0.9969040247678018
+         ],
+         "shares_word": [
+          0.7005444646098004,
+          0.8638838475499092
+         ],
+         "looks_alike": [
+          0.6734486266531028,
+          0.8819938962360122
+         ],
+         "other_name": [
+          0.053410230692076226,
+          0.137913741223671
+         ],
+         "all": [
+          0.60885,
+          0.73935
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "6": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9711042311661506,
+          0.9965600275197798
+         ],
+         "shares_word": [
+          0.7032667876588021,
+          0.8626464279821812
+         ],
+         "looks_alike": [
+          0.6897253306205493,
+          0.8850457782299085
+         ],
+         "other_name": [
+          0.059929789368104315,
+          0.14593781344032097
+         ],
+         "all": [
+          0.61325,
+          0.7403
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9628482972136223,
+          0.9941520467836257
+         ],
+         "shares_word": [
+          0.6974096683715558,
+          0.8681735687180333
+         ],
+         "looks_alike": [
+          0.6663275686673449,
+          0.8758901322482198
+         ],
+         "other_name": [
+          0.06745235707121364,
+          0.16624874623871616
+         ],
+         "all": [
+          0.60885,
+          0.7469
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "8": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.95734434124527,
+          0.9907120743034056
+         ],
+         "shares_word": [
+          0.6601220920640158,
+          0.8277511961722488
+         ],
+         "looks_alike": [
+          0.6490335707019329,
+          0.8402848423194303
+         ],
+         "other_name": [
+          0.0574222668004012,
+          0.13239719157472418
+         ],
+         "all": [
+          0.5826,
+          0.7134
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9380804953560371,
+          0.9838321293429653
+         ],
+         "shares_word": [
+          0.6285266457680251,
+          0.800115492492988
+         ],
+         "looks_alike": [
+          0.6063072227873856,
+          0.785350966429298
+         ],
+         "other_name": [
+          0.06795386158475426,
+          0.15972918756268806
+         ],
+         "all": [
+          0.56065,
+          0.6984
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "10": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9439284485724114,
+          0.9862401100791194
+         ],
+         "shares_word": [
+          0.6275367101138426,
+          0.8014354066985646
+         ],
+         "looks_alike": [
+          0.6154628687690743,
+          0.7995930824008138
+         ],
+         "other_name": [
+          0.052908726178535606,
+          0.12713139418254765
+         ],
+         "all": [
+          0.55835,
+          0.69375
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9050567595459237,
+          0.9597523219814241
+         ],
+         "shares_word": [
+          0.5494142880712753,
+          0.7167959082659627
+         ],
+         "looks_alike": [
+          0.5381485249237029,
+          0.6927772126144456
+         ],
+         "other_name": [
+          0.05616850551654965,
+          0.12913741223671013
+         ],
+         "all": [
+          0.5022,
+          0.63375
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "12": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9367045063639491,
+          0.9821121431028552
+         ],
+         "shares_word": [
+          0.5914040587361822,
+          0.7718198317109388
+         ],
+         "looks_alike": [
+          0.6042726347914548,
+          0.7812817904374364
+         ],
+         "other_name": [
+          0.04513540621865597,
+          0.11183550651955868
+         ],
+         "all": [
+          0.5333,
+          0.67125
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8727210182318541,
+          0.9384244926040591
+         ],
+         "shares_word": [
+          0.46634218775779573,
+          0.6256393334433262
+         ],
+         "looks_alike": [
+          0.5015259409969481,
+          0.6551373346897253
+         ],
+         "other_name": [
+          0.03861584754262788,
+          0.09102306920762288
+         ],
+         "all": [
+          0.44185,
+          0.56595
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "14": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9353285173718611,
+          0.9810801513587891
+         ],
+         "shares_word": [
+          0.580844745091569,
+          0.7610955287906286
+         ],
+         "looks_alike": [
+          0.6093591047812817,
+          0.7690742624618515
+         ],
+         "other_name": [
+          0.04312938816449348,
+          0.10732196589769308
+         ],
+         "all": [
+          0.52655,
+          0.6631
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8727210182318541,
+          0.9432404540763674
+         ],
+         "shares_word": [
+          0.4494307869988451,
+          0.6041082329648573
+         ],
+         "looks_alike": [
+          0.5055951169888098,
+          0.6439471007121058
+         ],
+         "other_name": [
+          0.035857572718154464,
+          0.08124373119358075
+         ],
+         "all": [
+          0.43125,
+          0.5511
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "16": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9318885448916409,
+          0.977296181630547
+         ],
+         "shares_word": [
+          0.5672331298465599,
+          0.7499587526810757
+         ],
+         "looks_alike": [
+          0.5879959308240081,
+          0.7619532044760936
+         ],
+         "other_name": [
+          0.042377131394182546,
+          0.10406218655967904
+         ],
+         "all": [
+          0.5166,
+          0.6548
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.847265221878225,
+          0.9222566219470244
+         ],
+         "shares_word": [
+          0.42600230984985976,
+          0.5783699059561128
+         ],
+         "looks_alike": [
+          0.4832146490335707,
+          0.6063072227873856
+         ],
+         "other_name": [
+          0.03159478435305918,
+          0.0757271815446339
+         ],
+         "all": [
+          0.4114,
+          0.5295
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "18": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9222566219470244,
+          0.9714482284141727
+         ],
+         "shares_word": [
+          0.5473519221250619,
+          0.7289226200296981
+         ],
+         "looks_alike": [
+          0.5666327568667345,
+          0.7477110885045778
+         ],
+         "other_name": [
+          0.037111334002006016,
+          0.09077231695085256
+         ],
+         "all": [
+          0.50105,
+          0.63785
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8338493292053664,
+          0.9140006879944961
+         ],
+         "shares_word": [
+          0.41272067315624483,
+          0.5618709783864049
+         ],
+         "looks_alike": [
+          0.4659206510681587,
+          0.590030518819939
+         ],
+         "other_name": [
+          0.025827482447342027,
+          0.060431293881644935
+         ],
+         "all": [
+          0.3994,
+          0.51445
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "20": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.934296525627795,
+          0.9817681458548332
+         ],
+         "shares_word": [
+          0.5891767035142715,
+          0.7668701534400264
+         ],
+         "looks_alike": [
+          0.5666327568667345,
+          0.7711088504577823
+         ],
+         "other_name": [
+          0.038866599799398195,
+          0.10255767301905717
+         ],
+         "all": [
+          0.5285,
+          0.66585
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8627450980392157,
+          0.9315445476436188
+         ],
+         "shares_word": [
+          0.4528130671506352,
+          0.6115327503712259
+         ],
+         "looks_alike": [
+          0.4862665310274669,
+          0.6307222787385555
+         ],
+         "other_name": [
+          0.029338014042126378,
+          0.07472417251755266
+         ],
+         "all": [
+          0.4296,
+          0.55195
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "22": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9332645338837289,
+          0.9834881320949432
+         ],
+         "shares_word": [
+          0.5922290051146676,
+          0.7682725622834515
+         ],
+         "looks_alike": [
+          0.582909460834181,
+          0.7619532044760936
+         ],
+         "other_name": [
+          0.0366098294884654,
+          0.09503510531594785
+         ],
+         "all": [
+          0.53055,
+          0.665
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8971448228414173,
+          0.9611283109735123
+         ],
+         "shares_word": [
+          0.508084474509157,
+          0.674971126876753
+         ],
+         "looks_alike": [
+          0.5106815869786369,
+          0.6937945066124109
+         ],
+         "other_name": [
+          0.03385155466399198,
+          0.07973921765295888
+         ],
+         "all": [
+          0.4702,
+          0.5988
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "24": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.9102167182662538,
+          0.9680082559339526
+         ],
+         "shares_word": [
+          0.5581587196832206,
+          0.7337898036627619
+         ],
+         "looks_alike": [
+          0.5198372329603256,
+          0.681586978636826
+         ],
+         "other_name": [
+          0.03635907723169508,
+          0.08726178535606821
+         ],
+         "all": [
+          0.5034,
+          0.63635
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.9023047815617475,
+          0.9604403164774682
+         ],
+         "shares_word": [
+          0.5457845240059396,
+          0.7231479953803003
+         ],
+         "looks_alike": [
+          0.49643947100712105,
+          0.6632756866734486
+         ],
+         "other_name": [
+          0.03736208625877633,
+          0.08500501504513541
+         ],
+         "all": [
+          0.4938,
+          0.62745
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "26": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.8823529411764706,
+          0.9497764017887856
+         ],
+         "shares_word": [
+          0.5320079194852334,
+          0.7058241214321069
+         ],
+         "looks_alike": [
+          0.4832146490335707,
+          0.6429298067141404
+         ],
+         "other_name": [
+          0.03485456369107322,
+          0.07397191574724173
+         ],
+         "all": [
+          0.4814,
+          0.6122
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8878568971448229,
+          0.9508083935328517
+         ],
+         "shares_word": [
+          0.5377825441346312,
+          0.717290876093054
+         ],
+         "looks_alike": [
+          0.4811800610376399,
+          0.6480162767039674
+         ],
+         "other_name": [
+          0.0366098294884654,
+          0.08350050150451355
+         ],
+         "all": [
+          0.48595,
+          0.62145
+         ]
+        },
+        "control": 0.0
+       }
+      },
+      "28": {
+       "plain": {
+        "groups": {
+         "same": [
+          0.7475060199518404,
+          0.847609219126247
+         ],
+         "shares_word": [
+          0.40628609140405875,
+          0.5412473189242699
+         ],
+         "looks_alike": [
+          0.37639877924720244,
+          0.508646998982706
+         ],
+         "other_name": [
+          0.016800401203610833,
+          0.03560682046138415
+         ],
+         "all": [
+          0.37675,
+          0.48335
+         ]
+        },
+        "control": 0.0
+       },
+       "scaled": {
+        "groups": {
+         "same": [
+          0.8627450980392157,
+          0.934640522875817
+         ],
+         "shares_word": [
+          0.5270582412143211,
+          0.6994720343177694
+         ],
+         "looks_alike": [
+          0.44455747711088506,
+          0.6063072227873856
+         ],
+         "other_name": [
+          0.030341023069207624,
+          0.06720160481444333
+         ],
+         "all": [
+          0.47275,
+          0.603
+         ]
+        },
+        "control": 0.0
+       }
+      }
+     },
+     "best_for_another_name": {
+      "layer": 6,
+      "examples": [
+       [
+        "Asif Ali (cricketer, born 1989)",
+        "List of Abbottabad cricketers",
+        "Imran Khan (cricketer, born 1963)"
+       ],
+       [
+        "Doria nigripalpis",
+        "Phorinia aurifrons",
+        "Oediopalpa nigripes"
+       ],
+       [
+        "Universidad Santa María",
+        "Saint Mary's University",
+        "Universidad, San Juan, Puerto Rico"
+       ],
+       [
+        "Masr el Um",
+        "Liberal Egyptian Party",
+        "Masood ul-Mulk"
+       ],
+       [
+        "Libreria di San Marco",
+        "Biblioteca Marciana",
+        "Banca di San Marino"
+       ],
+       [
+        "Lunca Cetăţuii",
+        "Ciurea",
+        "Cătălin Liță"
+       ],
+       [
+        "CX 24 Nuevo Tiempo",
+        "Radio 1010 (Uruguay)",
+        "CX4000"
+       ],
+       [
+        "Where Peaceful Waters Flow",
+        "The Getaway (Chris de Burgh album)",
+        "Peaceful Warrior"
+       ],
+       [
+        "Epileptic vertigo",
+        "Vertiginous epilepsy",
+        "Vertiginous epilepsy"
+       ],
+       [
+        "Lophopholis",
+        "Hemidactylus",
+        "Lophotoma"
+       ],
+       [
+        "Chirocaine",
+        "Levobupivacaine",
+        "Chirodropida"
+       ],
+       [
+        "馬三立",
+        "Ma Sanli",
+        "長安區"
+       ],
+       [
+        "Cameron Shah",
+        "The Living Daylights",
+        "Cameron Collins"
+       ],
+       [
+        "Psittacus eques",
+        "Echo parakeet",
+        "Turbonilla eques"
+       ],
+       [
+        "TIP39",
+        "Parathyroid hormone 2",
+        "TT382"
+       ],
+       [
+        "Substantialistic",
+        "Substance theory",
+        "Substantivism"
+       ],
+       [
+        "Tolols.org",
+        "Tree of Life – Or L'Simcha Congregation",
+        "Tolos"
+       ],
+       [
+        "福井県",
+        "Fukui Prefecture",
+        "桂川駅"
+       ],
+       [
+        "Mastreani deer",
+        "Muntjac",
+        "Mastidia"
+       ],
+       [
+        "Íslensk Malstöð",
+        "Icelandic Language Institute",
+        "Eydís Ásbjörnsdóttir"
+       ],
+       [
+        "EC 2.1.1.252",
+        "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+        "EC 3.4.21.101"
+       ],
+       [
+        "PWU Patriots",
+        "Philippine Women's University",
+        "PW-Sat3"
+       ],
+       [
+        "Burmese earthquake",
+        "List of earthquakes in Myanmar",
+        "Burmese New Zealanders"
+       ],
+       [
+        "Khalid Al Muwallid",
+        "Khaled Massad",
+        "Khalid S. Al-Ageel"
+       ],
+       [
+        "Stypodon signifer",
+        "Stumptooth minnow",
+        "Triodontella signaticollis"
+       ],
+       [
+        "K54BK",
+        "KATU",
+        "K246"
+       ],
+       [
+        "Zeller Hamm",
+        "Zell (Mosel)",
+        "Adrien Zeller"
+       ],
+       [
+        "Greenwood's Formula",
+        "Kaplan–Meier estimator",
+        "Greenwood High School"
+       ],
+       [
+        "Cuckoo Hill",
+        "Hanwell Park",
+        "Little cuckoo"
+       ],
+       [
+        "Here She Comes (Slowdive song)",
+        "Souvlaki (album)",
+        "Here It Comes (Doves EP)"
+       ],
+       [
+        "Suchitra (singer) Show",
+        "Koffee With DD",
+        "Shiraz (singer)"
+       ],
+       [
+        "SARPE",
+        "Surgically assisted rapid palatal expansion",
+        "SRL"
+       ],
+       [
+        "Upline transfer",
+        "Upload",
+        "TransferMate"
+       ],
+       [
+        "Miljoverndepartementet",
+        "Ministry of Climate and Environment (Norway)",
+        "Ofotens og Vesteraalens Dampskibsselskab"
+       ],
+       [
+        "Surdellina",
+        "Mute (music)",
+        "Sullens"
+       ],
+       [
+        "The Jungle (Castleford)",
+        "Wheldon Road",
+        "The Jungle (TV series)"
+       ],
+       [
+        "Estriol polymer with phosphoric acid",
+        "Polyestriol phosphate",
+        "Polyestriol phosphate"
+       ],
+       [
+        "Nitrous (song)",
+        "Nectar (Joji album)",
+        "Nitrogen fertilizer"
+       ],
+       [
+        "Cas-dhireach",
+        "Foot plough",
+        "Casitahua"
+       ],
+       [
+        "10.15845",
+        "University of Bergen",
+        "10.15763"
+       ]
+      ]
+     }
+    }
+   },
+   "says": {
+    "writes_the_title": {
+     "same": 0.5280357757137943,
+     "shares_word": 0.13182643128196667,
+     "looks_alike": 0.11291963377416073,
+     "other_name": 0.02432296890672016,
+     "all": 0.16705
+    },
+    "a_title_given_back": 0.632,
+    "looked_up_by_letters": {
+     "same": [
+      0.804265565875473,
+      0.8888888888888888
+     ],
+     "shares_word": [
+      0.6268767530110543,
+      0.7667051641643293
+     ],
+     "looks_alike": [
+      0.6113936927772126,
+      0.7731434384537131
+     ],
+     "other_name": [
+      0.07698094282848546,
+      0.1288866599799398
+     ],
+     "all": [
+      0.54225,
+      0.6576
+     ]
+    },
+    "control": 0.0005,
+    "examples": [
+     [
+      "Asif Ali (cricketer, born 1989)",
+      "List of Abbottabad cricketers",
+      "Asif Ali (cricketer, born 19"
+     ],
+     [
+      "Doria nigripalpis",
+      "Phorinia aurifrons",
+      "Doria nigripalpis"
+     ],
+     [
+      "Universidad Santa María",
+      "Saint Mary's University",
+      "Santa María (University)"
+     ],
+     [
+      "Masr el Um",
+      "Liberal Egyptian Party",
+      "Masr el Um"
+     ],
+     [
+      "Libreria di San Marco",
+      "Biblioteca Marciana",
+      "San Marco (Venice)"
+     ],
+     [
+      "Lunca Cetăţuii",
+      "Ciurea",
+      "Lunca Cetăţuii"
+     ],
+     [
+      "CX 24 Nuevo Tiempo",
+      "Radio 1010 (Uruguay)",
+      "CX 24"
+     ],
+     [
+      "Where Peaceful Waters Flow",
+      "The Getaway (Chris de Burgh album)",
+      "Peaceful Waters"
+     ],
+     [
+      "Epileptic vertigo",
+      "Vertiginous epilepsy",
+      "Epilepsy"
+     ],
+     [
+      "Lophopholis",
+      "Hemidactylus",
+      "Lophopholis"
+     ],
+     [
+      "Chirocaine",
+      "Levobupivacaine",
+      "Chirocaine"
+     ],
+     [
+      "馬三立",
+      "Ma Sanli",
+      "Mǎ Sānlì"
+     ],
+     [
+      "Cameron Shah",
+      "The Living Daylights",
+      "Cameron Shah"
+     ],
+     [
+      "Psittacus eques",
+      "Echo parakeet",
+      "Parrot"
+     ],
+     [
+      "TIP39",
+      "Parathyroid hormone 2",
+      "TIP39 (protein)"
+     ],
+     [
+      "Substantialistic",
+      "Substance theory",
+      "Substantialism"
+     ],
+     [
+      "Tolols.org",
+      "Tree of Life – Or L'Simcha Congregation",
+      "Tolols.org"
+     ],
+     [
+      "福井県",
+      "Fukui Prefecture",
+      "Fukui Prefecture"
+     ],
+     [
+      "Mastreani deer",
+      "Muntjac",
+      "Mastrea"
+     ],
+     [
+      "Íslensk Malstöð",
+      "Icelandic Language Institute",
+      "Icelandic Bank"
+     ],
+     [
+      "EC 2.1.1.252",
+      "Tetramethylammonium-corrinoid protein Co-methyltransferase",
+      "EC number"
+     ],
+     [
+      "PWU Patriots",
+      "Philippine Women's University",
+      "Patriots (football team)"
+     ],
+     [
+      "Burmese earthquake",
+      "List of earthquakes in Myanmar",
+      "2008 Myanmar earthquake"
+     ],
+     [
+      "Khalid Al Muwallid",
+      "Khaled Massad",
+      "Khalid Al Muwallid"
+     ],
+     [
+      "Stypodon signifer",
+      "Stumptooth minnow",
+      "Stypodon signifer"
+     ],
+     [
+      "K54BK",
+      "KATU",
+      "K54BK"
+     ],
+     [
+      "Zeller Hamm",
+      "Zell (Mosel)",
+      "Zeller Hamm"
+     ],
+     [
+      "Greenwood's Formula",
+      "Kaplan–Meier estimator",
+      "Greenwood's Formula"
+     ],
+     [
+      "Cuckoo Hill",
+      "Hanwell Park",
+      "Cuckoo Hill"
+     ],
+     [
+      "Here She Comes (Slowdive song)",
+      "Souvlaki (album)",
+      "Here She Comes (Slowdive song)"
+     ],
+     [
+      "Suchitra (singer) Show",
+      "Koffee With DD",
+      "Suchitra (singer) Show"
+     ],
+     [
+      "SARPE",
+      "Surgically assisted rapid palatal expansion",
+      "Society for the Advancement of Research in Physical Education"
+     ],
+     [
+      "Upline transfer",
+      "Upload",
+      "Upline"
+     ],
+     [
+      "Miljoverndepartementet",
+      "Ministry of Climate and Environment (Norway)",
+      "Ministry of Foreign Affairs (Sweden)"
+     ],
+     [
+      "Surdellina",
+      "Mute (music)",
+      "Surdellina"
+     ],
+     [
+      "The Jungle (Castleford)",
+      "Wheldon Road",
+      "Castleford"
+     ],
+     [
+      "Estriol polymer with phosphoric acid",
+      "Polyestriol phosphate",
+      "Estriol"
+     ],
+     [
+      "Nitrous (song)",
+      "Nectar (Joji album)",
+      "Nitrous (song)"
+     ],
+     [
+      "Cas-dhireach",
+      "Foot plough",
+      "Cas-dhireach"
+     ],
+     [
+      "10.15845",
+      "University of Bergen",
+      "10.15845"
+     ]
+    ]
+   }
+  }
+ },
+ "manifest": {
+  "commit": "c8b7d57c3285472a506cb547a01bc8bdb118336c",
+  "dirty": false,
+  "torch": "2.13.0+rocm7.2",
+  "transformers": "5.14.1",
+  "numpy": "2.4.4",
+  "gpu": "AMD Radeon 8060S",
+  "time": "2026-12-05T12:12:33Z"
+ }
+}
