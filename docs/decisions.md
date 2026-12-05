@@ -1101,3 +1101,37 @@ their internal states. It shows the states are alike enough across models to pic
 out of a million. It does not show that a state can be found by its meaning: a name's other
 names, a description of it, a question about it. That is the next thing to test, and the
 Wikipedia copy has the data for it in its redirects (other titles that lead to an article).
+
+## D27. Stage 8, lookup by another name: the go and the design (2026-12-05)
+
+I reported stage 7 with its limit: it matches the same text read by two models, and does not
+show that a state can be found by what it means. I proposed testing that with Wikipedia's
+redirects. The owner's answer: "Good work, continue".
+
+**The data.** The Wikipedia copy has 10,749,808 redirects: other titles that lead to an
+article. 123,497 of them lead to one of the 100,000 validation titles and 1,228,009 to one
+of the million test titles (kept: titles that pass stage 6's rule and are not, but for
+letter case, the title of another indexed article). A seeded sample of 20,000 for each.
+
+An "other title" can be almost anything, so each is put in a group by its letters alone:
+
+| group | what it is | of the 20,000 (validation) | examples |
+|---|---|---|---|
+| same | the same but for case, accents, punctuation, spacing | 2,907 | "Nahuala" for "Nahualá" |
+| shares a word | at least one word in common | 12,122 | "Pleasingly parallel" for "Embarrassingly parallel" |
+| looks alike | no word in common, letters mostly the same | 983 | "Pseudoscientifc" for "Pseudoscience" |
+| other name | no word in common, letters differ | 3,988 | "M.W. Schilowa" for "Maria Zhilova"; "Vyssi princip (film)" for "Higher Principle" |
+
+The last group is the test of meaning. It is a hard one, and not only of names for the same
+thing: some redirects lead from a part to its whole, or from a person to their party.
+
+**The design** (`experiments/stage8.py`). The index is stage 7's, untouched: each model's keys
+for the article titles. The query is the other title, read bare by a model, its two kinds of
+key (last token, mean over the name) put into stage 7's shared spaces. Lookup three ways:
+across models, within one model, and against an index pooled over the other four. Beside
+them, lookup by letters alone (each name as a bag of its three-letter runs), which says how
+much of any figure needs no model at all. The control scores each other title against a
+random article.
+
+The look uses the other titles of the validation articles (index of 100,000); the reading,
+those of the test articles (index of a million).

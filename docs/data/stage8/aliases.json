@@ -1,0 +1,32 @@
+{
+ "source": "Kiwix wikipedia_en_all_maxi_2026-08.zim",
+ "seed": 8,
+ "counts": {
+  "redirects": 10749808,
+  "indexed_articles_found": 1100000
+ },
+ "lists": {
+  "val": {
+   "redirects_to_indexed_articles": 123497,
+   "kept": 20000,
+   "groups": {
+    "same": 2907,
+    "shares_word": 12122,
+    "looks_alike": 983,
+    "other_name": 3988
+   },
+   "sha256": "afa4c0d89b7be817828235d7da6bc604825a15fcfd431d74fd0a3a35daac428d"
+  },
+  "test": {
+   "redirects_to_indexed_articles": 1228009,
+   "kept": 20000,
+   "groups": {
+    "same": 2962,
+    "shares_word": 12203,
+    "looks_alike": 1006,
+    "other_name": 3829
+   },
+   "sha256": "a4b211e0e27fbb92c653a926915f8eb46a25433fcc5c8e188e7da6269630f0b5"
+  }
+ }
+}
