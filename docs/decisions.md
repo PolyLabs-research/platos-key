@@ -1018,3 +1018,35 @@ The design (`experiments/stage7.py`), with stage 6's lists, layers and lookup un
 - The test and OpenAlex names are put through the models in the same pass as the validation
   names, to save a second pass of several hours. That computes keys; no lookup among them is
   made until the predictions are committed.
+
+## D25. Stage 7's look: the mean over a name's tokens is a far better key than its last token (2026-12-05)
+
+Built as designed (D24). The look, among the 100,000 validation titles, 5,000 queries, median
+of the twenty pairs of models; first hit right:
+
+| kind of key | among 1,000 | 10,000 | 100,000 | within ten | pooled over four models | misses that share the last word |
+|---|---|---|---|---|---|---|
+| last token, deep layer (stage 6's) | 0.913 | 0.786 | 0.609 | 0.823 | 0.793 | 0.49 |
+| **mean of the name's tokens, deep layer** | 0.995 | 0.977 | **0.938** | 0.986 | 0.985 | 0.25 |
+| last token, shallow layer | 0.905 | 0.747 | 0.550 | 0.798 | 0.742 | 0.50 |
+| mean of the name's tokens, shallow layer | 0.724 | 0.610 | 0.438 | 0.641 | 0.888 | 0.29 |
+| last + mean (deep) | 0.992 | 0.975 | 0.934 | 0.982 | 0.986 | 0.30 |
+| last, deep + shallow | 0.935 | 0.816 | 0.646 | 0.856 | 0.834 | 0.53 |
+| mean, deep + shallow | 0.978 | 0.940 | 0.860 | 0.957 | 0.971 | 0.23 |
+| all four | 0.988 | 0.961 | 0.904 | 0.973 | 0.978 | 0.32 |
+
+- **The mean over the name's tokens finds the right name 94% of the time among 100,000,
+  where the last token's state finds it 61%.** Every pair of models is between 0.906 and
+  0.968. Mixing the last token back in adds nothing (0.934).
+- Stage 6's key, recomputed in this pass, gives stage 6's figures to the last digit
+  (0.913, 0.859, 0.786, 0.707, 0.609): the two passes agree.
+- The shallow mean is the best key of all between Qwen, Llama and Granite (0.87 to 0.98) and
+  poor wherever SmolLM2 (0.22 to 0.36) or Falcon is one of the pair. SmolLM2's shallow and
+  middle layers have misbehaved before (stage 2). A layer chosen for each model by a scan
+  might make it the better key; that is not tried here.
+- What the mean still gets wrong is the code and the number: "ATCvet code QI02AB" for "ATCvet
+  code QC01EX", "South Dakota Highway 49" for "40", one numbered list of asteroids for
+  another.
+
+The reading: stage 6's key, the mean, and last + mean, among the million test titles and the
+OpenAlex names. No lookup among those has been made with the new keys.

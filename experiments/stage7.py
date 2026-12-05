@@ -263,6 +263,8 @@ def summary(res: dict) -> dict:
             out[f"{tag}|lowest_pair"] = c["lowest_pair"][-1]
             out[f"{tag}|control"] = block["control_first"][-1]
             out[f"{tag}|misses_share_last_word"] = block["misses"]["nearest_shares_last_word"]
+        if "mean" in variants and "last+mean" in variants:
+            out[f"{key}|mean|first_minus_mix"] = s6.curves(variants["mean"])["first"][-1] - s6.curves(variants["last+mean"])["first"][-1]
         if "last" in variants:
             base = s6.curves(variants["last"])
             for variant, block in variants.items():

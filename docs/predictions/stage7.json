@@ -1,0 +1,16 @@
+{
+ "titles|last|first": [0.395, 0.42],
+ "titles|mean|first": [0.77, 0.89],
+ "titles|mean|ten": [0.90, 0.975],
+ "titles|mean|lowest_pair": [0.66, null],
+ "titles|mean|control": [null, 0.001],
+ "titles|mean|first_minus_last": [0.35, null],
+ "titles|mean|pooled": [0.84, 0.96],
+ "titles|last+mean|first": [0.75, 0.89],
+ "titles|mean|first_minus_mix": [-0.02, null],
+ "titles|mean|misses_share_last_word": [null, 0.40],
+ "institutions|mean|first": [0.75, 0.97],
+ "journals|mean|first": [0.80, 0.98],
+ "institutions|mean|first_minus_last": [0.25, null],
+ "journals|mean|first_minus_last": [0.25, null]
+}
