@@ -59,8 +59,10 @@ reading), and `docs/account.md` is the plain account of them.
   journal names from OpenAlex as names of another kind. How does the first-hit rate fall as
   the index grows?
   Done (D22, D23): 41% at the first hit among a million; near-twins are what defeat it.
-- **After it:** a key drawn from more of a name than its last token; states at any position
-  in ordinary text; and OpenAlex's organisations as a third source of facts.
+- **Stage 7. A richer key.** (D24 to D26.) The mean over a name's tokens in place of the
+  last token's state: 85% at the first hit among a million. Done.
+- **After it:** lookup by meaning (a name's other names, from Wikipedia's redirects); states
+  at any position in ordinary text; and OpenAlex's organisations as a third source of facts.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next

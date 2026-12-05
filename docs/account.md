@@ -130,7 +130,7 @@ key through the shared space, gives the made-up language 55% of the time. But le
 training puts a broad property partly in the key and a particular thing almost wholly above
 it. For most particular facts the key only points, and the recipient's own memory answers.
 
-### 9. Among a million names lookup still works, and near-twins are what defeat it (stage 6)
+### 9. Among a million names lookup still works; the key to keep is the mean over the name (stages 6 and 7)
 
 Added after the first writing of this account. Each model read a million Wikipedia article
 titles, bare, with nothing around them, and a fresh shared space was fitted on 30,000 other
@@ -142,10 +142,16 @@ election for another, one species for another of its genus), because the key is 
 at the name's last token. Organisation names from OpenAlex, which end in a handful of words,
 are found less often (45% among 100,000) than titles (60%) or journal names (54%).
 
+A better key mends most of that (stage 7). Keep the mean of the states of all the name's
+tokens in place of the last token's, and among a million names the right one is the first
+hit 85% of the time, within ten 95%, and with an index pooled over four models 96%.
+Organisations: 92% among 100,000. This is still the same text read by two models; whether a
+state can be found by its meaning, under another name, is not yet tested.
+
 ## The predictions
 
-Seven stages ended with predictions written and pushed before their test facts were read,
-and one reading each: 47 predictions with 107 numbered bars. Forty-six held. One failed
+Eight stages ended with predictions written and pushed before their test facts were read,
+and one reading each: 54 predictions with 121 numbered bars. Fifty-three held. One failed
 (stage 6: organisation names found within ten 64.96% of the time against a floor of 65%); it
 was the only prediction made without any look beforehand.
 

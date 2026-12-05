@@ -1,0 +1,114 @@
+{
+ "titles|last|first": {
+  "measured": 0.40685,
+  "bar": [
+   0.395,
+   0.42
+  ],
+  "holds": true
+ },
+ "titles|mean|first": {
+  "measured": 0.8513999999999999,
+  "bar": [
+   0.77,
+   0.89
+  ],
+  "holds": true
+ },
+ "titles|mean|ten": {
+  "measured": 0.9513,
+  "bar": [
+   0.9,
+   0.975
+  ],
+  "holds": true
+ },
+ "titles|mean|lowest_pair": {
+  "measured": 0.799,
+  "bar": [
+   0.66,
+   null
+  ],
+  "holds": true
+ },
+ "titles|mean|control": {
+  "measured": 0.0,
+  "bar": [
+   null,
+   0.001
+  ],
+  "holds": true
+ },
+ "titles|mean|first_minus_last": {
+  "measured": 0.44454999999999995,
+  "bar": [
+   0.35,
+   null
+  ],
+  "holds": true
+ },
+ "titles|mean|pooled": {
+  "measured": 0.9584,
+  "bar": [
+   0.84,
+   0.96
+  ],
+  "holds": true
+ },
+ "titles|last+mean|first": {
+  "measured": 0.84675,
+  "bar": [
+   0.75,
+   0.89
+  ],
+  "holds": true
+ },
+ "titles|mean|first_minus_mix": {
+  "measured": 0.004649999999999932,
+  "bar": [
+   -0.02,
+   null
+  ],
+  "holds": true
+ },
+ "titles|mean|misses_share_last_word": {
+  "measured": 0.3103030303030303,
+  "bar": [
+   null,
+   0.4
+  ],
+  "holds": true
+ },
+ "institutions|mean|first": {
+  "measured": 0.9227,
+  "bar": [
+   0.75,
+   0.97
+  ],
+  "holds": true
+ },
+ "journals|mean|first": {
+  "measured": 0.8296,
+  "bar": [
+   0.8,
+   0.98
+  ],
+  "holds": true
+ },
+ "institutions|mean|first_minus_last": {
+  "measured": 0.47209999999999996,
+  "bar": [
+   0.25,
+   null
+  ],
+  "holds": true
+ },
+ "journals|mean|first_minus_last": {
+  "measured": 0.28989999999999994,
+  "bar": [
+   0.25,
+   null
+  ],
+  "holds": true
+ }
+}

@@ -1050,3 +1050,54 @@ of the twenty pairs of models; first hit right:
 
 The reading: stage 6's key, the mean, and last + mean, among the million test titles and the
 OpenAlex names. No lookup among those has been made with the new keys.
+
+## D26. Stage 7: a million titles with a richer key, read once. All seven predictions hold (2026-12-05)
+
+Predictions and bars committed and pushed at 53f12ec (01:32:41 UTC); the reading started at
+01:32:44 at that commit, ran once without a crash, was written at 01:45:15, committed unread
+(4f02798) and then judged.
+
+First hit right, median of the twenty pairs of models:
+
+| names in the index | 1,000 | 10,000 | 100,000 | 1,000,000 | within ten | pooled over four | 
+|---|---|---|---|---|---|---|
+| titles, last token (stage 6's key) | 0.908 | 0.778 | 0.597 | 0.407 | 0.644 | 0.608 |
+| titles, mean over the name | 0.993 | 0.977 | 0.934 | **0.851** | 0.951 | 0.958 |
+| titles, last + mean | 0.991 | 0.973 | 0.929 | 0.847 | 0.948 | 0.957 |
+| organisations, last token | 0.737 | 0.607 | 0.451 | | 0.650 | 0.632 |
+| organisations, mean over the name | 0.990 | 0.967 | 0.923 | | 0.978 | 0.989 |
+| journals, last token | 0.896 | 0.744 | 0.540 | | 0.789 | 0.750 |
+| journals, mean over the name | 0.958 | 0.910 | 0.830 | | 0.924 | 0.960 |
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 stage 6's key gives stage 6's figure | 0.407 | 0.395 to 0.42 | holds |
+| P2 mean key at a million: first hit; within ten; worst pair; control | 0.851; 0.951; 0.799; 0.000 | 0.77 to 0.89; 0.90 to 0.975; 0.66 or more; 0.001 or less | holds |
+| P3 mean key above the last token's | +0.445 | +0.35 or more | holds |
+| P4 pooled over four models | 0.958 | 0.84 to 0.96 | holds |
+| P5 last + mean; the mean alone against it | 0.847; +0.005 | 0.75 to 0.89; -0.02 or more | holds |
+| P6 misses that share the last word | 0.31 | 0.40 or less | holds |
+| P7 organisations; journals (among 100,000) | 0.923; 0.830 | 0.75 to 0.97; 0.80 to 0.98 | holds |
+| P7 ... above the last token's key | +0.472; +0.290 | +0.25 or more each | holds |
+
+The pooled figure (0.958) is just inside its ceiling of 0.96, and the journals' (0.830) not
+far above its floor of 0.80.
+
+So:
+
+- **Among a million names, the mean of a name's token states finds the right name at the
+  first hit 85% of the time** (the last token's state: 41%), within ten 95%, and with an
+  index pooled over four models 96%.
+- **It carries to names of another kind** in a space fitted on Wikipedia titles alone:
+  organisations 92% among 100,000 (45% before), journals 83% (54%).
+- **The last token adds nothing for titles** and takes away for organisations (0.887 with it,
+  0.923 without). For journals it helps a little (0.857 against 0.830): the one case where
+  the mix is better.
+- The curve for the million was again predicted from the curve to 100,000 (0.84 predicted,
+  0.851 measured).
+
+What this is and is not. It is the same piece of text read by two models and matched through
+their internal states. It shows the states are alike enough across models to pick one name
+out of a million. It does not show that a state can be found by its meaning: a name's other
+names, a description of it, a question about it. That is the next thing to test, and the
+Wikipedia copy has the data for it in its redirects (other titles that lead to an article).
