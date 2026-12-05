@@ -63,7 +63,8 @@ GROUPS = s8.GROUPS
 LAYERS = ex.TEMPLATES.with_name("meaning_layers.json")
 PREDICTIONS = ex.ROOT / "docs" / "predictions" / "stage9.md"
 BARS = ex.ROOT / "docs" / "predictions" / "stage9.json"
-ACROSS = (("article", "last"), ("aka", "last"), ("bare", "mean"))   # the keys carried between models
+ACROSS = (("article", "last"), ("aka", "last"), ("bare", "mean"))   # the keys carried between models in the look
+READ = (("article", "last"), ("bare", "mean"))                      # the keys read among the million (D33)
 K = s6.K
 
 
@@ -610,11 +611,11 @@ def cmd_index():
     embedder's vectors for both lists and what the first model writes for the
     fresh other titles. Nothing is compared here."""
     at = chosen_layers()
-    hubs = {(p, k): hub_mod.load(hub_path(p, k)) for p, k in ACROSS}
+    hubs = {(p, k): hub_mod.load(hub_path(p, k)) for p, k in READ}
     lists = {"test": s6.names_of("test"), "fresh": [r["alias"] for r in fresh()]}
     (WORK / "space").mkdir(parents=True, exist_ok=True)
     for m in ex.MODELS:
-        todo = [(p, k, which) for p, k in ACROSS for which in lists if not space_path(which, p, k, m).exists()]
+        todo = [(p, k, which) for p, k in READ for which in lists if not space_path(which, p, k, m).exists()]
         need_says = m == ex.MODELS[0] and not says_path(m, "fresh").exists()
         if not todo and not need_says:
             continue
@@ -652,9 +653,10 @@ def scored(query: torch.Tensor, index: torch.Tensor, own: torch.Tensor, group: n
     return out
 
 
-def variants() -> list[str]:
-    keys = [f"{p}|{k}" for p, k in ACROSS]
-    return keys + ["article|last+aka|last"]
+def variants(split: str) -> list[str]:
+    if split == "test":
+        return [f"{p}|{k}" for p, k in READ]
+    return [f"{p}|{k}" for p, k in ACROSS] + ["article|last+aka|last"]
 
 
 def evaluate_across(name: str, split: str):
@@ -718,7 +720,7 @@ def evaluate_across(name: str, split: str):
                 "looked_up_by_letters": got}
 
     results = {}
-    for variant in variants():
+    for variant in variants(split):
         results[variant] = kept(part_dir / f"{variant.replace('|', '-').replace('+', '_and_')}.json", lambda: one(variant))
         s0.log(split, variant, ": done")
     extra = {"letters_alone": kept(part_dir / "letters.json", letters)}
@@ -789,6 +791,17 @@ def summary(res: dict) -> dict:
         out[f"other_name|{v}|first_model_within|minus_says"] = (
             res["variants"][v]["within"][first]["other_name"][0] - out["says|other_name|first"])
         out[f"same|{v}|within|minus_bare"] = out[f"{v}|within|same|first"] - out["bare|mean|within|same|first"]
+        out[f"shares_word|{v}|within|minus_bare"] = out[f"{v}|within|shares_word|first"] - out["bare|mean|within|shares_word|first"]
+        # what passing between models costs: another name, and the same name in other dress
+        kept = {g: out[f"{v}|across|{g}|first"] / max(out[f"{v}|within|{g}|first"], 1e-9) for g in ("other_name", "same")}
+        out[f"other_name|{v}|across_over_within"] = kept["other_name"]
+        out[f"same|{v}|across_over_within"] = kept["same"]
+        out[f"{v}|across_over_within|other_name_minus_same"] = kept["other_name"] - kept["same"]
+        out[f"other_name|{v}|joined_minus_within"] = o(v, "joined") - o(v, "within")
+        each = {m: b["other_name"][0] for m, b in res["variants"][v]["within"].items()}
+        bare = {m: b["other_name"][0] for m, b in res["variants"]["bare|mean"]["within"].items()}
+        out[f"{v}|within|other_name|first|lowest_model"] = min(each.values())
+        out[f"other_name|{v}|within|minus_bare|lowest_model"] = min(each[m] - bare[m] for m in each)
     if "article|last+aka|last" in res["variants"]:
         best_one = max(o("article|last", "within"), o("aka|last", "within"))
         out["other_name|both_minus_best_one|within"] = o("article|last+aka|last", "within") - best_one
@@ -825,7 +838,8 @@ def cmd_judge(name: str):
     for variant, block in res["variants"].items():
         print(f"  {variant:28s}" + "  ".join(f"{ex.SHORT[m]} {b['other_name'][0]:.3f}" for m, b in block["within"].items()))
     print()
-    for key in sorted(k for k in got if k.startswith(("other_name|", "same|")) or "control" in k or "lowest_pair" in k):
+    for key in sorted(k for k in got if k.startswith(("other_name|", "same|", "shares_word|")) or "control" in k
+                      or "lowest" in k or "across_over_within" in k):
         print(f"  {key:62s} {got[key]:8.4f}")
     if res["split"] != "test":
         return

@@ -1368,3 +1368,124 @@ holds, not a tool.
 
 Next, as D30 laid down: the same scan in the other four models (without `is`), then one
 shared space for the asked key and lookup across models.
+
+## D32. Stage 9's look in all five models, and across them: it repeats, and it crosses models (2026-12-05)
+
+The scan of D30 in the other four models, then each model's best layer, one shared space
+for each key, and the validation names looked up across models. All of it on the 100,000
+validation titles and their 20,000 other titles; nothing registered was read.
+
+**Departures from D31's plan**, all made to spare a hot machine that other work shares (the
+scan ran at a third of its speed for hours, waiting on the chip):
+
+- `word` was not run in the other four models. It was the weakest of the three asked keys
+  that worked in the first, and one look at it is all there is.
+- The second way of comparing (every direction scaled) was not repeated; it changed nothing
+  in the first model.
+- The long `article` prompt has a new reader. Its first 60 tokens are the same for every
+  name; they are run once and each name runs only its own tokens after them. Checked against
+  the old reader on 900 names at every layer: the same states to rounding (cosine 0.999 or
+  better; 0.996 or better once the mean is taken off). It is about three times quicker.
+
+**A fact found on the way, about stages 6 to 8.** Their reader left out the blocks above the
+wanted layer. The library then applies the model's final normalisation to the state it
+hands back, so those keys are the layer's state after that normalisation, not the layer's
+own state (the two have a cosine of 0.54). Index, queries and fitting names were all read
+the same way, so nothing was compared across the two and no figure changes; but "the state
+at layer 14" in those stages means that. Stage 9's reader takes the normalisation off.
+
+**Inside each model** (`look1`, `look2`): another name, first hit among 100,000 (within ten).
+Each key at its best layer for these names.
+
+| model | bare name, best | `aka` | `article` | `article`'s layer |
+|---|---|---|---|---|
+| Qwen2.5-1.5B | 0.060 | 0.130 | 0.140 (0.251) | 24 of 28 |
+| Llama-3.2-3B | 0.066 | 0.194 | 0.225 (0.345) | 28 of 28 |
+| Granite-3.1-2B | 0.050 | 0.145 | 0.185 (0.303) | 38 of 40 |
+| SmolLM2-1.7B | 0.031 | 0.113 | 0.156 (0.272) | 22 of 24 |
+| Falcon3-3B | 0.033 | 0.088 | 0.119 (0.216) | 22 of 22 |
+
+The embedder finds 0.086 and letters alone 0.020. So in every one of the five the asked
+state finds another name two to five times as often as the best bare key, `article` beats
+`aka`, and `article` beats the embedder built for the job. In every model the asked keys do
+nothing in the lower half of the network and are best at the last layer or within two of
+it. Granite climbs in two steps (at layers 20 and 34), the others in one.
+
+**Across models** (`across1`, at 7b7cabb). Each model's best layer kept
+(`platos_key/inputs/meaning_layers.json`); the 30,000 fit titles read through each prompt at
+that layer; one shared space of 512 for each key, fitted on those titles alone, as in stages
+6 to 8. No pair of names goes into any fit. First hit right; medians over the five models
+or the twenty ordered pairs.
+
+| | same but for case, accents | shares a word | looks alike | **another name** (within ten) |
+|---|---|---|---|---|
+| letters alone | 0.998 | 0.763 | 0.734 | 0.020 (0.068) |
+| embedder | 0.985 | 0.870 | 0.635 | 0.086 (0.174) |
+| bare name, within one model | 0.928 | 0.556 | 0.576 | 0.044 (0.104) |
+| bare name, across models | 0.633 | 0.313 | 0.443 | 0.028 (0.071) |
+| `aka`, within one model | 0.845 | 0.560 | 0.434 | 0.128 (0.223) |
+| `aka`, across models | 0.576 | 0.394 | 0.286 | 0.098 (0.197) |
+| `article`, within one model | 0.885 | 0.639 | 0.488 | **0.154 (0.264)** |
+| `article`, across models | 0.654 | 0.471 | 0.353 | **0.133 (0.243)** |
+| `article`, index pooled over the other four | 0.814 | 0.581 | 0.444 | 0.160 (0.280) |
+| `article`, all five joined on both sides | 0.941 | 0.689 | 0.585 | **0.192 (0.315)** |
+| `article` and `aka` joined, within one model | 0.896 | 0.633 | 0.483 | 0.145 (0.253) |
+
+Controls 0.0001. The twenty pairs for `article` run from 0.102 to 0.175.
+
+- **The asked state crosses models.** Another model's state finds another name 13.3% of the
+  time, against 15.4% inside one model. That is above the embedder (8.6%) and nearly five
+  times the bare key across models (2.8%).
+- **Meaning crosses better than wording.** Going across models keeps 86% of the asked key's
+  finds of another name, and 74% of its finds of the same name in other dress. For the bare
+  key it keeps 64% and 68%.
+- **Five models' readings joined find more than any one**: 19.2%, and 31.5% within ten.
+- **Joining the two askings gains nothing** over `article` alone (0.145 against 0.154).
+- The shared space of 512 costs the asked key almost nothing: inside each model 0.140, 0.209,
+  0.175, 0.154, 0.117 through it, against 0.140, 0.225, 0.185, 0.156, 0.119 at full width.
+
+Another name, first hit, as the index grows (medians):
+
+| names in the index | 1,000 | 3,000 | 10,000 | 30,000 | 100,000 |
+|---|---|---|---|---|---|
+| letters alone | 0.133 | 0.095 | 0.053 | 0.034 | 0.020 |
+| embedder | 0.259 | 0.206 | 0.154 | 0.120 | 0.086 |
+| bare name, within one model | 0.202 | 0.146 | 0.099 | 0.067 | 0.044 |
+| `article`, within one model | 0.379 | 0.310 | 0.245 | 0.199 | 0.154 |
+| `article`, across models | 0.362 | 0.287 | 0.228 | 0.176 | 0.133 |
+
+Each threefold growth of the index takes about a fifth off the asked key and a third off
+the bare key and letters. The asked key falls more slowly than anything else here.
+
+What this does not show. The layers were chosen on these same names, and the names are the
+ones stage 8 looked at. The reading of D33 uses neither.
+
+## D33. Stage 9's reading: the design and the predictions (2026-12-05)
+
+The owner's word (2026-12-05): a registered reading with fresh other titles next.
+
+**Fresh other titles.** Stage 8 drew 20,000 of the 1,228,009 other titles that lead to the
+million test articles, and read them. `stage9 fresh` draws another 20,000 from the 1,208,009
+it did not use: the same rules, seed 9 (`docs/data/stage9/fresh.json`). 3,930 of them name
+their article in different letters. Nothing has been looked up with them.
+
+**What is read.** The million test titles as the index, the fresh other titles as queries,
+in each of the five models:
+
+- the `article` key at the layers of D32, through D32's shared space;
+- the bare name's mean key at the layers of D32, through its shared space, as the baseline;
+- for scale: letters alone, the embedder, and what the first model writes when asked.
+
+`aka` is not read among the million. In the look it was below `article` in all five models
+and added nothing when joined to it, and a million names in five models is hours of a
+machine that other work shares. The layers, the shared spaces and the prompts are fixed in
+the repository before the reading; the test titles and the fresh other titles shaped none
+of them.
+
+**The bars.** The look had 100,000 names in the index and the reading has a million. Each
+figure is carried to a million with the fall its own curve shows over the last threefold
+step (D32's last table), and the bar is set wide around a point somewhat below that,
+because in stage 8 the figures at a million came out a fifth to two fifths under such a
+carry. Predictions and bars: `docs/predictions/stage9.md`, `stage9.json`.
+
+One reading, `read1`. Its result is committed before it is read.
