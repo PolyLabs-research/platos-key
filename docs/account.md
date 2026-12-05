@@ -145,13 +145,26 @@ are found less often (45% among 100,000) than titles (60%) or journal names (54%
 A better key mends most of that (stage 7). Keep the mean of the states of all the name's
 tokens in place of the last token's, and among a million names the right one is the first
 hit 85% of the time, within ten 95%, and with an index pooled over four models 96%.
-Organisations: 92% among 100,000. This is still the same text read by two models; whether a
-state can be found by its meaning, under another name, is not yet tested.
+Organisations: 92% among 100,000.
+
+### 10. That lookup is by wording, not by meaning (stage 8)
+
+Wikipedia has 10.7 million other titles that lead to an article ("NYC" to "New York City").
+Twenty thousand of them were looked up among the million article titles. Where the other
+title is the same but for case and accents, the key finds the article 70% of the time
+across models; where it shares a word, 28%; where it is another name in different letters,
+1%, inside one model as much as across models. Counting three-letter runs, with no model at
+all, beats every model's key wherever the letters are alike.
+
+So what stages 6 and 7 measured is agreement between models about a piece of text. A key
+taken from a bare name at a middle layer records the name's wording, and an index of such
+keys is a search by spelling. Whether a state taken where the model has to say what a name
+refers to can be searched by meaning is the open question.
 
 ## The predictions
 
-Eight stages ended with predictions written and pushed before their test facts were read,
-and one reading each: 54 predictions with 121 numbered bars. Fifty-three held. One failed
+Nine stages ended with predictions written and pushed before their test facts were read,
+and one reading each: 61 predictions with 137 numbered bars. Sixty held. One failed
 (stage 6: organisation names found within ten 64.96% of the time against a floor of 65%); it
 was the only prediction made without any look beforehand.
 
@@ -180,9 +193,10 @@ later stage picked them up (the kind of fact, lookup).
 ## What it might be good for
 
 - **Looking things up inside models.** One compact shared index that any model can be added
-  to, in which a state from one model finds the same subject in another. A hit says what a
-  state is about; it does not say the state can be used, so a hit that matters needs the
-  swap as a second check.
+  to, in which a state from one model finds the same text in another. A hit says the two
+  states came from the same words; it says neither that they mean the same (part 10) nor
+  that the state can be used (part 2), so a hit that matters needs the swap as a second
+  check.
 - **Finding where a model fails.** A fact that comes back with another model's key was lost
   in forming the key. One that does not was lost further up, or was never there. The same
   test compares a model before and after tuning.

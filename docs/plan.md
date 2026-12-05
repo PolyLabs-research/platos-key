@@ -61,8 +61,10 @@ reading), and `docs/account.md` is the plain account of them.
   Done (D22, D23): 41% at the first hit among a million; near-twins are what defeat it.
 - **Stage 7. A richer key.** (D24 to D26.) The mean over a name's tokens in place of the
   last token's state: 85% at the first hit among a million. Done.
-- **After it:** lookup by meaning (a name's other names, from Wikipedia's redirects); states
-  at any position in ordinary text; and OpenAlex's organisations as a third source of facts.
+- **Stage 8. Lookup by another name.** (D27 to D29.) Wikipedia's redirects as queries: where
+  the letters differ, 1% found. The keys of stages 6 and 7 record wording. Done.
+- **After it:** a key taken where the model must say what a name refers to; states at any
+  position in ordinary text; and OpenAlex's organisations as a third source of facts.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next

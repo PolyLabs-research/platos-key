@@ -22,6 +22,8 @@ not. **`docs/account.md` is the plain account of what was found.** In brief:
   hit 91% of the time among 6,315 fresh candidates, 98% with an index pooled over four models.
   Among a million bare Wikipedia titles: 85% at the first hit and 95% within ten, when the
   state kept for a name is the mean over its words (41% with the last word's state alone).
+- That lookup is by wording, not by meaning: another name for the same article is found 1% of
+  the time, and plain letter-matching does better wherever the letters are alike.
 - What a swap carries is a subject's broad properties; a particular fact mostly stays in the
   recipient's own memory. A state can carry a made-up fact into a model that was never
   taught it, and ordinary training puts only some kinds of fact there.

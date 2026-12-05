@@ -1,0 +1,130 @@
+{
+ "mean|across|other_name|first": {
+  "measured": 0.011360668581875163,
+  "bar": [
+   null,
+   0.03
+  ],
+  "holds": true
+ },
+ "mean|within|other_name|first": {
+  "measured": 0.013058239749281797,
+  "bar": [
+   null,
+   0.04
+  ],
+  "holds": true
+ },
+ "last|within|other_name|first": {
+  "measured": 0.010968921389396709,
+  "bar": [
+   null,
+   0.035
+  ],
+  "holds": true
+ },
+ "mean|pooled|other_name|first": {
+  "measured": 0.013319404544267433,
+  "bar": [
+   null,
+   0.035
+  ],
+  "holds": true
+ },
+ "mean|within|other_name|ten": {
+  "measured": 0.04021937842778794,
+  "bar": [
+   null,
+   0.09
+  ],
+  "holds": true
+ },
+ "other_name|mean|within_minus_letters": {
+  "measured": 0.008879603029511622,
+  "bar": [
+   0.0,
+   0.04
+  ],
+  "holds": true
+ },
+ "letters_minus_mean_within|same": {
+  "measured": 0.12862930452397026,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "letters_minus_mean_within|shares_word": {
+  "measured": 0.214209620585102,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "letters_minus_mean_within|looks_alike": {
+  "measured": 0.14413518886679916,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "mean|across|same|first": {
+  "measured": 0.7010465901417962,
+  "bar": [
+   0.6,
+   0.88
+  ],
+  "holds": true
+ },
+ "mean|within|same|first": {
+  "measured": 0.8652937204591492,
+  "bar": [
+   0.78,
+   0.96
+  ],
+  "holds": true
+ },
+ "mean|across|shares_word|first": {
+  "measured": 0.28087355568302874,
+  "bar": [
+   0.2,
+   0.4
+  ],
+  "holds": true
+ },
+ "mean|within|shares_word|first": {
+  "measured": 0.4087519462427272,
+  "bar": [
+   0.33,
+   0.55
+  ],
+  "holds": true
+ },
+ "same|across|mean_minus_last": {
+  "measured": 0.37305874409182993,
+  "bar": [
+   0.2,
+   null
+  ],
+  "holds": true
+ },
+ "mean|control|all|first": {
+  "measured": 5e-05,
+  "bar": [
+   null,
+   0.0005
+  ],
+  "holds": true
+ },
+ "last|control|all|first": {
+  "measured": 5e-05,
+  "bar": [
+   null,
+   0.0005
+  ],
+  "holds": true
+ }
+}

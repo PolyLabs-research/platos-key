@@ -1170,3 +1170,45 @@ Chicken" for "Pontiac Firebird", a cricketer for a list of cricketers. And the m
 given only the bare name, at a middle layer; nothing asked it what the name refers to.
 
 The reading repeats this among the million.
+
+## D29. Stage 8: other titles among the million, read once. All seven predictions hold (2026-12-05)
+
+Predictions and bars committed and pushed at 9eddc5f (09:54:14 UTC); the reading started at
+09:54:16 at that commit, ran once without a crash, was written at 10:19:51, committed unread
+(73b65a2) and then judged. 20,000 other titles of the million test articles, looked up among
+the million article titles. First hit right:
+
+| | same but for case, accents | shares a word | looks alike | another name | all |
+|---|---|---|---|---|---|
+| letters alone, no model | 0.994 | 0.623 | 0.529 | 0.004 | 0.555 |
+| mean key, within one model | 0.865 | 0.409 | 0.385 | 0.013 | 0.399 |
+| mean key, across models | 0.701 | 0.281 | 0.289 | 0.011 | 0.291 |
+| mean key, index pooled over four | 0.819 | 0.336 | 0.370 | 0.013 | 0.348 |
+| last-token key, within one model | 0.667 | 0.253 | 0.237 | 0.011 | 0.269 |
+| last-token key, across models | 0.328 | 0.126 | 0.121 | 0.008 | 0.135 |
+
+| prediction | measured | bar | |
+|---|---|---|---|
+| P1 another name not found: mean across; within; last within; pooled | 0.011; 0.013; 0.011; 0.013 | 0.03; 0.04; 0.035; 0.035 or less | holds |
+| P1 ... within ten, mean key within one model | 0.040 | 0.09 or less | holds |
+| P2 the mean key above letters alone, that group | +0.009 | 0.00 to +0.04 | holds |
+| P3 letters alone above the mean key: same; shares a word; looks alike | +0.129; +0.214; +0.144 | +0.03 or more each | holds |
+| P4 the same name in other dress: across; within | 0.701; 0.865 | 0.60 to 0.88; 0.78 to 0.96 | holds |
+| P5 a shared word: across; within | 0.281; 0.409 | 0.20 to 0.40; 0.33 to 0.55 | holds |
+| P6 mean key above last-token key, same group, across | +0.373 | +0.20 or more | holds |
+| P7 control | 0.0001 | 0.0005 or less | holds |
+
+**Among a million articles, another name for one finds it 1% of the time**, within a single
+model as much as across models, and letters alone find it 0.4% of the time. Where the
+letters are alike, counting three-letter runs beats every model's key by 13 to 21 points.
+
+This bounds what stages 6 and 7 showed. A key taken from a bare name at a middle layer is a
+record of the name's wording that two models happen to share. Finding the same text in
+another model is not finding the same thing. An index built this way is a search by
+spelling, done less well than spelling does it.
+
+It does not settle whether a model's states can be searched by meaning. Nothing here asked
+the model what a name refers to: it read the name and stopped. Stages 0 to 4 took the key
+inside a sentence that asks for a fact about the subject, and there a swap did carry the
+subject's properties. The state worth trying next is one taken where the model is about to
+say what the thing is.
