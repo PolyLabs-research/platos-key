@@ -1,0 +1,7 @@
+{
+ "bare": "{name}",
+ "aka": "{name}, also known as",
+ "is": "{name} is",
+ "word": "This phrase: \"{name}\" means in one word: \"",
+ "article": "Wikipedia article for \"Big Apple\": \"New York City\"\nWikipedia article for \"USSR\": \"Soviet Union\"\nWikipedia article for \"Mount Everest\": \"Mount Everest\"\nWikipedia article for \"Ascorbic acid\": \"Vitamin C\"\nWikipedia article for \"{name}\": \""
+}

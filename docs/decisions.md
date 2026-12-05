@@ -1212,3 +1212,72 @@ the model what a name refers to: it read the name and stopped. Stages 0 to 4 too
 inside a sentence that asks for a fact about the subject, and there a swap did carry the
 subject's properties. The state worth trying next is one taken where the model is about to
 say what the thing is.
+
+## D30. Stage 9, a key taken where the model must say what a name refers to: the design, and my guesses (2026-12-05)
+
+Stage 8 left one question standing. A key taken from a bare name records its wording, but
+nothing there asked the model what the name refers to. The owner's word after stage 7 was to
+continue, and D29 named this as the next thing to try. It is a look: validation names only,
+on this machine, nothing registered read. Whatever it shows, a claim would still need
+predictions and one reading of names not used here.
+
+**One change.** The lists, the groups and the scoring are stage 8's. What changes is where
+the state is taken. The name is put in a short prompt and the state is taken at the prompt's
+last token, where the model is about to answer, at every other layer.
+
+| prompt | the text ({name} is the title or the other title) | what it asks for |
+|---|---|---|
+| `bare` | `{name}` | nothing (stage 8, now at every depth; last token and mean over the name) |
+| `is` | `{name} is` | whatever the model would say of it |
+| `aka` | `{name}, also known as` | another name |
+| `word` | `This phrase: "{name}" means in one word: "` | its meaning in a word (a known recipe for text vectors from such models) |
+| `article` | four worked lines of the form `Wikipedia article for "Big Apple": "New York City"`, then `Wikipedia article for "{name}": "` | the article's own title |
+
+The four worked lines of `article` are Big Apple, USSR, Mount Everest (which leads to itself,
+so that a title is shown to lead to itself) and Ascorbic acid. None of those eight names is
+in any list here. Under every model's tokenizer each prompt ends in the same token for every
+name (checked on 6,000 names), so the state is always taken at the same word.
+
+**Inside one model first.** The other title and the article's title are read by the same
+model and compared with no rotation: the index's mean is taken off both and the cosine
+ranks the 100,000 validation titles. If a name cannot be found by meaning inside one model
+it cannot be found across models. Qwen2.5-1.5B first, as the quickest. The 20,000 other
+titles of the validation list are the queries; the 3,988 of them that name their article in
+different letters are the test.
+
+**For scale**, beside the model's states:
+
+- letters alone (stage 8: 2.0% for another name among these 100,000);
+- **the model's own words**: with the `article` prompt the model is left to write, and what
+  it writes is looked up by letters. This is what the model can SAY the name refers to;
+- **an embedder**: BAAI/bge-base-en-v1.5, a model of 110 million parameters trained to put
+  texts of one meaning together, used as its makers say. It is the mark of what a tool built
+  for the job does with these names. The group is harsh (a band member for the band, a song
+  for its album, a code for a star), so even it will miss most.
+
+A second way of comparing is computed beside the first: every direction divided by its
+spread over the index before the cosine. The plain cosine is the one I will go by.
+
+**A trial of the code** on forty hand-written names (none from the lists) showed the batched
+states equal to the unbatched ones (cosine 0.9999 or better) and the prompt understood:
+asked for the article of "NYC" the model writes "New York City", of "Felis catus", "Cat", of
+"Deutschland", "Germany".
+
+**My guesses, written before the scan is run** (another name, first hit among 100,000,
+inside Qwen):
+
+1. The bare name at any depth, last token or mean: under 6%. Depth alone does not help (it
+   was 3.8% at layer 14).
+2. The best asked prompt at its best depth: 8% to 15%, at least twice the bare key. I expect
+   `article` to be the best of the four.
+3. That best depth is in the upper half of the network (layer 14 or above), later than
+   where lookup by wording works best.
+4. The asked keys do worse than the bare mean key (92%) where the two names differ only in
+   case and accents: asking blurs the wording.
+5. The model writes the article's title for 5% to 12% of the other names, and hands a title
+   back when given one at least 90% of the time.
+6. The embedder finds 15% to 30%.
+
+If guess 2 holds, the next step is the same key in all five models with a rotation between
+them. If no asked key passes 6%, a plain state does not carry a findable meaning in these
+places, and what is left to try is a map fitted on pairs of names.

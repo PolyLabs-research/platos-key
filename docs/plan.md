@@ -63,8 +63,11 @@ reading), and `docs/account.md` is the plain account of them.
   last token's state: 85% at the first hit among a million. Done.
 - **Stage 8. Lookup by another name.** (D27 to D29.) Wikipedia's redirects as queries: where
   the letters differ, 1% found. The keys of stages 6 and 7 record wording. Done.
-- **After it:** a key taken where the model must say what a name refers to; states at any
-  position in ordinary text; and OpenAlex's organisations as a third source of facts.
+- **Stage 9. A key taken where the model must say what a name refers to.** (D30.) The name
+  inside a short prompt that asks what it is, the state taken at the prompt's last token,
+  inside one model first. A look on the validation names.
+- **After it:** states at any position in ordinary text; and OpenAlex's organisations as a
+  third source of facts.
 
 A question raised on the way (2026-12-02): could this become a search engine for the
 internals of models? Stage 1's lookup is the first look at it; stages 2 and 3 are its next
