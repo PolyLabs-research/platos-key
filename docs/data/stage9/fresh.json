@@ -1,0 +1,16 @@
+{
+ "source": "Kiwix wikipedia_en_all_maxi_2026-08.zim",
+ "seed": 9,
+ "redirects": 10749808,
+ "test_articles_found": 1000000,
+ "other_titles_not_used_by_stage_8": 1208009,
+ "left_out_as_used_by_stage_8": 20000,
+ "kept": 20000,
+ "groups": {
+  "same": 2973,
+  "shares_word": 12111,
+  "looks_alike": 986,
+  "other_name": 3930
+ },
+ "sha256": "c6dc0cfb9aab0e2033fb3b04987fc7ce6afddc3c1d3279688e432746ea6abf3b"
+}

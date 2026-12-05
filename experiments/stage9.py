@@ -1,28 +1,33 @@
-"""Stage 9: a key taken where the model must say what a name refers to (a look).
+"""Stage 9: a key taken where the model must say what a name refers to.
 
+The look, inside one model at a time:
     python -m experiments.stage9 scan [MODEL]   states for the validation titles and their other titles: every prompt, every other layer
     python -m experiments.stage9 says [MODEL]   what the model writes when asked for the article
     python -m experiments.stage9 embedder       a small model built to match texts by meaning, for scale
-    python -m experiments.stage9 look NAME [MODEL]   the lookup tables, inside each model
+    python -m experiments.stage9 look NAME [MODEL]
     python -m experiments.stage9 show NAME
+Across models:
     python -m experiments.stage9 layers NAME    keep each model's best layer for each key, from a look
-    python -m experiments.stage9 fit            the 30,000 fit titles at those layers, and a shared space for each key
-    python -m experiments.stage9 across NAME    lookup across models through the shared spaces
-    python -m experiments.stage9 show-across NAME
+    python -m experiments.stage9 fit            the 30,000 fit titles at those layers, a shared space for each key
+    python -m experiments.stage9 look-across NAME   the validation names through the shared spaces
+The reading:
+    python -m experiments.stage9 fresh          other titles of the million test articles that stage 8 did not read
+    python -m experiments.stage9 index          the million and the fresh other titles, in the shared spaces
+    python -m experiments.stage9 read NAME      once
+    python -m experiments.stage9 judge NAME     (also prints a look-across)
 
 Stage 8 found that a key taken from a bare name records the name's wording:
 another name in different letters finds its article 1% of the time among a
 million. But nothing there asked the model what the name refers to. Here the
 name is put inside a short prompt that does ask, and the state is taken at the
-prompt's LAST token, where the model is about to answer, at every other layer.
+prompt's LAST token, where the model is about to answer.
 
-Everything is inside ONE model: the other title and the article's title are
-read by the same model and compared with no rotation. If a state cannot be
-found by meaning inside one model, it cannot be found across models.
+The look is inside ONE model: the other title and the article's title are read
+by the same model and compared with no rotation. Then each model's best layer
+is kept, one shared space is fitted for each key on titles alone, and names
+are looked up across models, as in stages 6 to 8.
 
-The lists are stage 8's: the 100,000 validation titles as the index and the
-20,000 other titles that lead to them as the queries. Beside the model's
-states, for scale:
+Beside the model's states, for scale:
 
   letters alone      each name as a bag of three-letter runs (stage 8)
   the model's words  the model is asked for the article and what it WRITES is looked up by letters
@@ -30,6 +35,7 @@ states, for scale:
 """
 from __future__ import annotations
 
+import copy
 import json
 import sys
 
@@ -55,14 +61,17 @@ SEED = 9
 LISTS = ("val", "alias")
 GROUPS = s8.GROUPS
 LAYERS = ex.TEMPLATES.with_name("meaning_layers.json")
-ACROSS = (("article", "last"), ("aka", "last"), ("word", "last"), ("bare", "mean"))   # the keys carried between models
+PREDICTIONS = ex.ROOT / "docs" / "predictions" / "stage9.md"
+BARS = ex.ROOT / "docs" / "predictions" / "stage9.json"
+ACROSS = (("article", "last"), ("aka", "last"), ("bare", "mean"))   # the keys carried between models
 K = s6.K
 
 
 def prompts_for(model: str) -> list[str]:
     """Every prompt in the first model. `is` did nothing there (D31) and is
-    left out of the others."""
-    return [p for p in PROMPTS if model == ex.MODELS[0] or p != "is"]
+    left out of the others; so is `word`, the weakest of the three that
+    worked, to spare a hot machine that other work shares (D32)."""
+    return [p for p in PROMPTS if model == ex.MODELS[0] or p not in ("is", "word")]
 
 
 def keys_of() -> list[tuple[str, str]]:
@@ -85,30 +94,94 @@ def scan_path(model: str, prompt: str, kind: str, lst: str):
 
 # ---- the states ----------------------------------------------------------------------
 
+def shared_start(lm, prompt: str) -> list[int] | None:
+    """The tokens every row of a long prompt begins with (all of it before the
+    name's opening quote), or None for a short prompt."""
+    head = PROMPTS[prompt].split("{name}")[0].rstrip('"').rstrip()
+    tokens = s6.token_rows(lm, [head])[0] if head else []
+    return tokens if len(tokens) >= 20 else None
+
+
+class Reading:
+    """While it lives, the model stops at the deepest layer asked for and its
+    final normalisation is left off, so that the last state it returns is that
+    layer's own state, as a full run would give it."""
+
+    def __init__(self, lm, layers: list[int], whole: bool):
+        self.inner, self.top, self.whole = lm.model.model, max(layers), whole
+
+    def __enter__(self):
+        self.layers, self.norm = self.inner.layers, self.inner.norm
+        if not self.whole:
+            self.inner.layers, self.inner.norm = self.layers[: self.top], torch.nn.Identity()
+
+    def __exit__(self, *exc):
+        self.inner.layers, self.inner.norm = self.layers, self.norm
+
+
 @torch.no_grad()
-def states(lm, rows: list[list[int]], layers: list[int], out_last: np.ndarray, out_mean: np.ndarray | None) -> None:
+def states(lm, rows: list[list[int]], layers: list[int], out_last=None, out_mean=None, start: list[int] | None = None,
+           whole: bool = True, each=None, mean: bool = False) -> None:
     """The state at each row's last token at every layer asked for, written
-    into ``out_last`` (n, layers, width). With ``out_mean``, the mean over the
-    row's tokens too, the lead token left out."""
-    order = np.argsort([len(r) for r in rows], kind="stable")
-    lo = 0
-    while lo < len(rows):
-        longest = len(rows[order[min(lo + 1023, len(rows) - 1)]])
-        size = max(16, min(1024, TOKENS // longest))
-        idx = order[lo: lo + size]
-        lo += size
-        ids, mask, shift = lm.batch([rows[i] for i in idx])
-        hs = lm.model.model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
-        out_last[idx] = torch.stack([hs[l][:, -1] for l in layers], dim=1).float().cpu().numpy().astype(np.float16)
-        if out_mean is not None:
-            inside = mask.clone()
-            inside[torch.arange(len(idx), device=lm.device), torch.from_numpy(shift).to(lm.device)] = 0
-            weight = inside[..., None].float()
-            count = weight.sum(1).clamp_min(1.0)
-            out_mean[idx] = torch.stack([(hs[l].float() * weight).sum(1) / count for l in layers],
-                                        dim=1).cpu().numpy().astype(np.float16)
-        del hs
-        lm._done()
+    into ``out_last`` (n, layers, width). With ``out_mean`` (or ``mean``), the
+    mean over the row's tokens too, the lead token left out. With ``each``
+    nothing is written: ``each(indices, last, mean or None)`` is called for
+    every batch, the states as (b, layers, width).
+
+    ``start``: tokens that begin most rows. They are run once and the rows that
+    begin with them run only their own tokens after it, in batches of one
+    length (so no padding). The states are the same to rounding (D32).
+    ``whole=False`` leaves out the blocks above the deepest layer asked for."""
+    mean = mean or out_mean is not None
+
+    def keep(idx, last, avg):
+        if each is not None:
+            each(idx, last, avg)
+            return
+        out_last[idx] = last.cpu().numpy().astype(np.float16)
+        if avg is not None:
+            out_mean[idx] = avg.cpu().numpy().astype(np.float16)
+
+    n_start = len(start) if start else 0
+    apart = [i for i, r in enumerate(rows) if n_start and len(r) > n_start and r[:n_start] == start]
+    if apart and mean:
+        raise ValueError("the mean over a row is not taken for rows with a shared start")
+    padded = sorted(set(range(len(rows))) - set(apart), key=lambda i: len(rows[i]))
+    with Reading(lm, layers, whole):
+        lo = 0
+        while lo < len(padded):
+            longest = len(rows[padded[min(lo + 1023, len(padded) - 1)]])
+            size = max(16, min(1024, TOKENS // longest))
+            idx = np.array(padded[lo: lo + size])
+            lo += size
+            ids, mask, shift = lm.batch([rows[i] for i in idx])
+            hs = lm.model.model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
+            avg = None
+            if mean:
+                inside = mask.clone()
+                inside[torch.arange(len(idx), device=lm.device), torch.from_numpy(shift).to(lm.device)] = 0
+                weight = inside[..., None].float()
+                count = weight.sum(1).clamp_min(1.0)
+                avg = torch.stack([(hs[l].float() * weight).sum(1) / count for l in layers], dim=1)
+            keep(idx, torch.stack([hs[l][:, -1] for l in layers], dim=1).float(), avg)
+            del hs
+            lm._done()
+        if apart:
+            base = lm.model.model(input_ids=torch.tensor([start], device=lm.device), use_cache=True).past_key_values
+            by_length: dict[int, list[int]] = {}
+            for i in apart:
+                by_length.setdefault(len(rows[i]) - n_start, []).append(i)
+            for length, members in sorted(by_length.items()):
+                size = max(16, min(512, 2 * TOKENS // (n_start + length)))
+                for lo in range(0, len(members), size):
+                    idx = np.array(members[lo: lo + size])
+                    cache = copy.deepcopy(base)
+                    cache.batch_repeat_interleave(len(idx))
+                    ids = torch.tensor([rows[i][n_start:] for i in idx], device=lm.device)
+                    hs = lm.model.model(input_ids=ids, past_key_values=cache, output_hidden_states=True).hidden_states
+                    keep(idx, torch.stack([hs[l][:, -1] for l in layers], dim=1).float(), None)
+                    del hs, cache
+                    lm._done()
 
 
 def cmd_scan(models: list[str]):
@@ -124,7 +197,7 @@ def cmd_scan(models: list[str]):
             shape = (len(rows), len(layers), lm.width)
             tmp = {k: scan_path(m, p, k, lst).with_suffix(".tmp.npy") for k in (("last", "mean") if p == "bare" else ("last",))}
             out = {k: np.lib.format.open_memmap(path, mode="w+", dtype=np.float16, shape=shape) for k, path in tmp.items()}
-            states(lm, rows, layers, out["last"], out.get("mean"))
+            states(lm, rows, layers, out["last"], out.get("mean"), start=shared_start(lm, p))
             for k, path in tmp.items():
                 out[k].flush()
                 del out[k]
@@ -136,14 +209,14 @@ def cmd_scan(models: list[str]):
 
 # ---- what the model writes ------------------------------------------------------------
 
-def says_path(model: str):
-    return WORK / "says" / f"{ex.SHORT[model]}.json"
+def says_path(model: str, which: str = "val"):
+    return WORK / "says" / (f"{ex.SHORT[model]}.json" if which == "val" else f"{ex.SHORT[model]}-{which}.json")
 
 
 @torch.no_grad()
 def written(lm, ids: torch.Tensor, mask: torch.Tensor) -> np.ndarray:
     """The next NEW_TOKENS tokens, greedy. As ``Lm.plain``, but the next token
-    is worked out for the last position only (the first model was run with
+    is worked out for the last position only (the look in the first model used
     ``Lm.plain``, which gives the same tokens and takes far more memory)."""
     out = np.zeros((ids.shape[0], NEW_TOKENS), dtype=np.int64)
     for step in range(NEW_TOKENS):
@@ -156,29 +229,34 @@ def written(lm, ids: torch.Tensor, mask: torch.Tensor) -> np.ndarray:
     return out
 
 
-def cmd_says(models: list[str]):
-    """Each other title put in the prompt that asks for the article, and the
-    model left to write. What it writes up to the closing quote is kept. The
-    first 2,000 article titles are asked too: a model that cannot give a title
-    back when handed it has not understood the prompt."""
+def write_answers(lm, model: str, which: str, lists: dict) -> None:
+    """Each name put in the prompt that asks for the article, and the model
+    left to write. What it writes up to the closing quote is kept."""
     (WORK / "says").mkdir(parents=True, exist_ok=True)
+    got = {}
+    for lst, texts in lists.items():
+        rows = s6.token_rows(lm, [PROMPTS[ASKS].replace("{name}", t) for t in texts])
+        order = np.argsort([len(r) for r in rows], kind="stable")
+        said = [""] * len(rows)
+        for lo in range(0, len(rows), 256):
+            idx = order[lo: lo + 256]
+            ids, mask, _ = lm.batch([rows[i] for i in idx])
+            for i, text in zip(idx, lm.text(written(lm, ids, mask))):
+                said[i] = text.split('"')[0].split("\n")[0].strip()
+        got[lst] = said
+        s0.log(ex.SHORT[model], which, lst, len(said), "answers written")
+    says_path(model, which).write_text(json.dumps(got, ensure_ascii=False) + "\n")
+
+
+def cmd_says(models: list[str]):
+    """The other titles of the validation list, and its first 2,000 article
+    titles: a model that cannot give a title back when handed it has not
+    understood the prompt."""
     for m in models:
         if says_path(m).exists():
             continue
         lm = s0.load(m)
-        got = {}
-        for lst, texts in (("alias", texts_of("alias")), ("val", texts_of("val")[:2000])):
-            rows = s6.token_rows(lm, [PROMPTS[ASKS].replace("{name}", t) for t in texts])
-            order = np.argsort([len(r) for r in rows], kind="stable")
-            said = [""] * len(rows)
-            for lo in range(0, len(rows), 256):
-                idx = order[lo: lo + 256]
-                ids, mask, _ = lm.batch([rows[i] for i in idx])
-                for i, text in zip(idx, lm.text(written(lm, ids, mask))):
-                    said[i] = text.split('"')[0].split("\n")[0].strip()
-            got[lst] = said
-            s0.log(ex.SHORT[m], lst, len(said), "answers written")
-        says_path(m).write_text(json.dumps(got, ensure_ascii=False) + "\n")
+        write_answers(lm, m, "val", {"alias": texts_of("alias"), "val": texts_of("val")[:2000]})
         lm.close()
 
 
@@ -189,19 +267,20 @@ def embedder_path(lst: str):
 
 
 @torch.no_grad()
-def cmd_embedder():
+def embed(lists: dict) -> None:
     """A model trained to put texts of the same meaning together (110 million
     parameters, a fourteenth of the smallest model here): its vector for each
     name, as its makers say to take it (the first token's state, length 1)."""
     from transformers import AutoModel, AutoTokenizer
+    todo = {lst: texts for lst, texts in lists.items() if not embedder_path(lst).exists()}
+    if not todo:
+        return
     (WORK / "embedder").mkdir(parents=True, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(EMBEDDER)
     model = AutoModel.from_pretrained(EMBEDDER).to("cuda").eval()
-    for lst in LISTS:
-        if embedder_path(lst).exists():
-            continue
-        texts = texts_of(lst)
-        out = np.zeros((len(texts), model.config.hidden_size), dtype=np.float16)
+    for lst, texts in todo.items():
+        part = embedder_path(lst).with_suffix(".part.npy")
+        out = np.lib.format.open_memmap(str(part), mode="w+", dtype=np.float16, shape=(len(texts), model.config.hidden_size))
         order = np.argsort([len(t) for t in texts], kind="stable")
         for lo in range(0, len(texts), 512):
             idx = order[lo: lo + 512]
@@ -209,8 +288,12 @@ def cmd_embedder():
             vec = torch.nn.functional.normalize(model(**enc).last_hidden_state[:, 0].float(), dim=1)
             out[idx] = vec.cpu().numpy().astype(np.float16)
             ex.pace()
-        np.save(embedder_path(lst), out)
+        out.flush()
+        del out
+        part.rename(embedder_path(lst))
         s0.log("embedder", lst, len(texts), "names read")
+    del model
+    torch.cuda.empty_cache()
 
 
 # ---- lookup -------------------------------------------------------------------------------
@@ -351,6 +434,77 @@ def cmd_show(name: str):
         print(f"  control (each other title scored against a random article), the highest anywhere: {worst:.4f}")
 
 
+# ---- fresh other titles, for the reading ---------------------------------------------------
+
+def fresh_path():
+    return WORK / "aliases-fresh.jsonl"
+
+
+def fresh() -> list[dict]:
+    with open(fresh_path(), encoding="utf-8") as f:
+        return [json.loads(line) for line in f]
+
+
+def cmd_fresh():
+    """Other titles that lead to the million test articles, drawn afresh:
+    stage 8's rules, another seed, and none of the 20,000 that stage 8 read."""
+    from libzim.reader import Archive
+    archive = Archive(str(s6.SOURCES / "wikipedia.zim"))
+    titles = s6.names_of("test")
+    rows = {t: i for i, t in enumerate(titles)}
+    lowered = {t.lower() for name in ("val", "test") for t in s6.names_of(name)}
+    used = {r["alias"] for r in s8.aliases("test")}
+    where: dict[int, int] = {}
+    redirects = []
+    for i in range(archive.entry_count):
+        entry = archive.get_entry_by_id(i)
+        if entry.path.startswith("_"):
+            continue
+        if entry.is_redirect:
+            redirects.append(i)
+            continue
+        row = rows.get(entry.title.strip())
+        if row is not None:
+            where[i] = row
+    found, already = [], 0
+    for i in redirects:
+        entry = archive.get_entry_by_id(i)
+        alias = entry.title.strip()
+        if (not 3 <= len(alias) <= 60 or alias == "null" or "(disambiguation)" in alias
+                or alias.startswith(s6.OTHER_NAMESPACES) or "\n" in alias):
+            continue
+        target = entry.get_redirect_entry()
+        for _ in range(3):
+            if not target.is_redirect:
+                break
+            target = target.get_redirect_entry()
+        row = where.get(target._index)
+        if row is None:
+            continue
+        if alias.lower() in lowered and alias.lower() != target.title.strip().lower():
+            continue
+        if alias in used:
+            already += 1
+            continue
+        found.append((alias, row))
+    pick = np.random.default_rng(SEED).permutation(len(found))[:s8.N_ALIASES]
+    WORK.mkdir(parents=True, exist_ok=True)
+    groups = {g: 0 for g in GROUPS}
+    with open(fresh_path(), "w", encoding="utf-8") as f:
+        for j in pick:
+            alias, row = found[j]
+            g = s8.group_of(alias, titles[row])
+            groups[g] += 1
+            f.write(json.dumps({"alias": alias, "row": int(row), "title": titles[row], "group": g}, ensure_ascii=False) + "\n")
+    record = {"source": "Kiwix wikipedia_en_all_maxi_2026-08.zim", "seed": SEED, "redirects": len(redirects),
+              "test_articles_found": len(where), "other_titles_not_used_by_stage_8": len(found),
+              "left_out_as_used_by_stage_8": already, "kept": int(len(pick)), "groups": groups,
+              "sha256": s6.checksum(fresh_path())}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "fresh.json").write_text(json.dumps(record, indent=1) + "\n")
+    print(record)
+
+
 # ---- across models ------------------------------------------------------------------------
 
 def chosen_layers() -> dict:
@@ -376,24 +530,42 @@ def hub_path(prompt: str, kind: str):
     return WORK / f"hub-{prompt}-{kind}.pt"
 
 
+def space_path(which: str, prompt: str, kind: str, model: str):
+    """A list's keys in the shared space. ``which``: val and alias (the look),
+    test and fresh (the reading)."""
+    return WORK / "space" / f"{which}-{prompt}-{kind}-{ex.SHORT[model]}.npy"
+
+
+def read_key(lm, texts: list[str], prompt: str, kind: str, layer: int, each) -> None:
+    """Every text through the prompt; ``each(indices, states (b, width))`` gets
+    the key at ``layer``. The blocks above it are left out."""
+    rows = s6.token_rows(lm, [PROMPTS[prompt].replace("{name}", t) for t in texts])
+    states(lm, rows, [layer], start=shared_start(lm, prompt), whole=False, mean=kind == "mean",
+           each=lambda idx, last, avg: each(idx, (avg if kind == "mean" else last)[:, 0]))
+
+
 def cmd_fit():
     """The 30,000 fit titles through each prompt, the state at the chosen
     layer, then one shared space for each key. Titles only: no pair of names
-    goes into the fit."""
+    goes into the fit. Then the look's two lists put into each space, from the
+    states the scan kept."""
     at = chosen_layers()
     fit = s6.names_of("fit")
     (WORK / "fit").mkdir(parents=True, exist_ok=True)
+    (WORK / "space").mkdir(parents=True, exist_ok=True)
     for m in ex.MODELS:
         todo = [(p, k) for p, k in ACROSS if not fit_path(m, p, k).exists()]
         if not todo:
             continue
         lm = s0.load(m)
         for p, k in todo:
-            rows = s6.token_rows(lm, [PROMPTS[p].replace("{name}", t) for t in fit])
-            last = np.zeros((len(rows), 1, lm.width), dtype=np.float16)
-            mean = np.zeros_like(last) if k == "mean" else None
-            states(lm, rows, [at[f"{p}|{k}"][m]], last, mean)
-            np.save(fit_path(m, p, k), (last if mean is None else mean)[:, 0])
+            got = np.zeros((len(fit), lm.width), dtype=np.float16)
+
+            def keep(idx, z, got=got):
+                got[idx] = z.cpu().numpy().astype(np.float16)
+
+            read_key(lm, fit, p, k, at[f"{p}|{k}"][m], keep)
+            np.save(fit_path(m, p, k), got)
             s0.log(ex.SHORT[m], p, k, "fit titles read at layer", at[f"{p}|{k}"][m])
         lm.close()
     report = {}
@@ -411,83 +583,258 @@ def cmd_fit():
         hub = hub_mod.load(hub_path(p, k), device="cpu")
         report[key] = {"rounds": hub.iterations, "last_move": hub.change}
         s0.log("shared space for", key, report[key])
+        hub = hub_mod.load(hub_path(p, k))
+        for m in ex.MODELS:
+            for which in LISTS:
+                if space_path(which, p, k, m).exists():
+                    continue
+                arr = np.load(scan_path(m, p, k, which), mmap_mode="r")
+                j = depths(arr.shape[1] * STRIDE).index(at[key][m])
+                z = torch.from_numpy(np.ascontiguousarray(arr[:, j])).cuda().float()
+                np.save(space_path(which, p, k, m), hub.into((m, key), z).float().cpu().numpy().astype(np.float16))
+                del z
+            ex.pace()
+        del hub
+        torch.cuda.empty_cache()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "fit.json").write_text(json.dumps({"layers": at, "k": K, "fitting_names": len(fit), "spaces": report,
                                               "manifest": ex.manifest()}, indent=1) + "\n")
 
 
-def evaluate_across(name: str):
+def cmd_index():
+    """For the reading: the million test titles and the fresh other titles,
+    each model's keys at the chosen layers, kept in the shared spaces. Also the
+    embedder's vectors for both lists and what the first model writes for the
+    fresh other titles. Nothing is compared here."""
+    at = chosen_layers()
+    hubs = {(p, k): hub_mod.load(hub_path(p, k)) for p, k in ACROSS}
+    lists = {"test": s6.names_of("test"), "fresh": [r["alias"] for r in fresh()]}
+    (WORK / "space").mkdir(parents=True, exist_ok=True)
+    for m in ex.MODELS:
+        todo = [(p, k, which) for p, k in ACROSS for which in lists if not space_path(which, p, k, m).exists()]
+        need_says = m == ex.MODELS[0] and not says_path(m, "fresh").exists()
+        if not todo and not need_says:
+            continue
+        lm = s0.load(m)
+        for p, k, which in todo:
+            key, texts = f"{p}|{k}", lists[which]
+            part = space_path(which, p, k, m).with_suffix(".part.npy")
+            out = np.lib.format.open_memmap(str(part), mode="w+", dtype=np.float16, shape=(len(texts), K))
+
+            def keep(idx, z, out=out, key=key):
+                out[idx] = hubs[(p, k)].into((m, key), z).float().cpu().numpy().astype(np.float16)
+
+            read_key(lm, texts, p, k, at[key][m], keep)
+            out.flush()
+            del out
+            part.rename(space_path(which, p, k, m))
+            s0.log(ex.SHORT[m], key, which, len(texts), "names read at layer", at[key][m], f"{ex.temperature():.0f} C")
+        if need_says:
+            write_answers(lm, m, "fresh", {"alias": lists["fresh"], "val": lists["test"][:2000]})
+        lm.close()
+    embed({"test": lists["test"], "fresh": lists["fresh"]})
+
+
+def joined(load, keys: list[str]) -> torch.Tensor:
+    return s6.unit(torch.cat([s6.unit(torch.from_numpy(load(key)).cuda()) for key in keys], dim=1))
+
+
+def scored(query: torch.Tensor, index: torch.Tensor, own: torch.Tensor, group: np.ndarray) -> dict:
+    """First hit and within ten by group, and the first-hit rate against the
+    first n rows of the index for every n (its rows are in a random order)."""
+    sizes = [n for n in s6.SIZES if n <= index.shape[0]]
+    ranks, _ = s6.ranks_by_size(query, index, own, sizes)
+    out = s8.by_group(ranks[-1], group)
+    out["by_size"] = {str(n): {g: float((ranks[i][group == g] == 0).mean()) for g in GROUPS} for i, n in enumerate(sizes)}
+    return out
+
+
+def variants() -> list[str]:
+    keys = [f"{p}|{k}" for p, k in ACROSS]
+    return keys + ["article|last+aka|last"]
+
+
+def evaluate_across(name: str, split: str):
+    import itertools
     commit = ex.manifest()
     if commit["dirty"]:
         sys.exit("refusing: commit first (a result carries the commit it ran at)")
-    import itertools
+    if split == "test":
+        guard(name)
+    index_list, query_list = ("val", "alias") if split == "val" else ("test", "fresh")
     part_dir = WORK / "parts" / f"{name}-{commit['commit'][:10]}"
     part_dir.mkdir(parents=True, exist_ok=True)
-    at = chosen_layers()
-    rows = s8.aliases("val")
+    rows = s8.aliases("val") if split == "val" else fresh()
+    titles = s6.names_of(index_list)
     group = np.array([r["group"] for r in rows])
     own = torch.tensor([r["row"] for r in rows], device="cuda")
     shuffled = own[torch.randperm(len(own), generator=torch.Generator().manual_seed(SEED)).cuda()]
-    results = {}
-    for p, k in ACROSS:
-        key = f"{p}|{k}"
-        path = part_dir / f"{p}-{k}.json"
+
+    def kept(path, make):
         if not path.exists():
-            hub = hub_mod.load(hub_path(p, k))
-            index, query = {}, {}
-            for m in ex.MODELS:
-                for lst, into in (("val", index), ("alias", query)):
-                    arr = np.load(scan_path(m, p, k, lst), mmap_mode="r")
-                    j = depths(arr.shape[1] * STRIDE).index(at[key][m])
-                    z = torch.from_numpy(np.ascontiguousarray(arr[:, j])).cuda().float()
-                    into[m] = s6.unit(hub.into((m, key), z))
-                    del z
-                ex.pace()
-            got = {"across": {}, "within": {}, "pooled": {}}
-            for a, b in itertools.permutations(ex.MODELS, 2):
-                got["across"][f"{a}>{b}"] = s8.by_group(s8.rank_of(query[a], index[b], own), group)
-                ex.pace()
-            for a in ex.MODELS:
-                got["within"][a] = s8.by_group(s8.rank_of(query[a], index[a], own), group)
-                pooled = s6.unit(torch.stack([index[m] for m in ex.MODELS if m != a]).mean(0))
-                got["pooled"][a] = s8.by_group(s8.rank_of(query[a], pooled, own), group)
-                del pooled
-            # every model's reading of a name, joined: the other title read by all five against the titles read by all five
-            every = s8.by_group(s8.rank_of(s6.unit(torch.stack(list(query.values())).mean(0)),
-                                           s6.unit(torch.stack(list(index.values())).mean(0)), own), group)
-            got["all_five_joined"] = every
-            got["control"] = s8.by_group(s8.rank_of(query[ex.MODELS[0]], index[ex.MODELS[1]], shuffled), group)
-            del index, query, hub
-            torch.cuda.empty_cache()
-            path.write_text(json.dumps(got) + "\n")
-        results[key] = json.loads(path.read_text())
-        s0.log(key, ": done")
+            path.write_text(json.dumps(make()) + "\n")
+        return json.loads(path.read_text())
+
+    def one(variant):
+        keys = variant.split("+")
+        load = lambda which, m: joined(lambda key: np.load(space_path(which, *key.split("|"), m)), keys)
+        index = {m: load(index_list, m) for m in ex.MODELS}
+        query = {m: load(query_list, m) for m in ex.MODELS}
+        got = {"across": {}, "within": {}, "pooled": {}}
+        for a, b in itertools.permutations(ex.MODELS, 2):
+            got["across"][f"{a}>{b}"] = scored(query[a], index[b], own, group)
+            ex.pace()
+        for a in ex.MODELS:
+            got["within"][a] = scored(query[a], index[a], own, group)
+            pooled = s6.unit(torch.stack([index[m] for m in ex.MODELS if m != a]).mean(0))
+            got["pooled"][a] = scored(query[a], pooled, own, group)
+            del pooled
+            ex.pace()
+        # every model's reading joined on both sides: the other title read by all five against the titles read by all five
+        got["all_five_joined"] = scored(s6.unit(torch.stack(list(query.values())).mean(0)),
+                                        s6.unit(torch.stack(list(index.values())).mean(0)), own, group)
+        got["control"] = s8.by_group(s8.rank_of(query[ex.MODELS[0]], index[ex.MODELS[1]], shuffled), group)
+        del index, query
+        torch.cuda.empty_cache()
+        return got
+
+    def letters():
+        return scored(s8.letter_bags([r["alias"] for r in rows]), s8.letter_bags(titles), own, group)
+
+    def embedder():
+        return scored(s6.unit(torch.from_numpy(np.load(embedder_path(query_list))).cuda()),
+                      s6.unit(torch.from_numpy(np.load(embedder_path(index_list))).cuda()), own, group)
+
+    def says():
+        m = ex.MODELS[0]
+        said = json.loads(says_path(m, "val" if split == "val" else "fresh").read_text())
+        exact = np.array([s8.plain(x) == s8.plain(r["title"]) for x, r in zip(said["alias"], rows)])
+        got = scored(s8.letter_bags(said["alias"]), s8.letter_bags(titles), own, group)
+        return {"writes_the_title": {**{g: float(exact[group == g].mean()) for g in GROUPS}, "all": float(exact.mean())},
+                "a_title_given_back": float(np.mean([s8.plain(x) == s8.plain(t) for x, t in zip(said["val"], titles)])),
+                "looked_up_by_letters": got}
+
+    results = {}
+    for variant in variants():
+        results[variant] = kept(part_dir / f"{variant.replace('|', '-').replace('+', '_and_')}.json", lambda: one(variant))
+        s0.log(split, variant, ": done")
+    extra = {"letters_alone": kept(part_dir / "letters.json", letters)}
+    torch.cuda.empty_cache()
+    s0.log(split, "letters alone : done")
+    extra["embedder"] = kept(part_dir / "embedder.json", embedder)
+    extra["first_model_says"] = kept(part_dir / "says.json", says)
+    torch.cuda.empty_cache()
     out = OUT / name
     out.mkdir(parents=True, exist_ok=True)
     (out / "result.json").write_text(json.dumps(
-        {"what": "stage 9, a look: other titles of the 100,000 validation titles looked up ACROSS models through a shared space",
-         "registered": False, "names_in_index": len(s6.names_of("val")), "other_titles": len(rows),
-         "groups": {g: int((group == g).sum()) for g in GROUPS}, "layers": at, "k": K, "keys": results,
-         "manifest": ex.manifest()}, indent=1) + "\n")
-    s0.log("written:", out / "result.json")
+        {"what": ("stage 9: fresh other titles of the million test titles, looked up through the shared spaces, read once"
+                  if split == "test" else
+                  "stage 9, a look: other titles of the 100,000 validation titles, looked up through the shared spaces"),
+         "registered": split == "test", "split": split, "names_in_index": len(titles), "other_titles": len(rows),
+         "groups": {g: int((group == g).sum()) for g in GROUPS}, "layers": chosen_layers(), "k": K, "prompts": PROMPTS,
+         "embedder": EMBEDDER, "variants": results, **extra, "manifest": ex.manifest()}, indent=1) + "\n")
+    s0.log("written:", out / "result.json", "- commit it before reading it" if split == "test" else "")
 
 
-def cmd_show_across(name: str):
-    res = json.loads((OUT / name / "result.json").read_text())
+def guard(name: str):
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ex.ROOT, capture_output=True, text=True)
+
+    for path in (PREDICTIONS, BARS):
+        if git("ls-files", "--error-unmatch", str(path.relative_to(ex.ROOT))).returncode != 0:
+            sys.exit(f"refusing: {path.name} is not committed")
+    if (OUT / name).exists():
+        sys.exit(f"refusing: {name} has been read already")
+
+
+def summary(res: dict) -> dict:
+    """Every figure a prediction may name: ``variant|way|group|first`` and
+    ``|ten`` (medians over models or pairs of models), the yardsticks, and a
+    few differences."""
+    out = {}
     cols = GROUPS + ("all",)
-    med = lambda blocks, c, i: float(np.median([b[c][i] for b in blocks]))
-    print(f"{res['other_titles']} other titles among {res['names_in_index']} article titles, through a shared space of {res['k']}")
-    print("first hit right (right within ten); medians over models or pairs of models\n" + f"  {'':40s}" + "".join(f"{c:>19s}" for c in cols))
-    for key, got in res["keys"].items():
-        print(f"{key}   layers {[res['layers'][key][m] for m in ex.MODELS]}")
-        for way, label in (("within", "within one model"), ("across", "across models"), ("pooled", "index pooled over the other four")):
-            blocks = list(got[way].values())
-            print(f"  {label:40s}" + "".join(f"{med(blocks, c, 0):>11.3f} ({med(blocks, c, 1):.3f})" for c in cols))
-        print(f"  {'all five joined, both sides':40s}" + "".join(f"{got['all_five_joined'][c][0]:>11.3f} ({got['all_five_joined'][c][1]:.3f})" for c in cols))
-        lo = min(b["other_name"][0] for b in got["across"].values())
-        hi = max(b["other_name"][0] for b in got["across"].values())
-        print(f"  another name across models: {lo:.3f} to {hi:.3f} over the 20 pairs;  control {got['control']['all'][0]:.4f}")
-        print("  another name within each model: " + "  ".join(f"{ex.SHORT[m]} {b['other_name'][0]:.3f}" for m, b in got["within"].items()))
+    med = lambda blocks, g, i: float(np.median([b[g][i] for b in blocks]))
+    for variant, block in res["variants"].items():
+        for way in ("across", "within", "pooled"):
+            blocks = list(block[way].values())
+            for g in cols:
+                out[f"{variant}|{way}|{g}|first"] = med(blocks, g, 0)
+                out[f"{variant}|{way}|{g}|ten"] = med(blocks, g, 1)
+        out[f"{variant}|across|other_name|first|lowest_pair"] = min(b["other_name"][0] for b in block["across"].values())
+        for g in cols:
+            out[f"{variant}|joined|{g}|first"] = block["all_five_joined"][g][0]
+            out[f"{variant}|joined|{g}|ten"] = block["all_five_joined"][g][1]
+        out[f"{variant}|control|all|first"] = block["control"]["all"][0]
+    for label, key in (("letters", "letters_alone"), ("embedder", "embedder")):
+        for g in cols:
+            out[f"{label}|{g}|first"] = res[key][g][0]
+            out[f"{label}|{g}|ten"] = res[key][g][1]
+    says = res["first_model_says"]
+    out["says|other_name|exact"] = says["writes_the_title"]["other_name"]
+    out["says|other_name|first"] = says["looked_up_by_letters"]["other_name"][0]
+    first = ex.MODELS[0]
+    o = lambda v, way: out[f"{v}|{way}|other_name|first"]
+    for v in ("article|last", "aka|last", "article|last+aka|last"):
+        if v not in res["variants"]:
+            continue
+        for way in ("within", "across", "pooled", "joined"):
+            out[f"other_name|{v}|{way}|over_bare"] = o(v, way) / max(o("bare|mean", way), 1e-9)
+            out[f"other_name|{v}|{way}|minus_embedder"] = o(v, way) - out["embedder|other_name|first"]
+            out[f"other_name|{v}|{way}|minus_letters"] = o(v, way) - out["letters|other_name|first"]
+        out[f"other_name|{v}|first_model_within|minus_says"] = (
+            res["variants"][v]["within"][first]["other_name"][0] - out["says|other_name|first"])
+        out[f"same|{v}|within|minus_bare"] = out[f"{v}|within|same|first"] - out["bare|mean|within|same|first"]
+    if "article|last+aka|last" in res["variants"]:
+        best_one = max(o("article|last", "within"), o("aka|last", "within"))
+        out["other_name|both_minus_best_one|within"] = o("article|last+aka|last", "within") - best_one
+    return out
+
+
+def cmd_judge(name: str):
+    res = json.loads((OUT / name / "result.json").read_text())
+    got = summary(res)
+    cols = GROUPS + ("all",)
+    print(f"{res['split']}: {res['other_titles']} other titles among {res['names_in_index']} article titles; groups {res['groups']}")
+    print("layers:", {key: [at[m] for m in ex.MODELS] for key, at in res["layers"].items()})
+    print("first hit right (right within ten); medians over models or pairs of models\n" + f"  {'':46s}" + "".join(f"{c:>19s}" for c in cols))
+    row = lambda label, key: print(f"  {label:46s}" + "".join(
+        f"{got[key.format(g=c, k='first')]:>11.3f} ({got[key.format(g=c, k='ten')]:.3f})" for c in cols))
+    row("letters alone", "letters|{g}|{k}")
+    row("embedder", "embedder|{g}|{k}")
+    for variant in res["variants"]:
+        for way, label in (("within", "within one model"), ("across", "across models"), ("pooled", "index pooled over four"),
+                           ("joined", "all five joined, both sides")):
+            row(f"{variant}, {label}"[:46], variant + "|" + way + "|{g}|{k}")
+    print(f"\n  the first model writes the title for {got['says|other_name|exact']:.3f} of the other names; "
+          f"its words looked up by letters find {got['says|other_name|first']:.3f}")
+    print("\n  another name, first hit, as the index grows (medians)")
+    sizes = list(next(iter(res["variants"].values()))["all_five_joined"]["by_size"])
+    print(f"  {'':46s}" + "".join(f"{int(n):>10,d}" for n in sizes))
+    curve = lambda blocks: "".join(f"{float(np.median([b['by_size'][n]['other_name'] for b in blocks])):>10.3f}" for n in sizes)
+    print(f"  {'letters alone':46s}" + curve([res["letters_alone"]]))
+    print(f"  {'embedder':46s}" + curve([res["embedder"]]))
+    for variant, block in res["variants"].items():
+        print(f"  {variant + ', within one model':46s}" + curve(list(block["within"].values())))
+        print(f"  {variant + ', across models':46s}" + curve(list(block["across"].values())))
+    print("\n  another name within each model, first hit:")
+    for variant, block in res["variants"].items():
+        print(f"  {variant:28s}" + "  ".join(f"{ex.SHORT[m]} {b['other_name'][0]:.3f}" for m, b in block["within"].items()))
+    print()
+    for key in sorted(k for k in got if k.startswith(("other_name|", "same|")) or "control" in k or "lowest_pair" in k):
+        print(f"  {key:62s} {got[key]:8.4f}")
+    if res["split"] != "test":
+        return
+    bars = json.loads(BARS.read_text())
+    verdicts = {}
+    print()
+    for key, (lo, hi) in bars.items():
+        v = got[key]
+        ok = (lo is None or v >= lo) and (hi is None or v <= hi)
+        verdicts[key] = {"measured": v, "bar": [lo, hi], "holds": bool(ok)}
+        print(f"{key:62s} {v:8.4f}   bar [{lo}, {hi}]   {'HOLDS' if ok else 'FAILS'}")
+    (OUT / name / "judged.json").write_text(json.dumps(verdicts, indent=1) + "\n")
 
 
 if __name__ == "__main__":
@@ -499,18 +846,24 @@ if __name__ == "__main__":
     elif cmd == "says":
         cmd_says(chosen(sys.argv[2:]))
     elif cmd == "embedder":
-        cmd_embedder()
+        embed({lst: texts_of(lst) for lst in LISTS})
     elif cmd == "look":
         evaluate(sys.argv[2], chosen(sys.argv[3:]))
     elif cmd == "show":
         cmd_show(sys.argv[2])
+    elif cmd == "fresh":
+        cmd_fresh()
     elif cmd == "layers":
         cmd_layers(sys.argv[2])
     elif cmd == "fit":
         cmd_fit()
-    elif cmd == "across":
-        evaluate_across(sys.argv[2])
-    elif cmd == "show-across":
-        cmd_show_across(sys.argv[2])
+    elif cmd == "look-across":
+        evaluate_across(sys.argv[2], "val")
+    elif cmd == "index":
+        cmd_index()
+    elif cmd == "read":
+        evaluate_across(sys.argv[2], "test")
+    elif cmd == "judge":
+        cmd_judge(sys.argv[2])
     else:
         sys.exit(__doc__)
