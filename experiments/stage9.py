@@ -121,9 +121,19 @@ class Reading:
         self.inner.layers, self.inner.norm = self.layers, self.norm
 
 
+def padded_batches(rows, padded, max_batch=1024):
+    """Stage 9's original batch boundaries for rows sorted by token length."""
+    lo = 0
+    while lo < len(padded):
+        longest = len(rows[padded[min(lo + 1023, len(padded) - 1)]])
+        size = min(max_batch, max(16, min(1024, TOKENS // longest)))
+        yield np.array(padded[lo:lo + size])
+        lo += size
+
+
 @torch.no_grad()
 def states(lm, rows: list[list[int]], layers: list[int], out_last=None, out_mean=None, start: list[int] | None = None,
-           whole: bool = True, each=None, mean: bool = False) -> None:
+           whole: bool = True, each=None, mean: bool = False, max_batch: int = 1024) -> None:
     """The state at each row's last token at every layer asked for, written
     into ``out_last`` (n, layers, width). With ``out_mean`` (or ``mean``), the
     mean over the row's tokens too, the lead token left out. With ``each``
@@ -134,6 +144,8 @@ def states(lm, rows: list[list[int]], layers: list[int], out_last=None, out_mean
     begin with them run only their own tokens after it, in batches of one
     length (so no padding). The states are the same to rounding (D32).
     ``whole=False`` leaves out the blocks above the deepest layer asked for."""
+    if max_batch < 1:
+        raise ValueError("max_batch must be positive")
     mean = mean or out_mean is not None
 
     def keep(idx, last, avg):
@@ -150,12 +162,7 @@ def states(lm, rows: list[list[int]], layers: list[int], out_last=None, out_mean
         raise ValueError("the mean over a row is not taken for rows with a shared start")
     padded = sorted(set(range(len(rows))) - set(apart), key=lambda i: len(rows[i]))
     with Reading(lm, layers, whole):
-        lo = 0
-        while lo < len(padded):
-            longest = len(rows[padded[min(lo + 1023, len(padded) - 1)]])
-            size = max(16, min(1024, TOKENS // longest))
-            idx = np.array(padded[lo: lo + size])
-            lo += size
+        for idx in padded_batches(rows, padded, max_batch):
             ids, mask, shift = lm.batch([rows[i] for i in idx])
             hs = lm.model.model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
             avg = None
@@ -174,7 +181,7 @@ def states(lm, rows: list[list[int]], layers: list[int], out_last=None, out_mean
             for i in apart:
                 by_length.setdefault(len(rows[i]) - n_start, []).append(i)
             for length, members in sorted(by_length.items()):
-                size = max(16, min(512, 2 * TOKENS // (n_start + length)))
+                size = min(max_batch, max(16, min(512, 2 * TOKENS // (n_start + length))))
                 for lo in range(0, len(members), size):
                     idx = np.array(members[lo: lo + size])
                     cache = copy.deepcopy(base)
@@ -540,11 +547,11 @@ def space_path(which: str, prompt: str, kind: str, model: str):
     return WORK / "space" / f"{which}-{prompt}-{kind}-{ex.SHORT[model]}.npy"
 
 
-def read_key(lm, texts: list[str], prompt: str, kind: str, layer: int, each) -> None:
+def read_key(lm, texts: list[str], prompt: str, kind: str, layer: int, each, *, max_batch: int = 1024) -> None:
     """Every text through the prompt; ``each(indices, states (b, width))`` gets
     the key at ``layer``. The blocks above it are left out."""
     rows = s6.token_rows(lm, [PROMPTS[prompt].replace("{name}", t) for t in texts])
-    states(lm, rows, [layer], start=shared_start(lm, prompt), whole=False, mean=kind == "mean",
+    states(lm, rows, [layer], start=shared_start(lm, prompt), whole=False, mean=kind == "mean", max_batch=max_batch,
            each=lambda idx, last, avg: each(idx, (avg if kind == "mean" else last)[:, 0]))
 
 
