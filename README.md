@@ -22,12 +22,17 @@ not. **`docs/account.md` is the plain account of what was found.** In brief:
   hit 91% of the time among 6,315 fresh candidates, 98% with an index pooled over four models.
   Among a million bare Wikipedia titles: 85% at the first hit and 95% within ten, when the
   state kept for a name is the mean over its words (41% with the last word's state alone).
-- That lookup is by wording, not by meaning: another name for the same article is found 1% of
-  the time, and plain letter-matching does better wherever the letters are alike.
+- A bare name mainly captures wording. What happens if we ask which Wikipedia article
+  the name refers to? On 3,930 redirects with different lettering and no shared word,
+  the median first-hit rate across models rose from **0.75% to 6.07%** among a million
+  titles. Most searches still missed. [Stage 9 results](docs/data/stage9/read1/summary.md)
+  cover all ten registered predictions and the [account](docs/account.md) explains the comparison.
 - What a swap carries is a subject's broad properties; a particular fact mostly stays in the
   recipient's own memory. A state can carry a made-up fact into a model that was never
   taught it, and ordinary training puts only some kinds of fact there.
-- Averaging models' states does not make a model right more often.
+- Averaging states helped retrieve titles compared with the median model. The strongest
+  individual model did better. The earlier test of answering factual questions found
+  no overall improvement from averaging.
 - The method can say where a model stores or loses a fact, and where tuning did harm.
 
 Every stage's predictions were written down and pushed before its test facts were read
@@ -35,6 +40,11 @@ Every stage's predictions were written down and pushed before its test facts wer
 `docs/decisions.md`.
 
 ## How it is run
+
+To reproduce the [Stage 9 report](docs/data/stage9/read1/summary.md) from the stored
+measurements and verdicts, run `python3 -m experiments.stage9_report` from the repository
+root. It uses the Python standard library. The [restart notes](docs/stage9-restart.md)
+explain the original indexing run and a correction to the validation comparison.
 
 - `platos_key/` holds the facts, the model runner (keys and swaps) and the maps.
   `experiments/stageN.py` runs a stage. `tests/` runs without a GPU.

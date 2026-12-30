@@ -1439,7 +1439,9 @@ Controls 0.0001. The twenty pairs for `article` run from 0.102 to 0.175.
 - **Meaning crosses better than wording.** Going across models keeps 86% of the asked key's
   finds of another name, and 74% of its finds of the same name in other dress. For the bare
   key it keeps 64% and 68%.
-- **Five models' readings joined find more than any one**: 19.2%, and 31.5% within ten.
+- **Correction, 29 December.** Joining five models beat the median single model.
+  At the same 512 dimensions, Llama alone reached 20.9% first and 33.1% within ten,
+  ahead of the five-model average at 19.2% and 31.5%. [Validation check](stage9-restart.md)
 - **Joining the two askings gains nothing** over `article` alone (0.145 against 0.154).
 - The shared space of 512 costs the asked key almost nothing: inside each model 0.140, 0.209,
   0.175, 0.154, 0.117 through it, against 0.140, 0.225, 0.185, 0.156, 0.119 at full width.
@@ -1489,3 +1491,20 @@ because in stage 8 the figures at a million came out a fifth to two fifths under
 carry. Predictions and bars: `docs/predictions/stage9.md`, `stage9.json`.
 
 One reading, `read1`. Its result is committed before it is read.
+
+## D34. Stage 9 results among a million titles (2026-12-30)
+
+We kept the [predictions](predictions/stage9.md) fixed at `9e1b932`. After the
+[index restart](stage9-restart.md), we recorded the [reading](data/stage9/read1/result.json)
+in `b5c7339` and the [verdicts](data/stage9/read1/judged.json) in `e69e431`.
+All 23 thresholds held across ten predictions.
+
+For the 3,930 redirects with different lettering and no shared word, asking for
+the article raised the median first-hit rate across models from 0.75% to 6.07%.
+Within a model the median rose from 1.63% to 7.07%. Joining all five reached 9.54%.
+As in the corrected validation comparison, the strongest individual model placed
+more articles first (10.61%). P5 compared the average with the median single model.
+The exploratory choice between models stayed outside this reading.
+
+See the [full comparison](data/stage9/read1/summary.md). The gain applies to this
+prompt and task. The experiment leaves open how it would carry over to ordinary text.

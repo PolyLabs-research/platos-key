@@ -1,7 +1,7 @@
 # The account
 
-What was asked, what was done and what was found, in one place. Written 2026-12-04, after
-the last planned stage, and added to since (part 9). The detail behind every figure is in `decisions.md` (D1 to D20), the
+What was asked, what was done and what was found, in one place. Updated 30 December 2026
+through Stage 9. The detail behind the figures is in `decisions.md` (D1 to D34), the
 predictions in `predictions/`, and the numbers themselves in `data/`.
 
 ## What this is
@@ -147,7 +147,7 @@ tokens in place of the last token's, and among a million names the right one is 
 hit 85% of the time, within ten 95%, and with an index pooled over four models 96%.
 Organisations: 92% among 100,000.
 
-### 10. That lookup is by wording, not by meaning (stage 8)
+### 10. A bare name mainly captures the wording (stage 8)
 
 Wikipedia has 10.7 million other titles that lead to an article ("NYC" to "New York City").
 Twenty thousand of them were looked up among the million article titles. Where the other
@@ -158,13 +158,31 @@ all, beats every model's key wherever the letters are alike.
 
 So what stages 6 and 7 measured is agreement between models about a piece of text. A key
 taken from a bare name at a middle layer records the name's wording, and an index of such
-keys is a search by spelling. Whether a state taken where the model has to say what a name
-refers to can be searched by meaning is the open question.
+keys is sensitive to spelling. Could asking what a name refers to help?
+
+### 11. Asking for an article title helps across models (stage 9)
+
+We took 20,000 fresh Wikipedia redirects. Of those, 3,930 had different lettering
+and no word in common with the article title. We searched a million titles for each
+of them. In one search we used the average state over the bare name. In the other
+we took the state at the end of a prompt asking for the Wikipedia article.
+
+The correct article came first **6.07%** of the time across models with the prompt,
+up from **0.75%** with the bare name. These are medians over 20 ordered model pairs.
+Within a single model, the median over five models rose from 1.63% to 7.07%.
+The text embedder scored 4.02%. Even with the prompt, most searches failed.
+
+Averaging the five models on both sides reached 9.54%. That beat the median
+single model, the registered comparison, and fell short of Llama alone at 10.61%.
+This tests retrieval of a particular Wikipedia title. It leaves open how much of the
+gain comes from general knowledge of meaning or familiarity with Wikipedia.
+
+[Results and individual models](data/stage9/read1/summary.md) · [Predictions](predictions/stage9.md) · [Correction to the earlier comparison](stage9-restart.md)
 
 ## The predictions
 
-Nine stages ended with predictions written and pushed before their test facts were read,
-and one reading each: 61 predictions with 137 numbered bars. Sixty held. One failed
+Ten stages ended with predictions written and pushed before their test facts were read,
+and one reading each. Of 71 predictions covering 160 thresholds, 70 held. One failed
 (stage 6: organisation names found within ten 64.96% of the time against a floor of 65%); it
 was the only prediction made without any look beforehand.
 
@@ -181,8 +199,8 @@ later stage picked them up (the kind of fact, lookup).
 - Everything is one state, at the last word of a named subject, for simple facts. Nothing
   here says it holds for reasoning, or for what is spread over a sentence.
 - The models are small and none is larger than 3 billion parameters.
-- Lookup among a million was of bare names, random Wikipedia titles; among names inside
-  sentences it has been tried on a few thousand only.
+- Lookup among a million used Wikipedia titles, either alone or in one fixed article
+  prompt. We have yet to test that scale in ordinary prose.
 - One model was taught made-up facts, by one recipe, which also cost it a third to a half of
   the real facts it knew.
 - The facts are two public sets. "Recalled" means the next token is the first token of the
@@ -193,10 +211,9 @@ later stage picked them up (the kind of fact, lookup).
 ## What it might be good for
 
 - **Looking things up inside models.** One compact shared index that any model can be added
-  to, in which a state from one model finds the same text in another. A hit says the two
-  states came from the same words; it says neither that they mean the same (part 10) nor
-  that the state can be used (part 2), so a hit that matters needs the swap as a second
-  check.
+  to, in which a state from one model can find a title in another. Wording and the
+  prompt both matter (parts 10 and 11). A hit alone cannot establish that the state
+  can be used (part 2), so a hit that matters needs the swap as a second check.
 - **Finding where a model fails.** A fact that comes back with another model's key was lost
   in forming the key. One that does not was lost further up, or was never there. The same
   test compares a model before and after tuning.

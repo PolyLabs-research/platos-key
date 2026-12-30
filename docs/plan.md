@@ -63,12 +63,10 @@ reading), and `docs/account.md` is the plain account of them.
   last token's state: 85% at the first hit among a million. Done.
 - **Stage 8. Lookup by another name.** (D27 to D29.) Wikipedia's redirects as queries: where
   the letters differ, 1% found. The keys of stages 6 and 7 record wording. Done.
-- **Stage 9. A key taken where the model must say what a name refers to.** (D30 to D33.) The
-  name inside a short prompt that asks what it is, the state taken at the prompt's last
-  token. The looks (D31, D32): it finds another name 12% to 22% of the time among 100,000
-  inside a model and 13% across models, against 3% to 6% for the bare name and 9% for an
-  embedder built for the job. A registered reading among the million with fresh other
-  titles follows (D33).
+- **Stage 9. A key taken where the model must say what a name refers to.** (D30 to D34.)
+  Among a million titles the article prompt found the correct first hit for 7.07% of
+  the differently worded redirects within a model and 6.07% across models (medians).
+  [All ten predictions held](data/stage9/read1/summary.md). Done.
 - **After it:** states at any position in ordinary text; and OpenAlex's organisations as a
   third source of facts.
 
