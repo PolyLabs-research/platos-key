@@ -1,0 +1,186 @@
+{
+ "article|last|within|other_name|first": {
+  "measured": 0.07073791348600508,
+  "bar": [
+   0.05,
+   0.12
+  ],
+  "holds": true
+ },
+ "article|last|across|other_name|first": {
+  "measured": 0.06068702290076336,
+  "bar": [
+   0.038,
+   0.1
+  ],
+  "holds": true
+ },
+ "article|last|within|other_name|ten": {
+  "measured": 0.1524173027989822,
+  "bar": [
+   0.09,
+   0.23
+  ],
+  "holds": true
+ },
+ "other_name|article|last|within|over_bare": {
+  "measured": 4.34375,
+  "bar": [
+   3.0,
+   null
+  ],
+  "holds": true
+ },
+ "other_name|article|last|across|over_bare": {
+  "measured": 8.084745762711865,
+  "bar": [
+   3.5,
+   null
+  ],
+  "holds": true
+ },
+ "bare|mean|within|other_name|first": {
+  "measured": 0.01628498727735369,
+  "bar": [
+   null,
+   0.035
+  ],
+  "holds": true
+ },
+ "other_name|article|last|within|minus_embedder": {
+  "measured": 0.030534351145038163,
+  "bar": [
+   0.015,
+   null
+  ],
+  "holds": true
+ },
+ "other_name|article|last|across|minus_embedder": {
+  "measured": 0.02048346055979644,
+  "bar": [
+   0.005,
+   null
+  ],
+  "holds": true
+ },
+ "embedder|other_name|first": {
+  "measured": 0.04020356234096692,
+  "bar": [
+   0.02,
+   0.065
+  ],
+  "holds": true
+ },
+ "other_name|article|last|across_over_within": {
+  "measured": 0.8579136690647483,
+  "bar": [
+   0.7,
+   1.0
+  ],
+  "holds": true
+ },
+ "article|last|across_over_within|other_name_minus_same": {
+  "measured": 0.2798894755163611,
+  "bar": [
+   0.05,
+   null
+  ],
+  "holds": true
+ },
+ "article|last|joined|other_name|first": {
+  "measured": 0.09541984732824428,
+  "bar": [
+   0.065,
+   0.15
+  ],
+  "holds": true
+ },
+ "other_name|article|last|joined_minus_within": {
+  "measured": 0.024681933842239198,
+  "bar": [
+   0.01,
+   null
+  ],
+  "holds": true
+ },
+ "same|article|last|within|minus_bare": {
+  "measured": -0.028590649175916583,
+  "bar": [
+   -0.15,
+   -0.005
+  ],
+  "holds": true
+ },
+ "shares_word|article|last|within|minus_bare": {
+  "measured": 0.08075303443150855,
+  "bar": [
+   0.03,
+   null
+  ],
+  "holds": true
+ },
+ "letters|other_name|first": {
+  "measured": 0.006870229007633588,
+  "bar": [
+   null,
+   0.012
+  ],
+  "holds": true
+ },
+ "says|other_name|exact": {
+  "measured": 0.022391857506361322,
+  "bar": [
+   0.008,
+   0.05
+  ],
+  "holds": true
+ },
+ "other_name|article|last|first_model_within|minus_says": {
+  "measured": 0.01857506361323156,
+  "bar": [
+   0.008,
+   null
+  ],
+  "holds": true
+ },
+ "article|last|within|other_name|first|lowest_model": {
+  "measured": 0.05165394402035623,
+  "bar": [
+   0.035,
+   null
+  ],
+  "holds": true
+ },
+ "other_name|article|last|within|minus_bare|lowest_model": {
+  "measured": 0.041221374045801534,
+  "bar": [
+   0.02,
+   null
+  ],
+  "holds": true
+ },
+ "article|last|across|other_name|first|lowest_pair": {
+  "measured": 0.035623409669211195,
+  "bar": [
+   0.028,
+   null
+  ],
+  "holds": true
+ },
+ "article|last|control|all|first": {
+  "measured": 5e-05,
+  "bar": [
+   null,
+   0.0005
+  ],
+  "holds": true
+ },
+ "bare|mean|control|all|first": {
+  "measured": 0.0,
+  "bar": [
+   null,
+   0.0005
+  ],
+  "holds": true
+ }
+}
