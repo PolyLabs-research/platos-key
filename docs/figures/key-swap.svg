@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1160 561" width="1160" height="561">
+<title id="title">What changes when one model takes another’s key?</title>
+<desc id="desc">Worked illustration from docs/account.md. The donor state at France replaces the recipient state at Germany, so the expected answer changes from Berlin to Paris. Across twenty ordered model pairs the median swap success rate is 45%, compared with 3% for scrambled controls.</desc>
+<rect width="1160" height="561" rx="20" fill="#17172f"/>
+<text x="47" y="60" fill="#c1bbdf" text-anchor="start" font-size="21" font-family="Consolas, Liberation Mono, monospace" font-weight="700" letter-spacing="2">INPUT</text>
+<text x="909" y="60" fill="#c1bbdf" text-anchor="start" font-size="21" font-family="Consolas, Liberation Mono, monospace" font-weight="700" letter-spacing="2">ANSWER</text>
+<path d="M47 82 H1112" fill="none" stroke="#4b4964" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="147" fill="#c1bbdf" text-anchor="start" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Model A</text>
+<text x="223" y="147" fill="#f6f3ff" text-anchor="start" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" letter-spacing="0">The capital of</text>
+<rect x="435" y="105" width="189" height="59" rx="10" fill="#203e47" stroke="#81e9da" stroke-width="1.8"/>
+<text x="529" y="147" fill="#81e9da" text-anchor="middle" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">France</text>
+<text x="645" y="147" fill="#f6f3ff" text-anchor="start" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" letter-spacing="0">is</text>
+<path d="M706 137 H850 m-12 -9 l12 9 l-12 9" fill="none" stroke="#8987a3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="906" y="147" fill="#f6f3ff" text-anchor="start" font-size="37" font-family="Georgia, Liberation Serif, serif" font-weight="700" letter-spacing="0">Paris</text>
+<text x="48" y="283" fill="#c1bbdf" text-anchor="start" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Model B</text>
+<text x="223" y="283" fill="#f6f3ff" text-anchor="start" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" letter-spacing="0">The capital of</text>
+<rect x="435" y="241" width="189" height="59" rx="10" fill="#322f4b" stroke="#75718c" stroke-width="1.8"/>
+<text x="529" y="283" fill="#f6f3ff" text-anchor="middle" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Germany</text>
+<text x="645" y="283" fill="#f6f3ff" text-anchor="start" font-size="32" font-family="Arial, Liberation Sans, sans-serif" font-weight="400" letter-spacing="0">is</text>
+<path d="M706 273 H850 m-12 -9 l12 9 l-12 9" fill="none" stroke="#8987a3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="906" y="283" fill="#c1bbdf" text-anchor="start" font-size="37" font-family="Georgia, Liberation Serif, serif" font-weight="700" letter-spacing="0">Berlin</text>
+<path d="M529 167 v67 m-8 -10 l8 10 l8 -10" fill="none" stroke="#81e9da" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="552" y="208" fill="#81e9da" text-anchor="start" font-size="23" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Rotate and rescale the state</text>
+<path d="M528 304 v39 H850 m-12 -9 l12 9 l-12 9" fill="none" stroke="#81e9da" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="352" fill="#81e9da" text-anchor="start" font-size="29" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Model B after the swap</text>
+<text x="906" y="355" fill="#81e9da" text-anchor="start" font-size="40" font-family="Georgia, Liberation Serif, serif" font-weight="700" letter-spacing="0">Paris</text>
+<path d="M47 394 H1112" fill="none" stroke="#4b4964" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="441" fill="#c1bbdf" text-anchor="start" font-size="20" font-family="Consolas, Liberation Mono, monospace" font-weight="700" letter-spacing="1.5">SWAPS THAT WORKED</text>
+<text x="48" y="485" fill="#f6f3ff" text-anchor="start" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Aligned</text>
+<text x="548" y="485" fill="#81e9da" text-anchor="end" font-size="30" font-family="Consolas, Liberation Mono, monospace" font-weight="700" letter-spacing="0">45%</text>
+<rect x="48" y="505" width="500" height="16" rx="6" fill="#3b3858"/>
+<rect x="48" y="505" width="225" height="16" rx="6" fill="#81e9da"/>
+<text x="603" y="485" fill="#f6f3ff" text-anchor="start" font-size="28" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" letter-spacing="0">Scrambled</text>
+<text x="1103" y="485" fill="#ffb29c" text-anchor="end" font-size="30" font-family="Consolas, Liberation Mono, monospace" font-weight="700" letter-spacing="0">3%</text>
+<rect x="603" y="505" width="500" height="16" rx="6" fill="#3b3858"/>
+<rect x="603" y="505" width="15" height="16" rx="6" fill="#ffb29c"/>
+</svg>

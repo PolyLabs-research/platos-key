@@ -1,16 +1,24 @@
-# platos-key
+# Plato’s Key
 
-Moving one language model's internal state into another with a rotation, on small models
-that run on this machine.
+**Can one language model use another model’s memory?** We tested five small language
+models on one desktop. The experiment replaces the internal state for one subject
+with a state taken from a different model.
 
-The idea comes from "Plato's Key" (Cheng, Liu, Yau, Ré; Stanford Hazy Research blog,
-2026-11-25, https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key). A model asked
-"The capital of Germany is" answers "Berlin". Take a second model's internal state at the
-word "France", rotate and scale it into the first model's space, put it where the first
-model's state for "Germany" was, and the first model answers "Paris".
+![A donor model supplies its state for France. A rotation and rescaling put that state into another model at Germany. The answer changes from Berlin to Paris. The median swap success rate was 45%, against 3% for scrambled controls.](docs/figures/key-swap.svg)
 
-This repository checks that result on five small models and then asks what the post does
-not. **`docs/account.md` is the plain account of what was found.** In brief:
+A swap succeeds when the receiving model answers for the donor’s subject. The bars
+show median success rates on [facts held back for testing](docs/data/stage0/read1/result.json).
+We compared 20 ordered pairs of models and pooled three control rates per pair
+for the scrambled baseline.
+
+[Read the findings](docs/account.md) · [Check the predictions](docs/predictions/)
+
+The experiment follows [Plato’s Key](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key)
+by Cheng, Liu, Yau and Ré. We also asked whether a shared space could help us
+find a subject inside another model and whether averaging models could improve
+their answers.
+
+## What we found
 
 - The post's result holds on small models: a swap works 45% of the time (median of twenty
   pairs of models), against 3% for scrambled controls.
